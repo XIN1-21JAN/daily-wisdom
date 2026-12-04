@@ -1,81 +1,213 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>每日智慧</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh;
-      display: flex; flex-direction: column;
-      justify-content: center; align-items: center;
-      font-family: "Songti SC", "SimSun", serif;
-      background: linear-gradient(160deg, #f7f3e9, #e8dfc8);
-      padding: 24px;
-    }
-    h1 {
-      font-size: 22px; letter-spacing: 6px;
-      color: #8a6d3b; margin-bottom: 32px; font-weight: normal;
-    }
-    #quote {
-      max-width: 620px; min-height: 160px;
-      display: flex; align-items: center; justify-content: center;
-      text-align: center; font-size: 26px; line-height: 1.9;
-      color: #3d3226;
-      padding: 40px 32px;
-      background: #fffdf7;
-      border: 1px solid #d8c9a3;
-      border-radius: 14px;
-      box-shadow: 0 8px 30px rgba(120, 100, 60, 0.12);
-      transition: opacity 0.4s;
-    }
-    #quote.fade { opacity: 0; }
-    button {
-      margin-top: 36px; padding: 14px 48px;
-      font-size: 17px; letter-spacing: 4px;
-      font-family: inherit; cursor: pointer;
-      color: #fff; background: #a8874f;
-      border: none; border-radius: 10px;
-      transition: background 0.2s, transform 0.1s;
-    }
-    button:hover { background: #96753f; }
-    button:active { transform: scale(0.97); }
-    #count {
-      margin-top: 18px; font-size: 13px;
-      color: #a8956e; letter-spacing: 1px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日智慧</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+    background: #f3ede4;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.6) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(255,255,255,0.4) 0%, transparent 50%);
+    padding: 24px;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: 22px;
+    letter-spacing: 8px;
+    color: #8a7a63;
+    font-weight: normal;
+    margin-bottom: 40px;
+  }
+
+  /* 信封场景 */
+  .envelope-scene {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    perspective: 800px;
+  }
+
+  /* 信封主体：特种纸肌理 */
+  .envelope {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 4px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 4px),
+      linear-gradient(145deg, #fdfaf5, #f6efe4);
+    border-radius: 6px;
+    box-shadow:
+      0 10px 30px rgba(120, 100, 70, 0.18),
+      0 2px 6px rgba(120, 100, 70, 0.12),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+    border: 1px solid #e8ddcc;
+    transition: transform 0.6s cubic-bezier(.4,.1,.2,1);
+  }
+
+  /* 信封三角折线装饰 */
+  .envelope::before,
+  .envelope::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+  }
+  .envelope::before {
+    left: 0;
+    border-width: 0 0 110px 160px;
+    border-color: transparent transparent #f0e7d8 transparent;
+  }
+  .envelope::after {
+    right: 0;
+    border-width: 0 160px 110px 0;
+    border-color: transparent transparent #f0e7d8 transparent;
+  }
+
+  /* 信封盖 */
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 110px solid #f7f1e6;
+    transform-origin: top center;
+    transition: transform 0.6s cubic-bezier(.4,.1,.2,1);
+    z-index: 3;
+    filter: drop-shadow(0 2px 3px rgba(120,100,70,0.1));
+  }
+  .envelope-flap::after {
+    content: "";
+    position: absolute;
+    top: -110px;
+    left: -160px;
+    width: 320px;
+    height: 110px;
+    background: linear-gradient(to bottom, #faf5ec, #f5eee1);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-radius: 6px 6px 0 0;
+  }
+
+  /* 打开状态 */
+  .envelope-scene.open .envelope-flap {
+    transform: rotateX(180deg);
+  }
+  .envelope-scene.open .envelope {
+    transform: translateY(12px);
+  }
+
+  /* 便签 */
+  .note {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    width: 260px;
+    min-height: 150px;
+    transform: translate(-50%, 0) translateY(20px);
+    background: #fffdf8;
+    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 6px);
+    border-radius: 4px;
+    box-shadow: 0 6px 18px rgba(120,100,70,0.15);
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #4a3f30;
+    opacity: 0;
+    z-index: 2;
+    transition: transform 0.6s cubic-bezier(.4,.1,.2,1), opacity 0.5s ease;
+    pointer-events: none;
+  }
+  .envelope-scene.open .note {
+    transform: translate(-50%, 0) translateY(-90px);
+    opacity: 1;
+    z-index: 4;
+  }
+
+  /* 按钮 */
+  button {
+    margin-top: 40px;
+    padding: 14px 44px;
+    font-size: 17px;
+    letter-spacing: 4px;
+    font-family: inherit;
+    cursor: pointer;
+    color: #fff;
+    background: #b89b6e;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(120,100,70,0.2);
+    transition: background 0.2s, transform 0.1s;
+  }
+  button:hover { background: #a6875a; }
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.4; cursor: default; }
+</style>
 </head>
 <body>
   <h1>每 日 智 慧</h1>
-  <div id="quote">正在抽取今日智慧…</div>
-  <button onclick="draw()">再 抽 一 条</button>
-  <div id="count"></div>
+
+  <div class="envelope-scene" id="scene">
+    <div class="envelope"></div>
+    <div class="envelope-flap"></div>
+    <div class="note" id="note"></div>
+  </div>
+
+  <button id="btn">拆 开 信 封</button>
 
   <script src="quotes.js"></script>
   <script>
-    const quoteEl = document.getElementById("quote");
-    const countEl = document.getElementById("count");
+    const scene = document.getElementById("scene");
+    const note = document.getElementById("note");
+    const btn = document.getElementById("btn");
     let lastIndex = -1;
+    let opened = false;
 
-    function draw() {
-      quoteEl.classList.add("fade");
-      setTimeout(() => {
-        let i;
-        do {
-          i = Math.floor(Math.random() * QUOTES.length);
-        } while (i === lastIndex && QUOTES.length > 1); // 避免连续重复
-        lastIndex = i;
-
-        quoteEl.textContent = QUOTES[i];
-        quoteEl.classList.remove("fade");
-        countEl.textContent = `格言库共 ${QUOTES.length} 条`;
-      }, 300);
+    function pickQuote() {
+      let i;
+      do {
+        i = Math.floor(Math.random() * QUOTES.length);
+      } while (i === lastIndex && QUOTES.length > 1);
+      lastIndex = i;
+      return QUOTES[i];
     }
 
-    // 页面打开自动抽一条
-    draw();
+    btn.addEventListener("click", () => {
+      if (!opened) {
+        // 第一次：拆信封
+        note.textContent = pickQuote();
+        scene.classList.add("open");
+        opened = true;
+        btn.textContent = "再 拆 一 封";
+      } else {
+        // 再抽：先收回，再换新便签重新打开
+        scene.classList.remove("open");
+        btn.disabled = true;
+        setTimeout(() => {
+          note.textContent = pickQuote();
+          scene.classList.add("open");
+          btn.disabled = false;
+        }, 650);
+      }
+    });
   </script>
 </body>
 </html>
