@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日智慧</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      font-family: "Songti SC", "SimSun", serif;
+      background: linear-gradient(160deg, #f7f3e9, #e8dfc8);
+      padding: 24px;
+    }
+    h1 {
+      font-size: 22px; letter-spacing: 6px;
+      color: #8a6d3b; margin-bottom: 32px; font-weight: normal;
+    }
+    #quote {
+      max-width: 620px; min-height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; font-size: 26px; line-height: 1.9;
+      color: #3d3226;
+      padding: 40px 32px;
+      background: #fffdf7;
+      border: 1px solid #d8c9a3;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(120, 100, 60, 0.12);
+      transition: opacity 0.4s;
+    }
+    #quote.fade { opacity: 0; }
+    button {
+      margin-top: 36px; padding: 14px 48px;
+      font-size: 17px; letter-spacing: 4px;
+      font-family: inherit; cursor: pointer;
+      color: #fff; background: #a8874f;
+      border: none; border-radius: 10px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover { background: #96753f; }
+    button:active { transform: scale(0.97); }
+    #count {
+      margin-top: 18px; font-size: 13px;
+      color: #a8956e; letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <h1>每 日 智 慧</h1>
+  <div id="quote">正在抽取今日智慧…</div>
+  <button onclick="draw()">再 抽 一 条</button>
+  <div id="count"></div>
+
+  <script src="quotes.js"></script>
+  <script>
+    const quoteEl = document.getElementById("quote");
+    const countEl = document.getElementById("count");
+    let lastIndex = -1;
+
+    function draw() {
+      quoteEl.classList.add("fade");
+      setTimeout(() => {
+        let i;
+        do {
+          i = Math.floor(Math.random() * QUOTES.length);
+        } while (i === lastIndex && QUOTES.length > 1); // 避免连续重复
+        lastIndex = i;
+
+        quoteEl.textContent = QUOTES[i];
+        quoteEl.classList.remove("fade");
+        countEl.textContent = `格言库共 ${QUOTES.length} 条`;
+      }, 300);
+    }
+
+    // 页面打开自动抽一条
+    draw();
+  </script>
+</body>
+</html>
