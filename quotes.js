@@ -1,5 +1,5 @@
 // quotes.js
-// 只放内容。页面风格与逻辑在 index.html。
+// 只放内容。页面风格与逻辑在 index.html / app.js。
 
 window.QUOTES = {
   daily: [
