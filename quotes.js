@@ -161,7 +161,7 @@ window.QUOTES = {
   ],
 
   ui: {
-    siteName: "每日嘉言",
+    siteName: "茶道生活",
     heroTitle: "喚起心中本有的愛",
     heroSub: "—— 12 月",
     todayLabel: "今日",
