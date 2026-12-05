@@ -1,6 +1,5 @@
 // quotes.js
 // 只放内容。页面风格与逻辑在 index.html。
-// 155 句已全部放入 daily；抽签池复用同一组句子，通过 localStorage 记录已抽，尽量不重复。
 
 window.QUOTES = {
   daily: [
@@ -162,11 +161,11 @@ window.QUOTES = {
   ],
 
   ui: {
-    siteName: "日課",
-    heroTitle: "讓今日的智慧<br class='hidden md:block'/> 像石頭一樣落進心裡",
+    siteName: "每日嘉言",
+    heroTitle: "創造裡的一切<br class='hidden md:block'/> 從一個想法開始",
     heroDesc: "每日一則，慢慢讀。喜歡的可以收藏，也可以抽一籤，遇見另一句話。",
     todayLabel: "今日",
-    todaySource: "—— 今日智慧 · 一則",
+    todaySource: "—— 今日嘉言 · 一則",
     drawSectionTitle: "靜心一抽",
     drawSectionDesc: "按下按鈕，像從布袋裡摸出一張紙條。結果會輕輕落下。",
     drawBtnText: "抽<br/>一籤",
