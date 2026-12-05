@@ -8,7 +8,6 @@
   document.getElementById("heroTitle").innerHTML = UI.heroTitle;
   document.getElementById("heroSub").textContent = UI.heroSub;
   document.getElementById("todayLabel").textContent = UI.todayLabel;
-  document.getElementById("todaySource").textContent = UI.todaySource;
   document.getElementById("drawSectionTitle").textContent = UI.drawSectionTitle;
   document.getElementById("drawText").textContent = UI.drawEmpty;
   document.getElementById("drawAgain").textContent = UI.drawAgainText;
