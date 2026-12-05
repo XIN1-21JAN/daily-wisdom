@@ -7,7 +7,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -57,6 +57,14 @@ tailwind.config = {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   }
   html { scroll-behavior: smooth; }
+
+  /* 站名：黑体 */
+  .brand-name {
+    font-family: "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", "Source Han Sans SC", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .brand-nav { font-weight: 500; letter-spacing: 0.14em; }
 
   .blob {
     position: absolute;
@@ -114,16 +122,25 @@ tailwind.config = {
 
 <body class="bg-paper text-humus font-sans antialiased">
 
+  <!-- 茶友三件套 logo（只定义一次，页面里用 <use> 引用，颜色跟随 currentColor） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="tea-logo" viewBox="12 -4 290 136">
+      <g fill="none" stroke="currentColor" style="stroke-width:var(--tea-sw,10)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M49 8 V68 A36 36 0 0 0 121 68 V8 Z"/>
+        <path d="M145 44 A60 60 0 0 0 265 44 Z"/>
+        <path d="M24 124 H288"/>
+      </g>
+    </symbol>
+  </svg>
+
   <!-- 导航 -->
   <header class="sticky top-0 z-40 mx-auto max-w-5xl px-4 pt-4">
     <nav class="flex items-center justify-between rounded-full bg-white/70 backdrop-blur-md border border-wood/50 shadow-soft px-4 py-2.5">
       <div class="flex items-center gap-2 sm:gap-3">
-        <div class="h-9 w-9 rounded-full bg-moss flex items-center justify-center text-mist shrink-0">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 4C6 6 4 12 6 17C8 21 16 21 18 17C20 12 18 6 12 4Z"/>
-          </svg>
+        <div class="h-11 w-11 rounded-full bg-moss flex items-center justify-center text-white shrink-0">
+          <svg class="w-[34px] h-auto" style="--tea-sw:12;transform:translateX(1.5px)" viewBox="12 -4 290 136" role="img" aria-label="茶道生活"><use href="#tea-logo"/></svg>
         </div>
-        <span id="siteName" class="font-serif font-semibold text-base sm:text-lg whitespace-nowrap">茶道生活</span>
+        <span id="siteName" class="brand-name brand-nav text-moss text-[15px] sm:text-base whitespace-nowrap">茶道生活</span>
       </div>
 
       <div class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm text-bark">
@@ -215,9 +232,7 @@ tailwind.config = {
 
         <div id="emptyState" class="text-center py-20">
           <div class="mx-auto w-32 h-32 rounded-drop bg-moss/10 flex items-center justify-center mb-6">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5D7052" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 4C6 6 4 12 6 17C8 21 16 21 18 17C20 12 18 6 12 4Z"/>
-            </svg>
+            <svg class="w-16 h-auto text-moss" viewBox="12 -4 290 136" aria-hidden="true"><use href="#tea-logo"/></svg>
           </div>
           <p id="favEmptyTitle" class="font-serif text-2xl text-humus mb-2"></p>
           <p id="favEmptyDesc" class="text-hay text-sm"></p>
@@ -233,12 +248,10 @@ tailwind.config = {
     <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10">
       <div class="md:col-span-2">
         <div class="flex items-center gap-3 mb-4">
-          <div class="h-9 w-9 rounded-full bg-moss flex items-center justify-center">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 4C6 6 4 12 6 17C8 21 16 21 18 17C20 12 18 6 12 4Z"/>
-            </svg>
+          <div class="h-11 w-11 rounded-full bg-moss flex items-center justify-center text-white shrink-0">
+            <svg class="w-[34px] h-auto" style="--tea-sw:12;transform:translateX(1.5px)" viewBox="12 -4 290 136" role="img" aria-label="茶道生活"><use href="#tea-logo"/></svg>
           </div>
-          <span class="font-serif font-semibold text-lg">茶道生活</span>
+          <span class="brand-name text-lg">茶道生活</span>
         </div>
         <p class="text-sm text-mist/60 max-w-sm">世界充滿驚奇，超過你能了解。</p>
       </div>
