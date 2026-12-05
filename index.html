@@ -100,12 +100,14 @@ tailwind.config = {
   #favModal.hidden { opacity: 0; pointer-events: none; }
   #favModal .modal-card { transition: transform .35s ease, opacity .35s ease; }
   #favModal.hidden .modal-card { transform: scale(.94) translateY(10px); opacity: 0; }
+
+  .hidden-important { display: none !important; }
 </style>
 </head>
 
 <body class="bg-paper text-humus font-sans antialiased">
 
-  <!-- 导航：移动端也显示三个入口 -->
+  <!-- 导航 -->
   <header class="sticky top-4 z-40 mx-auto max-w-5xl px-4">
     <nav class="flex items-center justify-between rounded-full bg-white/70 backdrop-blur-md border border-wood/50 shadow-soft px-4 py-2.5">
       <div class="flex items-center gap-2 sm:gap-3">
@@ -141,19 +143,23 @@ tailwind.config = {
           <p id="heroSub" class="absolute right-0 -bottom-6 text-sm text-hay whitespace-nowrap"></p>
         </div>
 
+        <!-- 今日嘉言卡片：来源在右下角，收藏在左下角 -->
         <article class="relative mx-auto max-w-2xl text-left bg-cream border border-wood/50 rounded-[2rem] rounded-tl-[4rem] shadow-soft p-8 md:p-12">
-          <div class="flex items-start justify-between gap-4 mb-6">
-            <div class="text-xs text-hay flex items-center gap-2">
-              <span id="todayLabel">今日</span><span class="w-1 h-1 rounded-full bg-hay/50"></span><span id="todayDate"></span>
-            </div>
+          <div class="text-xs text-hay flex items-center gap-2 mb-6">
+            <span id="todayLabel">今日</span><span class="w-1 h-1 rounded-full bg-hay/50"></span><span id="todayDate"></span>
+          </div>
+          <blockquote id="todayQuote" class="font-serif text-2xl md:text-3xl leading-relaxed text-humus"></blockquote>
+
+          <div class="mt-8 flex items-end justify-between gap-4">
+            <!-- 左下角收藏 -->
             <button
               id="favToday"
               class="fav-btn shrink-0 h-10 px-4 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95"
               data-id="w-today"
             ></button>
+            <!-- 右下角来源 -->
+            <p id="todaySource" class="text-sm text-hay text-right"></p>
           </div>
-          <blockquote id="todayQuote" class="font-serif text-2xl md:text-3xl leading-relaxed text-humus"></blockquote>
-          <p id="todaySource" class="mt-6 text-sm text-hay"></p>
         </article>
       </div>
     </section>
@@ -165,9 +171,7 @@ tailwind.config = {
       <div class="blob w-80 h-80 bg-sand/60 -bottom-20 left-0"></div>
       <div class="relative max-w-3xl mx-auto">
         <div class="text-center mb-10">
-          <p class="text-sm tracking-widest text-hay uppercase mb-3">Draw a Lot</p>
           <h2 id="drawSectionTitle" class="font-serif font-bold text-4xl md:text-5xl"></h2>
-          <p id="drawSectionDesc" class="mt-4 text-bark/70 max-w-lg mx-auto"></p>
         </div>
 
         <div id="drawResult" class="relative mb-10">
@@ -175,24 +179,19 @@ tailwind.config = {
             <p class="text-xs text-hay mb-4">籤文</p>
             <blockquote id="drawText" class="font-serif text-2xl md:text-3xl leading-relaxed text-humus"></blockquote>
             <div class="mt-8 flex flex-wrap gap-3">
-              <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95" disabled></button>
+              <!-- 未抽签前隐藏 -->
+              <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95 hidden-important" disabled></button>
               <button id="drawAgain" class="h-11 px-6 rounded-full border-2 border-wood text-bark text-sm font-bold hover:bg-moss/10 hover:scale-105 active:scale-95 transition-all duration-300">
-                再抽一次
+                按一下
               </button>
             </div>
           </div>
         </div>
 
+        <!-- 绿色圆形按钮：点它直接去我的收藏 -->
         <div class="text-center">
-          <button id="drawBtn" class="relative inline-flex items-center justify-center w-40 h-40 rounded-drop bg-moss text-mist shadow-float hover:scale-105 active:scale-95 transition-all duration-500">
-            <span id="drawBtnText" class="font-serif text-xl font-semibold leading-tight"></span>
-          </button>
-          <p id="drawHint" class="mt-6 text-sm text-hay max-w-xs mx-auto"></p>
-        </div>
-
-        <div class="mt-14 text-center">
-          <button id="goCollection" class="inline-flex items-center justify-center h-12 px-10 rounded-full border-2 border-terracotta text-terracotta font-bold hover:bg-terracotta/5 hover:scale-105 active:scale-95 transition-all duration-300">
-            我的收藏
+          <button id="goCollectionBig" class="relative inline-flex items-center justify-center w-40 h-40 rounded-drop bg-moss text-mist shadow-float hover:scale-105 active:scale-95 transition-all duration-500">
+            <span class="font-serif text-lg font-semibold leading-tight px-4">我的收藏</span>
           </button>
         </div>
       </div>
@@ -226,7 +225,7 @@ tailwind.config = {
     </section>
   </main>
 
-  <!-- Footer：无“关注”和社交按钮 -->
+  <!-- Footer -->
   <footer class="bg-[#2C2C24] text-mist px-4 sm:px-6 lg:px-8 py-16">
     <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10">
       <div class="md:col-span-2">
@@ -276,10 +275,8 @@ tailwind.config = {
     document.getElementById("todayLabel").textContent = UI.todayLabel;
     document.getElementById("todaySource").textContent = UI.todaySource;
     document.getElementById("drawSectionTitle").textContent = UI.drawSectionTitle;
-    document.getElementById("drawSectionDesc").textContent = UI.drawSectionDesc;
-    document.getElementById("drawBtnText").innerHTML = UI.drawBtnText;
-    document.getElementById("drawHint").textContent = UI.drawHint;
     document.getElementById("drawText").textContent = UI.drawEmpty;
+    document.getElementById("drawAgain").textContent = UI.drawAgainText;
     document.getElementById("favEmptyTitle").textContent = UI.favEmptyTitle;
     document.getElementById("favEmptyDesc").textContent = UI.favEmptyDesc;
 
@@ -327,9 +324,8 @@ tailwind.config = {
     });
     document.getElementById("navDraw").addEventListener("click", () => {
       showPage("draw");
-      setTimeout(draw, 300);
     });
-    document.getElementById("goCollection").addEventListener("click", () => {
+    document.getElementById("goCollectionBig").addEventListener("click", () => {
       showPage("collection");
       renderFavs();
     });
@@ -455,7 +451,6 @@ tailwind.config = {
 
     // ===== 抽籤：尽量不重复 =====
     const DRAW_SEEN_KEY = "organic_draw_seen_v1";
-    const drawBtn    = document.getElementById("drawBtn");
     const drawAgain  = document.getElementById("drawAgain");
     const drawText   = document.getElementById("drawText");
     const drawResult = document.getElementById("drawResult");
@@ -512,9 +507,10 @@ tailwind.config = {
       favDraw.dataset.text = picked.text;
       favDraw.classList.remove("is-fav");
       favDraw.textContent = UI.favDrawBtn;
+      // 抽到签后显示收藏按钮
+      favDraw.classList.remove("hidden-important");
     }
 
-    drawBtn.addEventListener("click", draw);
     drawAgain.addEventListener("click", draw);
 
     favDraw.addEventListener("click", () => {
