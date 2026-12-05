@@ -160,7 +160,7 @@ window.QUOTES = {
     "未來世界，是由愛與瞭解建立宇宙意識，它會是一種世界政府的形態。"
   ],
 
-    ui: {
+  ui: {
     siteName: "每日嘉言",
     heroTitle: "喚起心中本有的愛",
     heroSub: "—— 12 月",
@@ -182,3 +182,4 @@ window.QUOTES = {
     navCollection: "我的收藏",
     backHome: "返回每日嘉言"
   }
+};
