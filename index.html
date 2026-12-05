@@ -1,213 +1,199 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>每日智慧</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
-    background: #f3ede4;
-    background-image:
-      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.6) 0%, transparent 50%),
-      radial-gradient(circle at 80% 70%, rgba(255,255,255,0.4) 0%, transparent 50%);
-    padding: 24px;
-    overflow: hidden;
-  }
-
-  h1 {
-    font-size: 22px;
-    letter-spacing: 8px;
-    color: #8a7a63;
-    font-weight: normal;
-    margin-bottom: 40px;
-  }
-
-  /* 信封场景 */
-  .envelope-scene {
-    position: relative;
-    width: 320px;
-    height: 220px;
-    perspective: 800px;
-  }
-
-  /* 信封主体：特种纸肌理 */
-  .envelope {
-    position: absolute;
-    inset: 0;
-    background:
-      repeating-linear-gradient(0deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 4px),
-      repeating-linear-gradient(90deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 4px),
-      linear-gradient(145deg, #fdfaf5, #f6efe4);
-    border-radius: 6px;
-    box-shadow:
-      0 10px 30px rgba(120, 100, 70, 0.18),
-      0 2px 6px rgba(120, 100, 70, 0.12),
-      inset 0 1px 0 rgba(255,255,255,0.8);
-    border: 1px solid #e8ddcc;
-    transition: transform 0.6s cubic-bezier(.4,.1,.2,1);
-  }
-
-  /* 信封三角折线装饰 */
-  .envelope::before,
-  .envelope::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    width: 0;
-    height: 0;
-    border-style: solid;
-  }
-  .envelope::before {
-    left: 0;
-    border-width: 0 0 110px 160px;
-    border-color: transparent transparent #f0e7d8 transparent;
-  }
-  .envelope::after {
-    right: 0;
-    border-width: 0 160px 110px 0;
-    border-color: transparent transparent #f0e7d8 transparent;
-  }
-
-  /* 信封盖 */
-  .envelope-flap {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 0;
-    border-left: 160px solid transparent;
-    border-right: 160px solid transparent;
-    border-top: 110px solid #f7f1e6;
-    transform-origin: top center;
-    transition: transform 0.6s cubic-bezier(.4,.1,.2,1);
-    z-index: 3;
-    filter: drop-shadow(0 2px 3px rgba(120,100,70,0.1));
-  }
-  .envelope-flap::after {
-    content: "";
-    position: absolute;
-    top: -110px;
-    left: -160px;
-    width: 320px;
-    height: 110px;
-    background: linear-gradient(to bottom, #faf5ec, #f5eee1);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    border-radius: 6px 6px 0 0;
-  }
-
-  /* 打开状态 */
-  .envelope-scene.open .envelope-flap {
-    transform: rotateX(180deg);
-  }
-  .envelope-scene.open .envelope {
-    transform: translateY(12px);
-  }
-
-  /* 便签 */
-  .note {
-    position: absolute;
-    left: 50%;
-    bottom: 20px;
-    width: 260px;
-    min-height: 150px;
-    transform: translate(-50%, 0) translateY(20px);
-    background: #fffdf8;
-    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 6px);
-    border-radius: 4px;
-    box-shadow: 0 6px 18px rgba(120,100,70,0.15);
-    padding: 24px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-size: 19px;
-    line-height: 1.8;
-    color: #4a3f30;
-    opacity: 0;
-    z-index: 2;
-    transition: transform 0.6s cubic-bezier(.4,.1,.2,1), opacity 0.5s ease;
-    pointer-events: none;
-  }
-  .envelope-scene.open .note {
-    transform: translate(-50%, 0) translateY(-90px);
-    opacity: 1;
-    z-index: 4;
-  }
-
-  /* 按钮 */
-  button {
-    margin-top: 40px;
-    padding: 14px 44px;
-    font-size: 17px;
-    letter-spacing: 4px;
-    font-family: inherit;
-    cursor: pointer;
-    color: #fff;
-    background: #b89b6e;
-    border: none;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(120,100,70,0.2);
-    transition: background 0.2s, transform 0.1s;
-  }
-  button:hover { background: #a6875a; }
-  button:active { transform: scale(0.97); }
-  button:disabled { opacity: 0.4; cursor: default; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日智慧</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      font-family: "Songti SC", "SimSun", serif;
+      background: linear-gradient(160deg, #f7f3e9, #e8dfc8); /* 如果你加过背景图，把这行换成你的 background-image */
+      padding: 24px;
+    }
+    h1 {
+      font-size: 22px; letter-spacing: 6px;
+      color: #8a6d3b; margin-bottom: 24px; font-weight: normal;
+    }
+    #quote {
+      max-width: 620px; min-height: 160px; width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; font-size: 24px; line-height: 1.9;
+      color: #3d3226;
+      padding: 40px 32px;
+      background: rgba(255, 253, 247, 0.9); /* 微透明背景 */
+      border: 1px solid #d8c9a3;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(120, 100, 60, 0.12);
+      transition: opacity 0.4s;
+      word-break: break-all;
+    }
+    #quote.fade { opacity: 0; }
+    
+    .btn-group {
+      display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; justify-content: center;
+    }
+    button {
+      padding: 12px 28px;
+      font-size: 16px; letter-spacing: 2px;
+      font-family: inherit; cursor: pointer;
+      color: #fff; background: #a8874f;
+      border: none; border-radius: 8px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover { background: #96753f; }
+    button:active { transform: scale(0.97); }
+    #favoriteBtn.active { background: #d9534f; }
+    
+    /* 收藏列表弹窗样式 */
+    #favoritesModal {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5); z-index: 1000;
+      justify-content: center; align-items: center; padding: 20px;
+    }
+    .modal-content {
+      background: #fffdf7; padding: 24px; border-radius: 12px;
+      width: 100%; max-width: 500px; max-height: 80vh;
+      overflow-y: auto; position: relative;
+    }
+    .modal-content h2 { margin-top: 0; color: #8a6d3b; font-size: 18px; text-align: center; }
+    .close-btn {
+      position: absolute; top: 10px; right: 15px; font-size: 24px;
+      cursor: pointer; color: #a8956e; background: none; border: none; padding: 0;
+    }
+    .fav-item {
+      padding: 12px; border-bottom: 1px dashed #d8c9a3;
+      font-size: 16px; color: #3d3226; line-height: 1.6; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    }
+    .fav-item:last-child { border-bottom: none; }
+    .del-btn {
+      background: #e6d5b8; color: #8a6d3b; padding: 4px 8px; font-size: 12px;
+      border-radius: 4px; letter-spacing: 0; flex-shrink: 0;
+    }
+    .empty-tip { text-align: center; color: #a8956e; font-size: 14px; margin: 20px 0; }
+    #count {
+      margin-top: 18px; font-size: 12px;
+      color: #a8956e; letter-spacing: 1px;
+    }
+  </style>
 </head>
 <body>
   <h1>每 日 智 慧</h1>
-
-  <div class="envelope-scene" id="scene">
-    <div class="envelope"></div>
-    <div class="envelope-flap"></div>
-    <div class="note" id="note"></div>
+  <div id="quote">正在抽取今日智慧…</div>
+  
+  <div class="btn-group">
+    <button onclick="draw()">再 抽 一 条</button>
+    <button id="favoriteBtn" onclick="toggleFavorite()">☆ 收藏</button>
+    <button onclick="showFavorites()" style="background:#6b8e78;">📁 我的收藏</button>
   </div>
+  
+  <div id="count"></div>
 
-  <button id="btn">拆 开 信 封</button>
+  <!-- 收藏夹弹窗 -->
+  <div id="favoritesModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeFavorites()">×</button>
+      <h2>我的收藏</h2>
+      <div id="favoritesList"></div>
+    </div>
+  </div>
 
   <script src="quotes.js"></script>
   <script>
-    const scene = document.getElementById("scene");
-    const note = document.getElementById("note");
-    const btn = document.getElementById("btn");
+    const quoteEl = document.getElementById("quote");
+    const countEl = document.getElementById("count");
+    const favoriteBtn = document.getElementById("favoriteBtn");
     let lastIndex = -1;
-    let opened = false;
+    let currentQuote = "";
 
-    function pickQuote() {
-      let i;
-      do {
-        i = Math.floor(Math.random() * QUOTES.length);
-      } while (i === lastIndex && QUOTES.length > 1);
-      lastIndex = i;
-      return QUOTES[i];
+    // 读取本地存储的收藏夹，如果没有就是空数组
+    let favorites = JSON.parse(localStorage.getItem("myFavorites")) || [];
+
+    function draw() {
+      quoteEl.classList.add("fade");
+      setTimeout(() => {
+        let i;
+        do {
+          i = Math.floor(Math.random() * QUOTES.length);
+        } while (i === lastIndex && QUOTES.length > 1);
+        lastIndex = i;
+
+        currentQuote = QUOTES[i];
+        quoteEl.textContent = currentQuote;
+        quoteEl.classList.remove("fade");
+        countEl.textContent = `格言库共 ${QUOTES.length} 条`;
+        
+        // 更新收藏按钮的状态
+        updateFavoriteBtnState();
+      }, 300);
     }
 
-    btn.addEventListener("click", () => {
-      if (!opened) {
-        // 第一次：拆信封
-        note.textContent = pickQuote();
-        scene.classList.add("open");
-        opened = true;
-        btn.textContent = "再 拆 一 封";
+    // 检查当前句子是否已被收藏
+    function updateFavoriteBtnState() {
+      if (favorites.includes(currentQuote)) {
+        favoriteBtn.classList.add("active");
+        favoriteBtn.textContent = "★ 已收藏";
       } else {
-        // 再抽：先收回，再换新便签重新打开
-        scene.classList.remove("open");
-        btn.disabled = true;
-        setTimeout(() => {
-          note.textContent = pickQuote();
-          scene.classList.add("open");
-          btn.disabled = false;
-        }, 650);
+        favoriteBtn.classList.remove("active");
+        favoriteBtn.textContent = "☆ 收藏";
       }
-    });
+    }
+
+    // 点击收藏/取消收藏
+    function toggleFavorite() {
+      if (!currentQuote) return;
+      
+      const index = favorites.indexOf(currentQuote);
+      if (index > -1) {
+        // 如果已经收藏了，就取消收藏
+        favorites.splice(index, 1);
+      } else {
+        // 如果没收藏，就加进去
+        favorites.push(currentQuote);
+      }
+      
+      // 存回浏览器
+      localStorage.setItem("myFavorites", JSON.stringify(favorites));
+      updateFavoriteBtnState();
+    }
+
+    // 显示收藏夹
+    function showFavorites() {
+      const listEl = document.getElementById("favoritesList");
+      listEl.innerHTML = ""; // 清空
+
+      if (favorites.length === 0) {
+        listEl.innerHTML = '<div class="empty-tip">你还没有收藏任何句子哦～</div>';
+      } else {
+        favorites.forEach((text, index) => {
+          const item = document.createElement("div");
+          item.className = "fav-item";
+          item.innerHTML = `<span>${text}</span> <button class="del-btn" onclick="removeFav(${index})">删除</button>`;
+          listEl.appendChild(item);
+        });
+      }
+
+      document.getElementById("favoritesModal").style.display = "flex";
+    }
+
+    // 关闭收藏夹
+    function closeFavorites() {
+      document.getElementById("favoritesModal").style.display = "none";
+    }
+
+    // 从收藏列表中删除某一条
+    function removeFav(index) {
+      favorites.splice(index, 1);
+      localStorage.setItem("myFavorites", JSON.stringify(favorites));
+      showFavorites(); // 刷新列表
+      updateFavoriteBtnState(); // 如果删除的是当前显示的句子，更新星星状态
+    }
+
+    // 页面打开自动抽一条
+    draw();
   </script>
 </body>
 </html>
