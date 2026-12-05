@@ -53,7 +53,6 @@ tailwind.config = {
 </script>
 
 <style>
-  /* 全局纸颗粒噪点叠加 */
   body::before {
     content: "";
     position: fixed;
@@ -66,7 +65,6 @@ tailwind.config = {
   }
   html { scroll-behavior: smooth; }
 
-  /* 水滴环境背景 */
   .blob {
     position: absolute;
     filter: blur(64px);
@@ -74,7 +72,6 @@ tailwind.config = {
     pointer-events: none;
   }
 
-  /* 卡片悬停微旋转 */
   .card-hover {
     transition: transform .45s ease, box-shadow .45s ease;
   }
@@ -83,7 +80,6 @@ tailwind.config = {
     box-shadow: 0 20px 40px -10px rgba(93,112,82,0.15);
   }
 
-  /* 抽签卡片入场 */
   .draw-enter {
     animation: drawIn .6s ease both;
   }
@@ -92,7 +88,6 @@ tailwind.config = {
     to   { opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); }
   }
 
-  /* 收藏按钮切换 */
   .fav-btn { transition: all .3s ease; }
   .fav-btn.is-fav {
     background-color: #5D7052;
@@ -100,7 +95,6 @@ tailwind.config = {
     border-color: #5D7052;
   }
 
-  /* 手风琴平滑 */
   details > summary { list-style: none; cursor: pointer; }
   details > summary::-webkit-details-marker { display: none; }
   details[open] .chev { transform: rotate(180deg); }
@@ -110,14 +104,14 @@ tailwind.config = {
 
 <body class="bg-paper text-humus font-sans antialiased">
 
-  <!-- ===== 导航：粘性浮动胶囊 ===== -->
+  <!-- 导航 -->
   <header class="sticky top-4 z-40 mx-auto max-w-5xl px-4">
     <nav class="flex items-center justify-between rounded-full bg-white/70 backdrop-blur-md border border-wood/50 shadow-soft px-4 py-2.5">
       <div class="flex items-center gap-3">
         <div class="h-9 w-9 rounded-full bg-moss flex items-center justify-center text-mist">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C7 7 7 12 12 22C17 12 17 7 12 2Z"/></svg>
         </div>
-        <span class="font-serif font-semibold text-lg">日课</span>
+        <span id="siteName" class="font-serif font-semibold text-lg">日课</span>
       </div>
       <div class="hidden md:flex items-center gap-6 text-sm text-bark">
         <a href="#wisdom" class="hover:text-moss transition-colors duration-300">每日智慧</a>
@@ -130,39 +124,29 @@ tailwind.config = {
     </nav>
   </header>
 
-  <!-- ===== Hero + 今日智慧 ===== -->
+  <!-- Hero + 今日智慧 -->
   <section id="wisdom" class="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-20 pb-32">
     <div class="blob w-72 h-72 bg-moss/20 -top-10 left-1/4"></div>
     <div class="blob w-64 h-64 bg-terracotta/20 top-40 right-10"></div>
 
     <div class="relative max-w-4xl mx-auto text-center">
       <p class="text-sm tracking-widest text-hay uppercase mb-4">Daily Wisdom</p>
-      <h1 class="font-serif font-bold text-5xl md:text-7xl leading-tight mb-6">
-        让今日的智慧<br class="hidden md:block"/> 像石头一样落进心里
-      </h1>
-      <p class="text-bark/80 max-w-xl mx-auto mb-10">
-        每日一则，慢慢读。喜欢的可以收藏，也可以抽一签，遇见另一句话。
-      </p>
+      <h1 id="heroTitle" class="font-serif font-bold text-5xl md:text-7xl leading-tight mb-6"></h1>
+      <p id="heroDesc" class="text-bark/80 max-w-xl mx-auto mb-10"></p>
 
-      <!-- 今日智慧主卡 -->
       <article class="relative mx-auto max-w-2xl text-left bg-cream border border-wood/50 rounded-[2rem] rounded-tl-[4rem] shadow-soft p-8 md:p-12">
         <div class="flex items-start justify-between gap-4 mb-6">
           <div class="text-xs text-hay flex items-center gap-2">
-            <span>今日</span><span class="w-1 h-1 rounded-full bg-hay/50"></span><span id="todayDate"></span>
+            <span id="todayLabel">今日</span><span class="w-1 h-1 rounded-full bg-hay/50"></span><span id="todayDate"></span>
           </div>
-          <!-- 收藏按钮 -->
           <button
+            id="favToday"
             class="fav-btn shrink-0 h-10 px-4 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95"
             data-id="w-today"
-            data-text="自然中无直线，心中亦无绝对的直路。"
-          >
-            ♡ 收藏
-          </button>
+          ></button>
         </div>
-        <blockquote class="font-serif text-2xl md:text-3xl leading-relaxed text-humus">
-          「自然中无直线，心中亦无绝对的直路。」
-        </blockquote>
-        <p class="mt-6 text-sm text-hay">—— 今日智慧 · 侘寂一则</p>
+        <blockquote id="todayQuote" class="font-serif text-2xl md:text-3xl leading-relaxed text-humus"></blockquote>
+        <p id="todaySource" class="mt-6 text-sm text-hay"></p>
       </article>
 
       <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -176,38 +160,30 @@ tailwind.config = {
     </div>
   </section>
 
-  <!-- ===== 抽签区 ===== -->
+  <!-- 抽签区 -->
   <section id="draw" class="relative overflow-hidden px-4 sm:px-6 lg:px-8 py-32 bg-stone/30">
     <div class="blob w-80 h-80 bg-sand/60 -bottom-20 left-0"></div>
     <div class="relative max-w-5xl mx-auto">
       <div class="text-center mb-14">
         <p class="text-sm tracking-widest text-hay uppercase mb-3">Draw a Lot</p>
-        <h2 class="font-serif font-bold text-4xl md:text-5xl">静心一抽</h2>
-        <p class="mt-4 text-bark/70 max-w-lg mx-auto">按下按钮，像从布袋里摸出一张纸条。结果会轻轻落下。</p>
+        <h2 id="drawSectionTitle" class="font-serif font-bold text-4xl md:text-5xl"></h2>
+        <p id="drawSectionDesc" class="mt-4 text-bark/70 max-w-lg mx-auto"></p>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-        <!-- 左：抽签按钮与说明 -->
         <div class="text-center lg:text-left">
           <button id="drawBtn" class="relative inline-flex items-center justify-center w-40 h-40 rounded-drop bg-moss text-mist shadow-float hover:scale-105 active:scale-95 transition-all duration-500">
-            <span class="font-serif text-xl font-semibold leading-tight">抽<br/>一签</span>
+            <span id="drawBtnText" class="font-serif text-xl font-semibold leading-tight"></span>
           </button>
-          <p class="mt-6 text-sm text-hay max-w-xs mx-auto lg:mx-0">
-            每次抽取从签池中随机一则。抽到喜欢的，可以立刻收藏。
-          </p>
+          <p id="drawHint" class="mt-6 text-sm text-hay max-w-xs mx-auto lg:mx-0"></p>
         </div>
 
-        <!-- 右：签文结果卡 -->
         <div id="drawResult" class="relative">
           <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float p-8 md:p-10 rotate-[-2deg]">
             <p class="text-xs text-hay mb-4">签文</p>
-            <blockquote id="drawText" class="font-serif text-2xl md:text-3xl leading-relaxed text-humus">
-              点击左侧「抽一签」，让一句话落在今天。
-            </blockquote>
+            <blockquote id="drawText" class="font-serif text-2xl md:text-3xl leading-relaxed text-humus"></blockquote>
             <div class="mt-8 flex flex-wrap gap-3">
-              <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95" disabled>
-                ♡ 收藏此签
-              </button>
+              <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95" disabled></button>
               <button id="drawAgain" class="h-11 px-6 rounded-full border-2 border-wood text-bark text-sm font-bold hover:bg-moss/10 hover:scale-105 active:scale-95 transition-all duration-300">
                 再抽一次
               </button>
@@ -218,7 +194,7 @@ tailwind.config = {
     </div>
   </section>
 
-  <!-- ===== 收藏区 ===== -->
+  <!-- 收藏区 -->
   <section id="collection" class="px-4 sm:px-6 lg:px-8 py-32">
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
@@ -226,24 +202,22 @@ tailwind.config = {
           <p class="text-sm tracking-widest text-hay uppercase mb-3">Collection</p>
           <h2 class="font-serif font-bold text-4xl md:text-5xl">我的收藏</h2>
         </div>
-        <p id="favCount" class="text-sm text-hay">已收藏 0 则</p>
+        <p id="favCount" class="text-sm text-hay"></p>
       </div>
 
-      <!-- 空状态 -->
       <div id="emptyState" class="text-center py-20">
         <div class="mx-auto w-32 h-32 rounded-drop bg-moss/10 flex items-center justify-center mb-6">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5D7052" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
         </div>
-        <p class="font-serif text-2xl text-humus mb-2">还没有收藏</p>
-        <p class="text-hay text-sm">遇到喜欢的一句话，轻轻收下它。</p>
+        <p id="favEmptyTitle" class="font-serif text-2xl text-humus mb-2"></p>
+        <p id="favEmptyDesc" class="text-hay text-sm"></p>
       </div>
 
-      <!-- 收藏网格 -->
       <div id="favGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
     </div>
   </section>
 
-  <!-- ===== FAQ（风格示例：有机圆角手风琴） ===== -->
+  <!-- FAQ -->
   <section class="px-4 sm:px-6 lg:px-8 py-24 bg-sand/30">
     <div class="max-w-3xl mx-auto">
       <h2 class="font-serif font-bold text-3xl md:text-4xl mb-8 text-center">小问答</h2>
@@ -260,13 +234,13 @@ tailwind.config = {
             抽签结果是固定的吗？
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D7052" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
-          <p class="mt-4 text-sm text-bark/80">签池在 JS 里，可自行替换。每次随机抽取，同一则可能重复出现。</p>
+          <p class="mt-4 text-sm text-bark/80">签池在 quotes.js 里，可自行替换。每次随机抽取，同一则可能重复出现。</p>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- ===== Footer ===== -->
+  <!-- Footer -->
   <footer class="bg-[#2C2C24] text-mist px-4 sm:px-6 lg:px-8 py-16">
     <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-10">
       <div class="md:col-span-2">
@@ -303,172 +277,184 @@ tailwind.config = {
     </div>
   </footer>
 
-<script>
-  // ===== 数据 =====
-  const WISDOMS = [
-    "自然中无直线，心中亦无绝对的直路。",
-    "慢一点，让脚步追上呼吸。",
-    "不完美之处，正是光进来的地方。",
-    "像石头被水磨圆，时间会替你抚平棱角。",
-    "今日之事，今日足矣；明日之忧，明日再担。",
-    "留白不是空，是让心可以落脚。",
-    "一棵树不急着长大，它只是每天向光。",
-    "拾起河石的人，先学会了弯腰。",
-    "风不推山，山自静；心不逐念，念自息。",
-    "把今天过成一张未漂白的纸，干净但不刺眼。",
-  ];
+  <!-- 先加载内容，再加载页面逻辑 -->
+  <script src="quotes.js"></script>
+  <script>
+    const Q = window.QUOTES;
+    const UI = Q.ui;
 
-  const DRAW_POOL = [
-    "遇水则柔，遇石则让，遇光则明。",
-    "你所等待的，也在等你走近一步。",
-    "不争一时之直，方得长久之曲。",
-    "此刻的安静，是下一段路的根。",
-    "放下手中的尺，才量得出天地。",
-    "像种子一样，先向下，再向上。",
-    "今日宜慢，宜读，宜收藏一句好话。",
-    "答案不在远方，在你愿意停下的地方。",
-  ];
+    // ===== 填充 UI 文案 =====
+    document.getElementById("siteName").textContent = UI.siteName;
+    document.getElementById("heroTitle").innerHTML = UI.heroTitle;
+    document.getElementById("heroDesc").textContent = UI.heroDesc;
+    document.getElementById("todayLabel").textContent = UI.todayLabel;
+    document.getElementById("todaySource").textContent = UI.todaySource;
+    document.getElementById("drawSectionTitle").textContent = UI.drawSectionTitle;
+    document.getElementById("drawSectionDesc").textContent = UI.drawSectionDesc;
+    document.getElementById("drawBtnText").innerHTML = UI.drawBtnText;
+    document.getElementById("drawHint").textContent = UI.drawHint;
+    document.getElementById("drawText").textContent = UI.drawEmpty;
+    document.getElementById("favEmptyTitle").textContent = UI.favEmptyTitle;
+    document.getElementById("favEmptyDesc").textContent = UI.favEmptyDesc;
 
-  // ===== 收藏（localStorage） =====
-  const STORAGE_KEY = "organic_favs_v1";
-  const favs = new Map(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    // ===== 今日智慧：按日期取，同一天同一条 =====
+    function getDailyQuote() {
+      const list = Q.daily;
+      if (!list.length) return "（请在 quotes.js 中添加句子）";
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const dayIndex = Math.floor((now - start) / 86400000);
+      return list[dayIndex % list.length];
+    }
 
-  const favGrid   = document.getElementById("favGrid");
-  const emptyState= document.getElementById("emptyState");
-  const favCount  = document.getElementById("favCount");
-
-  function saveFavs() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...favs.entries()]));
-  }
-
-  function renderFavs() {
-    favGrid.innerHTML = "";
-    favCount.textContent = `已收藏 ${favs.size} 则`;
-    emptyState.style.display = favs.size ? "none" : "block";
-
-    const radii = [
-      "rounded-[2rem] rounded-tl-[4rem]",
-      "rounded-[2rem] rounded-br-[5rem]",
-      "rounded-[2rem] rounded-tr-[4rem]",
-      "rounded-[2rem] rounded-bl-[5rem]",
-      "rounded-[3rem] rounded-tl-[2rem]",
-      "rounded-[2rem] rounded-br-[4rem]",
-    ];
-
-    [...favs.entries()].forEach(([id, text], i) => {
-      const card = document.createElement("article");
-      card.className = `card-hover bg-cream border border-wood/50 ${radii[i % radii.length]} shadow-soft p-6 md:p-8 flex flex-col justify-between`;
-      card.innerHTML = `
-        <div>
-          <p class="text-xs text-hay mb-3 flex items-center gap-2">
-            <span>收藏</span><span class="w-1 h-1 rounded-full bg-hay/50"></span>
-            <span>${id.startsWith("draw") ? "签文" : "智慧"}</span>
-          </p>
-          <blockquote class="font-serif text-xl leading-relaxed text-humus">「${text}」</blockquote>
-        </div>
-        <div class="mt-6 flex justify-end">
-          <button class="remove-fav text-sm text-hay hover:text-ochre transition-colors duration-300" data-id="${id}">
-            取消收藏
-          </button>
-        </div>
-      `;
-      favGrid.appendChild(card);
+    const todayQuoteText = getDailyQuote();
+    document.getElementById("todayQuote").textContent = `「${todayQuoteText}」`;
+    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("zh-CN", {
+      month: "long", day: "numeric", weekday: "long"
     });
 
-    favGrid.querySelectorAll(".remove-fav").forEach(btn => {
-      btn.addEventListener("click", () => {
-        favs.delete(btn.dataset.id);
-        saveFavs();
-        renderFavs();
-        syncFavButtons();
+    // ===== 收藏 =====
+    const STORAGE_KEY = "organic_favs_v1";
+    const favs = new Map(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    const favGrid    = document.getElementById("favGrid");
+    const emptyState = document.getElementById("emptyState");
+    const favCount   = document.getElementById("favCount");
+    const favToday   = document.getElementById("favToday");
+
+    // 今日智慧收藏按钮初始化
+    favToday.dataset.text = todayQuoteText;
+    favToday.dataset.label = UI.favBtn;
+
+    function saveFavs() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...favs.entries()]));
+    }
+
+    function renderFavs() {
+      favGrid.innerHTML = "";
+      favCount.textContent = `${UI.favCountPrefix} ${favs.size} ${UI.favCountSuffix}`;
+      emptyState.style.display = favs.size ? "none" : "block";
+
+      const radii = [
+        "rounded-[2rem] rounded-tl-[4rem]",
+        "rounded-[2rem] rounded-br-[5rem]",
+        "rounded-[2rem] rounded-tr-[4rem]",
+        "rounded-[2rem] rounded-bl-[5rem]",
+        "rounded-[3rem] rounded-tl-[2rem]",
+        "rounded-[2rem] rounded-br-[4rem]",
+      ];
+
+      [...favs.entries()].forEach(([id, text], i) => {
+        const card = document.createElement("article");
+        card.className = `card-hover bg-cream border border-wood/50 ${radii[i % radii.length]} shadow-soft p-6 md:p-8 flex flex-col justify-between`;
+        card.innerHTML = `
+          <div>
+            <p class="text-xs text-hay mb-3 flex items-center gap-2">
+              <span>收藏</span><span class="w-1 h-1 rounded-full bg-hay/50"></span>
+              <span>${id.startsWith("draw") ? "签文" : "智慧"}</span>
+            </p>
+            <blockquote class="font-serif text-xl leading-relaxed text-humus">「${text}」</blockquote>
+          </div>
+          <div class="mt-6 flex justify-end">
+            <button class="remove-fav text-sm text-hay hover:text-ochre transition-colors duration-300" data-id="${id}">
+              取消收藏
+            </button>
+          </div>
+        `;
+        favGrid.appendChild(card);
       });
-    });
-  }
 
-  function syncFavButtons() {
-    document.querySelectorAll(".fav-btn[data-id]").forEach(btn => {
-      const isFav = favs.has(btn.dataset.id);
-      btn.classList.toggle("is-fav", isFav);
-      btn.innerHTML = isFav ? "♥ 已收藏" : (btn.dataset.label || "♡ 收藏");
-      if (btn.dataset.label === undefined) btn.dataset.label = isFav ? "♡ 收藏" : btn.innerHTML;
-    });
-  }
+      favGrid.querySelectorAll(".remove-fav").forEach(btn => {
+        btn.addEventListener("click", () => {
+          favs.delete(btn.dataset.id);
+          saveFavs();
+          renderFavs();
+          syncFavButtons();
+        });
+      });
+    }
 
-  // 今日智慧收藏按钮
-  document.querySelectorAll(".fav-btn[data-id]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.id;
-      if (favs.has(id)) {
-        favs.delete(id);
+    function syncFavButtons() {
+      // 今日智慧按钮
+      const isTodayFav = favs.has("w-today");
+      favToday.classList.toggle("is-fav", isTodayFav);
+      favToday.textContent = isTodayFav ? UI.favBtnActive : UI.favBtn;
+
+      // 抽签按钮
+      const favDrawBtn = document.getElementById("favDraw");
+      if (favDrawBtn.dataset.id) {
+        const isDrawFav = favs.has(favDrawBtn.dataset.id);
+        favDrawBtn.classList.toggle("is-fav", isDrawFav);
+        favDrawBtn.textContent = isDrawFav ? UI.favDrawBtnActive : UI.favDrawBtn;
+      }
+    }
+
+    favToday.addEventListener("click", () => {
+      if (favs.has("w-today")) {
+        favs.delete("w-today");
       } else {
-        favs.set(id, btn.dataset.text);
+        favs.set("w-today", todayQuoteText);
       }
       saveFavs();
       renderFavs();
       syncFavButtons();
     });
-  });
 
-  // ===== 抽签 =====
-  const drawBtn    = document.getElementById("drawBtn");
-  const drawAgain  = document.getElementById("drawAgain");
-  const drawText   = document.getElementById("drawText");
-  const drawResult = document.getElementById("drawResult");
-  const favDraw    = document.getElementById("favDraw");
+    // ===== 抽签 =====
+    const drawBtn    = document.getElementById("drawBtn");
+    const drawAgain  = document.getElementById("drawAgain");
+    const drawText   = document.getElementById("drawText");
+    const drawResult = document.getElementById("drawResult");
+    const favDraw    = document.getElementById("favDraw");
 
-  let currentDrawId = null;
-  let currentDrawText = null;
+    let currentDrawId = null;
+    let currentDrawText = null;
 
-  function draw() {
-    const text = DRAW_POOL[Math.floor(Math.random() * DRAW_POOL.length)];
-    currentDrawText = text;
-    currentDrawId = "draw-" + Date.now();
+    function draw() {
+      const pool = Q.draw;
+      if (!pool.length) {
+        drawText.textContent = "（请在 quotes.js 的 draw 中添加签文）";
+        return;
+      }
+      const text = pool[Math.floor(Math.random() * pool.length)];
+      currentDrawText = text;
+      currentDrawId = "draw-" + Date.now();
 
-    drawText.textContent = `「${text}」`;
-    drawResult.classList.remove("draw-enter");
-    void drawResult.offsetWidth; // 重置动画
-    drawResult.classList.add("draw-enter");
+      drawText.textContent = `「${text}」`;
+      drawResult.classList.remove("draw-enter");
+      void drawResult.offsetWidth;
+      drawResult.classList.add("draw-enter");
 
-    favDraw.disabled = false;
-    favDraw.dataset.id = currentDrawId;
-    favDraw.dataset.text = text;
-    favDraw.dataset.label = "♡ 收藏此签";
-    favDraw.classList.remove("is-fav");
-    favDraw.innerHTML = "♡ 收藏此签";
-  }
-
-  drawBtn.addEventListener("click", draw);
-  drawAgain.addEventListener("click", draw);
-
-  favDraw.addEventListener("click", () => {
-    if (!currentDrawId) return;
-    if (favs.has(currentDrawId)) {
-      favs.delete(currentDrawId);
-    } else {
-      favs.set(currentDrawId, currentDrawText);
+      favDraw.disabled = false;
+      favDraw.dataset.id = currentDrawId;
+      favDraw.dataset.text = text;
+      favDraw.classList.remove("is-fav");
+      favDraw.textContent = UI.favDrawBtn;
     }
-    saveFavs();
+
+    drawBtn.addEventListener("click", draw);
+    drawAgain.addEventListener("click", draw);
+
+    favDraw.addEventListener("click", () => {
+      if (!currentDrawId) return;
+      if (favs.has(currentDrawId)) {
+        favs.delete(currentDrawId);
+      } else {
+        favs.set(currentDrawId, currentDrawText);
+      }
+      saveFavs();
+      renderFavs();
+      syncFavButtons();
+    });
+
+    document.getElementById("navDraw").addEventListener("click", () => {
+      document.getElementById("draw").scrollIntoView({ behavior: "smooth" });
+      setTimeout(draw, 400);
+    });
+
+    // ===== 初始化 =====
     renderFavs();
-    // 更新当前抽签按钮状态
-    const isFav = favs.has(currentDrawId);
-    favDraw.classList.toggle("is-fav", isFav);
-    favDraw.innerHTML = isFav ? "♥ 已收藏" : "♡ 收藏此签";
-  });
-
-  // 导航「静心一抽」
-  document.getElementById("navDraw").addEventListener("click", () => {
-    document.getElementById("draw").scrollIntoView({ behavior: "smooth" });
-    setTimeout(draw, 400);
-  });
-
-  // 今日日期
-  document.getElementById("todayDate").textContent = new Date().toLocaleDateString("zh-CN", {
-    month: "long", day: "numeric", weekday: "long"
-  });
-
-  // ===== 初始化 =====
-  renderFavs();
-  syncFavButtons();
-</script>
+    syncFavButtons();
+  </script>
 </body>
 </html>
