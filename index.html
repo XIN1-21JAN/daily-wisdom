@@ -98,27 +98,7 @@ tailwind.config = {
 
   .hidden-important { display: none !important; }
 
-  /* === LOGO 色（取自原主题 moss 绿，作为品牌主色）=== */
-  :root {
-    --logo-color: #5D7052;
-  }
-
-  /* 标题 · logo 色 */
-  .main-title-logo {
-    color: var(--logo-color);
-  }
-
-  /* 会长说 · logo 色 */
-  .chairman-says {
-    color: var(--logo-color);
-  }
-
-  /* 我的收藏（收藏页标题）· logo 色 */
-  .fav-title-logo {
-    color: var(--logo-color);
-  }
-
-  /* 抽一籤按钮：与会长说同尺寸的迷你按钮 */
+  /* 抽一籤迷你按钮：直接使用 moss 色 */
   .mini-draw-btn {
     display: inline-flex;
     align-items: center;
@@ -126,9 +106,9 @@ tailwind.config = {
     height: 2.4rem;
     padding: 0 1.2rem;
     border-radius: 9999px;
-    border: 2px solid var(--logo-color);
+    border: 2px solid #5D7052;
     background: transparent;
-    color: var(--logo-color);
+    color: #5D7052;
     font-size: 1rem;
     font-weight: 700;
     font-family: 'Nunito', system-ui, sans-serif;
@@ -138,7 +118,7 @@ tailwind.config = {
     transition: background .25s, color .25s, transform .15s;
   }
   .mini-draw-btn:hover {
-    background: var(--logo-color);
+    background: #5D7052;
     color: #fff;
   }
   .mini-draw-btn:active {
@@ -178,12 +158,12 @@ tailwind.config = {
       <div class="blob w-64 h-64 bg-terracotta/20 top-40 right-10"></div>
 
       <div class="relative max-w-4xl mx-auto text-center">
-        <!-- DAILY WISDOM → Awaken the innate love within your heart. -->
+        <!-- 顶部小语 -->
         <p class="text-sm tracking-widest text-hay uppercase mb-4">Awaken the innate love within your heart.</p>
 
-        <!-- 标题 · logo 色 -->
+        <!-- 标题 · 用 Tailwind 的 text-moss 确保颜色生效 -->
         <div class="relative inline-block mb-10">
-          <h1 id="heroTitle" class="main-title-logo font-serif font-bold text-4xl md:text-5xl leading-tight"></h1>
+          <h1 id="heroTitle" class="text-moss font-serif font-bold text-4xl md:text-5xl leading-tight"></h1>
           <p id="heroSub" class="absolute right-0 -bottom-6 text-sm text-hay whitespace-nowrap"></p>
         </div>
 
@@ -207,15 +187,15 @@ tailwind.config = {
     </section>
   </main>
 
-  <!-- 抽签页（DRAW A LOT 已删，我的收藏按钮已删） -->
+  <!-- 抽签页 -->
   <main id="page-draw" class="page">
     <section id="draw" class="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-20 pb-24 bg-stone/30">
       <div class="blob w-80 h-80 bg-sand/60 -bottom-20 left-0"></div>
       <div class="relative max-w-3xl mx-auto">
 
-        <!-- 会长说 + 抽一籤 并排；抽一籤缩小到会长说旁边，同尺寸 -->
+        <!-- 会长说 + 抽一籤 并排，颜色用 text-moss -->
         <div class="flex items-center justify-center gap-4 mb-10 flex-wrap">
-          <h2 id="drawSectionTitle" class="chairman-says font-serif font-bold text-4xl md:text-5xl"></h2>
+          <h2 id="drawSectionTitle" class="text-moss font-serif font-bold text-4xl md:text-5xl"></h2>
           <button id="drawTopBtn" class="mini-draw-btn">抽一籤</button>
         </div>
 
@@ -232,7 +212,7 @@ tailwind.config = {
           </div>
         </div>
 
-        <!-- 原「我的收藏」绿色大圆按钮已删除 -->
+        <!-- 抽签页不再有「我的收藏」大按钮 -->
 
       </div>
     </section>
@@ -245,8 +225,8 @@ tailwind.config = {
         <div class="flex items-center justify-between gap-4 mb-10">
           <div>
             <p class="text-sm tracking-widest text-hay uppercase mb-3">Collection</p>
-            <!-- 我的收藏 · logo 色 -->
-            <h2 class="fav-title-logo font-serif font-bold text-4xl md:text-5xl">我的收藏</h2>
+            <!-- 我的收藏 · text-moss -->
+            <h2 class="text-moss font-serif font-bold text-4xl md:text-5xl">我的收藏</h2>
           </div>
           <button id="backHome" class="text-sm text-hay hover:text-moss transition-colors duration-300">返回每日嘉言</button>
         </div>
