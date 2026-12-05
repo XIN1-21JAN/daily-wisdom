@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>每日智慧 · 抽签 · 收藏</title>
+<title>日課 · 每日智慧 · 抽籤 · 收藏</title>
 
-<!-- 字体：Fraunces 衬线标题 + Nunito 圆润正文 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
@@ -39,13 +38,7 @@ tailwind.config = {
         lift:  '0 20px 40px -10px rgba(93,112,82,0.15)',
       },
       borderRadius: {
-        organic1: '2rem 4rem 2rem 5rem',
-        organic2: '4rem 2rem 5rem 2rem',
-        organic3: '2rem 5rem 2rem 4rem',
-        organic4: '5rem 2rem 4rem 2rem',
-        organic5: '3rem 4rem 2rem 5rem',
-        organic6: '4rem 3rem 5rem 2rem',
-        drop:     '60% 40% 30% 70% / 60% 30% 70% 40%',
+        drop: '60% 40% 30% 70% / 60% 30% 70% 40%',
       },
     },
   },
@@ -111,15 +104,15 @@ tailwind.config = {
         <div class="h-9 w-9 rounded-full bg-moss flex items-center justify-center text-mist">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C7 7 7 12 12 22C17 12 17 7 12 2Z"/></svg>
         </div>
-        <span id="siteName" class="font-serif font-semibold text-lg">日课</span>
+        <span id="siteName" class="font-serif font-semibold text-lg">日課</span>
       </div>
       <div class="hidden md:flex items-center gap-6 text-sm text-bark">
         <a href="#wisdom" class="hover:text-moss transition-colors duration-300">每日智慧</a>
-        <a href="#draw" class="hover:text-moss transition-colors duration-300">抽签</a>
+        <a href="#draw" class="hover:text-moss transition-colors duration-300">抽籤</a>
         <a href="#collection" class="hover:text-moss transition-colors duration-300">收藏</a>
       </div>
       <button id="navDraw" class="rounded-full bg-moss text-mist px-5 h-10 text-sm font-bold shadow-soft hover:scale-105 active:scale-95 transition-all duration-300">
-        静心一抽
+        靜心一抽
       </button>
     </nav>
   </header>
@@ -151,7 +144,7 @@ tailwind.config = {
 
       <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
         <a href="#draw" class="inline-flex items-center justify-center h-12 px-8 rounded-full bg-moss text-mist font-bold shadow-soft hover:scale-105 hover:shadow-lift active:scale-95 transition-all duration-300">
-          抽一签
+          抽一籤
         </a>
         <a href="#collection" class="inline-flex items-center justify-center h-12 px-8 rounded-full border-2 border-terracotta text-terracotta font-bold hover:bg-terracotta/5 hover:scale-105 active:scale-95 transition-all duration-300">
           看收藏
@@ -160,7 +153,7 @@ tailwind.config = {
     </div>
   </section>
 
-  <!-- 抽签区 -->
+  <!-- 抽籤區 -->
   <section id="draw" class="relative overflow-hidden px-4 sm:px-6 lg:px-8 py-32 bg-stone/30">
     <div class="blob w-80 h-80 bg-sand/60 -bottom-20 left-0"></div>
     <div class="relative max-w-5xl mx-auto">
@@ -180,7 +173,7 @@ tailwind.config = {
 
         <div id="drawResult" class="relative">
           <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float p-8 md:p-10 rotate-[-2deg]">
-            <p class="text-xs text-hay mb-4">签文</p>
+            <p class="text-xs text-hay mb-4">籤文</p>
             <blockquote id="drawText" class="font-serif text-2xl md:text-3xl leading-relaxed text-humus"></blockquote>
             <div class="mt-8 flex flex-wrap gap-3">
               <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95" disabled></button>
@@ -194,7 +187,7 @@ tailwind.config = {
     </div>
   </section>
 
-  <!-- 收藏区 -->
+  <!-- 收藏區 -->
   <section id="collection" class="px-4 sm:px-6 lg:px-8 py-32">
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
@@ -220,21 +213,21 @@ tailwind.config = {
   <!-- FAQ -->
   <section class="px-4 sm:px-6 lg:px-8 py-24 bg-sand/30">
     <div class="max-w-3xl mx-auto">
-      <h2 class="font-serif font-bold text-3xl md:text-4xl mb-8 text-center">小问答</h2>
+      <h2 class="font-serif font-bold text-3xl md:text-4xl mb-8 text-center">小問答</h2>
       <div class="space-y-4">
         <details class="bg-cream border border-wood/60 rounded-[2rem] px-6 py-5 shadow-soft">
           <summary class="flex items-center justify-between font-bold text-bark">
-            收藏会保存在哪里？
+            收藏會保存在哪裡？
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D7052" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
-          <p class="mt-4 text-sm text-bark/80">当前演示保存在浏览器 localStorage，刷新不丢。接入后端后可同步到账号。</p>
+          <p class="mt-4 text-sm text-bark/80">保存在瀏覽器 localStorage，刷新不丟。接入後端後可同步到帳號。</p>
         </details>
         <details class="bg-cream border border-wood/60 rounded-[2rem] px-6 py-5 shadow-soft">
           <summary class="flex items-center justify-between font-bold text-bark">
-            抽签结果是固定的吗？
+            抽籤會不會重複？
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D7052" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
-          <p class="mt-4 text-sm text-bark/80">签池在 quotes.js 里，可自行替换。每次随机抽取，同一则可能重复出现。</p>
+          <p class="mt-4 text-sm text-bark/80">會盡量不重複：已抽過的句子會記錄在 localStorage，全部抽完後才重新洗牌。</p>
         </details>
       </div>
     </div>
@@ -248,213 +241,22 @@ tailwind.config = {
           <div class="h-9 w-9 rounded-full bg-moss flex items-center justify-center">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3F4F1" stroke-width="2"><path d="M12 2C7 7 7 12 12 22C17 12 17 7 12 2Z"/></svg>
           </div>
-          <span class="font-serif font-semibold text-lg">日课</span>
+          <span class="font-serif font-semibold text-lg">日課</span>
         </div>
-        <p class="text-sm text-mist/60 max-w-sm">每日智慧，慢慢收藏。侘寂之道，自然中无直线。</p>
+        <p class="text-sm text-mist/60 max-w-sm">每日智慧，慢慢收藏。自然中無直線。</p>
       </div>
       <div>
         <p class="font-bold mb-3 text-sm">探索</p>
         <ul class="space-y-2 text-sm text-mist/60">
           <li><a href="#wisdom" class="hover:text-mist transition-colors">每日智慧</a></li>
-          <li><a href="#draw" class="hover:text-mist transition-colors">抽签</a></li>
+          <li><a href="#draw" class="hover:text-mist transition-colors">抽籤</a></li>
           <li><a href="#collection" class="hover:text-mist transition-colors">收藏</a></li>
         </ul>
       </div>
       <div>
-        <p class="font-bold mb-3 text-sm">关注</p>
+        <p class="font-bold mb-3 text-sm">關注</p>
         <div class="flex gap-3">
           <a href="#" class="h-10 w-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-moss transition-colors duration-300">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
           </a>
-          <a href="#" class="h-10 w-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors duration-300">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="max-w-6xl mx-auto mt-12 pt-6 border-t border-white/10 text-xs text-mist/40">
-      © 2026 日课 · Organic / Natural 风格示例
-    </div>
-  </footer>
-
-  <!-- 先加载内容，再加载页面逻辑 -->
-  <script src="quotes.js"></script>
-  <script>
-    const Q = window.QUOTES;
-    const UI = Q.ui;
-
-    // ===== 填充 UI 文案 =====
-    document.getElementById("siteName").textContent = UI.siteName;
-    document.getElementById("heroTitle").innerHTML = UI.heroTitle;
-    document.getElementById("heroDesc").textContent = UI.heroDesc;
-    document.getElementById("todayLabel").textContent = UI.todayLabel;
-    document.getElementById("todaySource").textContent = UI.todaySource;
-    document.getElementById("drawSectionTitle").textContent = UI.drawSectionTitle;
-    document.getElementById("drawSectionDesc").textContent = UI.drawSectionDesc;
-    document.getElementById("drawBtnText").innerHTML = UI.drawBtnText;
-    document.getElementById("drawHint").textContent = UI.drawHint;
-    document.getElementById("drawText").textContent = UI.drawEmpty;
-    document.getElementById("favEmptyTitle").textContent = UI.favEmptyTitle;
-    document.getElementById("favEmptyDesc").textContent = UI.favEmptyDesc;
-
-    // ===== 今日智慧：按日期取，同一天同一条 =====
-    function getDailyQuote() {
-      const list = Q.daily;
-      if (!list.length) return "（请在 quotes.js 中添加句子）";
-      const now = new Date();
-      const start = new Date(now.getFullYear(), 0, 0);
-      const dayIndex = Math.floor((now - start) / 86400000);
-      return list[dayIndex % list.length];
-    }
-
-    const todayQuoteText = getDailyQuote();
-    document.getElementById("todayQuote").textContent = `「${todayQuoteText}」`;
-    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("zh-CN", {
-      month: "long", day: "numeric", weekday: "long"
-    });
-
-    // ===== 收藏 =====
-    const STORAGE_KEY = "organic_favs_v1";
-    const favs = new Map(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
-
-    const favGrid    = document.getElementById("favGrid");
-    const emptyState = document.getElementById("emptyState");
-    const favCount   = document.getElementById("favCount");
-    const favToday   = document.getElementById("favToday");
-
-    // 今日智慧收藏按钮初始化
-    favToday.dataset.text = todayQuoteText;
-    favToday.dataset.label = UI.favBtn;
-
-    function saveFavs() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...favs.entries()]));
-    }
-
-    function renderFavs() {
-      favGrid.innerHTML = "";
-      favCount.textContent = `${UI.favCountPrefix} ${favs.size} ${UI.favCountSuffix}`;
-      emptyState.style.display = favs.size ? "none" : "block";
-
-      const radii = [
-        "rounded-[2rem] rounded-tl-[4rem]",
-        "rounded-[2rem] rounded-br-[5rem]",
-        "rounded-[2rem] rounded-tr-[4rem]",
-        "rounded-[2rem] rounded-bl-[5rem]",
-        "rounded-[3rem] rounded-tl-[2rem]",
-        "rounded-[2rem] rounded-br-[4rem]",
-      ];
-
-      [...favs.entries()].forEach(([id, text], i) => {
-        const card = document.createElement("article");
-        card.className = `card-hover bg-cream border border-wood/50 ${radii[i % radii.length]} shadow-soft p-6 md:p-8 flex flex-col justify-between`;
-        card.innerHTML = `
-          <div>
-            <p class="text-xs text-hay mb-3 flex items-center gap-2">
-              <span>收藏</span><span class="w-1 h-1 rounded-full bg-hay/50"></span>
-              <span>${id.startsWith("draw") ? "签文" : "智慧"}</span>
-            </p>
-            <blockquote class="font-serif text-xl leading-relaxed text-humus">「${text}」</blockquote>
-          </div>
-          <div class="mt-6 flex justify-end">
-            <button class="remove-fav text-sm text-hay hover:text-ochre transition-colors duration-300" data-id="${id}">
-              取消收藏
-            </button>
-          </div>
-        `;
-        favGrid.appendChild(card);
-      });
-
-      favGrid.querySelectorAll(".remove-fav").forEach(btn => {
-        btn.addEventListener("click", () => {
-          favs.delete(btn.dataset.id);
-          saveFavs();
-          renderFavs();
-          syncFavButtons();
-        });
-      });
-    }
-
-    function syncFavButtons() {
-      // 今日智慧按钮
-      const isTodayFav = favs.has("w-today");
-      favToday.classList.toggle("is-fav", isTodayFav);
-      favToday.textContent = isTodayFav ? UI.favBtnActive : UI.favBtn;
-
-      // 抽签按钮
-      const favDrawBtn = document.getElementById("favDraw");
-      if (favDrawBtn.dataset.id) {
-        const isDrawFav = favs.has(favDrawBtn.dataset.id);
-        favDrawBtn.classList.toggle("is-fav", isDrawFav);
-        favDrawBtn.textContent = isDrawFav ? UI.favDrawBtnActive : UI.favDrawBtn;
-      }
-    }
-
-    favToday.addEventListener("click", () => {
-      if (favs.has("w-today")) {
-        favs.delete("w-today");
-      } else {
-        favs.set("w-today", todayQuoteText);
-      }
-      saveFavs();
-      renderFavs();
-      syncFavButtons();
-    });
-
-    // ===== 抽签 =====
-    const drawBtn    = document.getElementById("drawBtn");
-    const drawAgain  = document.getElementById("drawAgain");
-    const drawText   = document.getElementById("drawText");
-    const drawResult = document.getElementById("drawResult");
-    const favDraw    = document.getElementById("favDraw");
-
-    let currentDrawId = null;
-    let currentDrawText = null;
-
-    function draw() {
-      const pool = Q.draw;
-      if (!pool.length) {
-        drawText.textContent = "（请在 quotes.js 的 draw 中添加签文）";
-        return;
-      }
-      const text = pool[Math.floor(Math.random() * pool.length)];
-      currentDrawText = text;
-      currentDrawId = "draw-" + Date.now();
-
-      drawText.textContent = `「${text}」`;
-      drawResult.classList.remove("draw-enter");
-      void drawResult.offsetWidth;
-      drawResult.classList.add("draw-enter");
-
-      favDraw.disabled = false;
-      favDraw.dataset.id = currentDrawId;
-      favDraw.dataset.text = text;
-      favDraw.classList.remove("is-fav");
-      favDraw.textContent = UI.favDrawBtn;
-    }
-
-    drawBtn.addEventListener("click", draw);
-    drawAgain.addEventListener("click", draw);
-
-    favDraw.addEventListener("click", () => {
-      if (!currentDrawId) return;
-      if (favs.has(currentDrawId)) {
-        favs.delete(currentDrawId);
-      } else {
-        favs.set(currentDrawId, currentDrawText);
-      }
-      saveFavs();
-      renderFavs();
-      syncFavButtons();
-    });
-
-    document.getElementById("navDraw").addEventListener("click", () => {
-      document.getElementById("draw").scrollIntoView({ behavior: "smooth" });
-      setTimeout(draw, 400);
-    });
-
-    // ===== 初始化 =====
-    renderFavs();
-    syncFavButtons();
-  </script>
-</body>
-</html>
+          <a href="#" class="h-10 w-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-ter
