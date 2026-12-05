@@ -88,11 +88,6 @@ tailwind.config = {
     border-color: #5D7052;
   }
 
-  details > summary { list-style: none; cursor: pointer; }
-  details > summary::-webkit-details-marker { display: none; }
-  details[open] .chev { transform: rotate(180deg); }
-  .chev { transition: transform .3s ease; }
-
   .page { display: none; }
   .page.active { display: block; }
 
@@ -102,6 +97,53 @@ tailwind.config = {
   #favModal.hidden .modal-card { transform: scale(.94) translateY(10px); opacity: 0; }
 
   .hidden-important { display: none !important; }
+
+  /* === LOGO 色（取自原主题 moss 绿，作为品牌主色）=== */
+  :root {
+    --logo-color: #5D7052;
+  }
+
+  /* 标题 · logo 色 */
+  .main-title-logo {
+    color: var(--logo-color);
+  }
+
+  /* 会长说 · logo 色 */
+  .chairman-says {
+    color: var(--logo-color);
+  }
+
+  /* 我的收藏（收藏页标题）· logo 色 */
+  .fav-title-logo {
+    color: var(--logo-color);
+  }
+
+  /* 抽一籤按钮：与会长说同尺寸的迷你按钮 */
+  .mini-draw-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.4rem;
+    padding: 0 1.2rem;
+    border-radius: 9999px;
+    border: 2px solid var(--logo-color);
+    background: transparent;
+    color: var(--logo-color);
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Nunito', system-ui, sans-serif;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .25s, color .25s, transform .15s;
+  }
+  .mini-draw-btn:hover {
+    background: var(--logo-color);
+    color: #fff;
+  }
+  .mini-draw-btn:active {
+    transform: scale(0.95);
+  }
 </style>
 </head>
 
@@ -136,14 +178,16 @@ tailwind.config = {
       <div class="blob w-64 h-64 bg-terracotta/20 top-40 right-10"></div>
 
       <div class="relative max-w-4xl mx-auto text-center">
-        <p class="text-sm tracking-widest text-hay uppercase mb-4">Daily Wisdom</p>
+        <!-- DAILY WISDOM → Awaken the innate love within your heart. -->
+        <p class="text-sm tracking-widest text-hay uppercase mb-4">Awaken the innate love within your heart.</p>
 
+        <!-- 标题 · logo 色 -->
         <div class="relative inline-block mb-10">
-          <h1 id="heroTitle" class="font-serif font-bold text-4xl md:text-5xl leading-tight"></h1>
+          <h1 id="heroTitle" class="main-title-logo font-serif font-bold text-4xl md:text-5xl leading-tight"></h1>
           <p id="heroSub" class="absolute right-0 -bottom-6 text-sm text-hay whitespace-nowrap"></p>
         </div>
 
-        <!-- 今日嘉言卡片：来源在右下角，收藏在左下角 -->
+        <!-- 今日嘉言卡片 -->
         <article class="relative mx-auto max-w-2xl text-left bg-cream border border-wood/50 rounded-[2rem] rounded-tl-[4rem] shadow-soft p-8 md:p-12">
           <div class="text-xs text-hay flex items-center gap-2 mb-6">
             <span id="todayLabel">今日</span><span class="w-1 h-1 rounded-full bg-hay/50"></span><span id="todayDate"></span>
@@ -151,13 +195,11 @@ tailwind.config = {
           <blockquote id="todayQuote" class="font-serif text-2xl md:text-3xl leading-relaxed text-humus"></blockquote>
 
           <div class="mt-8 flex items-end justify-between gap-4">
-            <!-- 左下角收藏 -->
             <button
               id="favToday"
               class="fav-btn shrink-0 h-10 px-4 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95"
               data-id="w-today"
             ></button>
-            <!-- 右下角来源 -->
             <p id="todaySource" class="text-sm text-hay text-right"></p>
           </div>
         </article>
@@ -165,13 +207,16 @@ tailwind.config = {
     </section>
   </main>
 
-  <!-- 抽签页 -->
+  <!-- 抽签页（DRAW A LOT 已删，我的收藏按钮已删） -->
   <main id="page-draw" class="page">
     <section id="draw" class="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-20 pb-24 bg-stone/30">
       <div class="blob w-80 h-80 bg-sand/60 -bottom-20 left-0"></div>
       <div class="relative max-w-3xl mx-auto">
-        <div class="text-center mb-10">
-          <h2 id="drawSectionTitle" class="font-serif font-bold text-4xl md:text-5xl"></h2>
+
+        <!-- 会长说 + 抽一籤 并排；抽一籤缩小到会长说旁边，同尺寸 -->
+        <div class="flex items-center justify-center gap-4 mb-10 flex-wrap">
+          <h2 id="drawSectionTitle" class="chairman-says font-serif font-bold text-4xl md:text-5xl"></h2>
+          <button id="drawTopBtn" class="mini-draw-btn">抽一籤</button>
         </div>
 
         <div id="drawResult" class="relative mb-10">
@@ -179,7 +224,6 @@ tailwind.config = {
             <p class="text-xs text-hay mb-4">籤文</p>
             <blockquote id="drawText" class="font-serif text-2xl md:text-3xl leading-relaxed text-humus"></blockquote>
             <div class="mt-8 flex flex-wrap gap-3">
-              <!-- 未抽签前隐藏 -->
               <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95 hidden-important" disabled></button>
               <button id="drawAgain" class="h-11 px-6 rounded-full border-2 border-wood text-bark text-sm font-bold hover:bg-moss/10 hover:scale-105 active:scale-95 transition-all duration-300">
                 按一下
@@ -188,12 +232,8 @@ tailwind.config = {
           </div>
         </div>
 
-        <!-- 绿色圆形按钮：点它直接去我的收藏 -->
-        <div class="text-center">
-          <button id="goCollectionBig" class="relative inline-flex items-center justify-center w-40 h-40 rounded-drop bg-moss text-mist shadow-float hover:scale-105 active:scale-95 transition-all duration-500">
-            <span class="font-serif text-lg font-semibold leading-tight px-4">我的收藏</span>
-          </button>
-        </div>
+        <!-- 原「我的收藏」绿色大圆按钮已删除 -->
+
       </div>
     </section>
   </main>
@@ -205,7 +245,8 @@ tailwind.config = {
         <div class="flex items-center justify-between gap-4 mb-10">
           <div>
             <p class="text-sm tracking-widest text-hay uppercase mb-3">Collection</p>
-            <h2 class="font-serif font-bold text-4xl md:text-5xl">我的收藏</h2>
+            <!-- 我的收藏 · logo 色 -->
+            <h2 class="fav-title-logo font-serif font-bold text-4xl md:text-5xl">我的收藏</h2>
           </div>
           <button id="backHome" class="text-sm text-hay hover:text-moss transition-colors duration-300">返回每日嘉言</button>
         </div>
@@ -264,271 +305,6 @@ tailwind.config = {
   </div>
 
   <script src="quotes.js"></script>
-  <script>
-    const Q = window.QUOTES;
-    const UI = Q.ui;
-
-    // ===== 填充 UI 文案 =====
-    document.getElementById("siteName").textContent = UI.siteName;
-    document.getElementById("heroTitle").innerHTML = UI.heroTitle;
-    document.getElementById("heroSub").textContent = UI.heroSub;
-    document.getElementById("todayLabel").textContent = UI.todayLabel;
-    document.getElementById("todaySource").textContent = UI.todaySource;
-    document.getElementById("drawSectionTitle").textContent = UI.drawSectionTitle;
-    document.getElementById("drawText").textContent = UI.drawEmpty;
-    document.getElementById("drawAgain").textContent = UI.drawAgainText;
-    document.getElementById("favEmptyTitle").textContent = UI.favEmptyTitle;
-    document.getElementById("favEmptyDesc").textContent = UI.favEmptyDesc;
-
-    // ===== 今日嘉言 =====
-    function getDailyQuote() {
-      const list = Q.daily;
-      if (!list.length) return "（請在 quotes.js 中添加句子）";
-      const now = new Date();
-      const start = new Date(now.getFullYear(), 0, 0);
-      const dayIndex = Math.floor((now - start) / 86400000);
-      return list[dayIndex % list.length];
-    }
-
-    const todayQuoteText = getDailyQuote();
-    document.getElementById("todayQuote").textContent = `「${todayQuoteText}」`;
-    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("zh-CN", {
-      month: "long", day: "numeric", weekday: "long"
-    });
-
-    // ===== 页面切换 =====
-    const pageWisdom = document.getElementById("page-wisdom");
-    const pageDraw = document.getElementById("page-draw");
-    const pageCollection = document.getElementById("page-collection");
-
-    function showPage(name) {
-      [pageWisdom, pageDraw, pageCollection].forEach(p => p.classList.remove("active"));
-      if (name === "wisdom") pageWisdom.classList.add("active");
-      if (name === "draw") pageDraw.classList.add("active");
-      if (name === "collection") pageCollection.classList.add("active");
-      window.scrollTo(0, 0);
-    }
-
-    document.getElementById("navHome").addEventListener("click", (e) => {
-      e.preventDefault();
-      showPage("wisdom");
-    });
-    document.getElementById("navDrawLink").addEventListener("click", (e) => {
-      e.preventDefault();
-      showPage("draw");
-    });
-    document.getElementById("navCollectionLink").addEventListener("click", (e) => {
-      e.preventDefault();
-      showPage("collection");
-      renderFavs();
-    });
-    document.getElementById("navDraw").addEventListener("click", () => {
-      showPage("draw");
-    });
-    document.getElementById("goCollectionBig").addEventListener("click", () => {
-      showPage("collection");
-      renderFavs();
-    });
-    document.getElementById("backHome").addEventListener("click", () => {
-      showPage("wisdom");
-    });
-
-    // ===== 收藏 =====
-    const STORAGE_KEY = "organic_favs_v1";
-    const favs = new Map(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
-
-    const favList    = document.getElementById("favList");
-    const emptyState = document.getElementById("emptyState");
-    const favCount   = document.getElementById("favCount");
-    const favToday   = document.getElementById("favToday");
-
-    const favModal    = document.getElementById("favModal");
-    const modalText   = document.getElementById("modalText");
-    const modalType   = document.getElementById("modalType");
-    const closeModal  = document.getElementById("closeModal");
-    const modalRemove = document.getElementById("modalRemove");
-
-    let modalId = null;
-
-    favToday.dataset.text = todayQuoteText;
-    favToday.dataset.label = UI.favBtn;
-
-    function saveFavs() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...favs.entries()]));
-    }
-
-    function renderFavs() {
-      favList.innerHTML = "";
-      favCount.textContent = `${UI.favCountPrefix} ${favs.size} ${UI.favCountSuffix}`;
-      emptyState.style.display = favs.size ? "none" : "block";
-
-      const radii = [
-        "rounded-[2rem] rounded-tl-[3rem]",
-        "rounded-[2rem] rounded-br-[3rem]",
-        "rounded-[2rem] rounded-tr-[3rem]",
-        "rounded-[2rem] rounded-bl-[3rem]",
-        "rounded-[2rem] rounded-tl-[4rem]",
-        "rounded-[2rem] rounded-br-[4rem]",
-      ];
-
-      [...favs.entries()].forEach(([id, text], i) => {
-        const row = document.createElement("article");
-        row.className = `card-hover bg-cream border border-wood/50 ${radii[i % radii.length]} shadow-soft p-6 md:p-8 cursor-pointer`;
-        row.dataset.id = id;
-        row.innerHTML = `
-          <div class="flex items-start justify-between gap-4">
-            <div class="min-w-0">
-              <p class="text-xs text-hay mb-3 flex items-center gap-2">
-                <span>收藏</span><span class="w-1 h-1 rounded-full bg-hay/50"></span>
-                <span>${id.startsWith("draw") ? "籤文" : "嘉言"}</span>
-              </p>
-              <p class="font-serif text-lg leading-relaxed text-humus">「${text}」</p>
-            </div>
-            <svg class="shrink-0 mt-1 text-moss" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
-          </div>
-        `;
-        row.addEventListener("click", () => openModal(id, text));
-        favList.appendChild(row);
-      });
-    }
-
-    function openModal(id, text) {
-      modalId = id;
-      modalText.textContent = `「${text}」`;
-      modalType.textContent = id.startsWith("draw") ? "籤文 · 收藏" : "嘉言 · 收藏";
-      favModal.classList.remove("hidden");
-      favModal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModalFn() {
-      favModal.classList.add("hidden");
-      favModal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      modalId = null;
-    }
-
-    closeModal.addEventListener("click", closeModalFn);
-    favModal.addEventListener("click", (e) => {
-      if (e.target === favModal) closeModalFn();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !favModal.classList.contains("hidden")) closeModalFn();
-    });
-
-    modalRemove.addEventListener("click", () => {
-      if (!modalId) return;
-      favs.delete(modalId);
-      saveFavs();
-      renderFavs();
-      syncFavButtons();
-      closeModalFn();
-    });
-
-    function syncFavButtons() {
-      const isTodayFav = favs.has("w-today");
-      favToday.classList.toggle("is-fav", isTodayFav);
-      favToday.textContent = isTodayFav ? UI.favBtnActive : UI.favBtn;
-
-      const favDrawBtn = document.getElementById("favDraw");
-      if (favDrawBtn.dataset.id) {
-        const isDrawFav = favs.has(favDrawBtn.dataset.id);
-        favDrawBtn.classList.toggle("is-fav", isDrawFav);
-        favDrawBtn.textContent = isDrawFav ? UI.favDrawBtnActive : UI.favDrawBtn;
-      }
-    }
-
-    favToday.addEventListener("click", () => {
-      if (favs.has("w-today")) {
-        favs.delete("w-today");
-      } else {
-        favs.set("w-today", todayQuoteText);
-      }
-      saveFavs();
-      renderFavs();
-      syncFavButtons();
-    });
-
-    // ===== 抽籤：尽量不重复 =====
-    const DRAW_SEEN_KEY = "organic_draw_seen_v1";
-    const drawAgain  = document.getElementById("drawAgain");
-    const drawText   = document.getElementById("drawText");
-    const drawResult = document.getElementById("drawResult");
-    const favDraw    = document.getElementById("favDraw");
-
-    let currentDrawId = null;
-    let currentDrawText = null;
-
-    function loadSeen() {
-      try {
-        return JSON.parse(localStorage.getItem(DRAW_SEEN_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-    function saveSeen(arr) {
-      localStorage.setItem(DRAW_SEEN_KEY, JSON.stringify(arr));
-    }
-
-    function pickUnseen() {
-      const pool = Q.daily;
-      if (!pool.length) return null;
-      let seen = loadSeen().filter(i => i >= 0 && i < pool.length);
-      if (seen.length >= pool.length) {
-        seen = [];
-        saveSeen(seen);
-      }
-      const unseen = [];
-      for (let i = 0; i < pool.length; i++) {
-        if (!seen.includes(i)) unseen.push(i);
-      }
-      const idx = unseen[Math.floor(Math.random() * unseen.length)];
-      seen.push(idx);
-      saveSeen(seen);
-      return { idx, text: pool[idx] };
-    }
-
-    function draw() {
-      const picked = pickUnseen();
-      if (!picked) {
-        drawText.textContent = "（請在 quotes.js 中添加句子）";
-        return;
-      }
-      currentDrawText = picked.text;
-      currentDrawId = "draw-" + Date.now() + "-" + picked.idx;
-
-      drawText.textContent = `「${picked.text}」`;
-      drawResult.classList.remove("draw-enter");
-      void drawResult.offsetWidth;
-      drawResult.classList.add("draw-enter");
-
-      favDraw.disabled = false;
-      favDraw.dataset.id = currentDrawId;
-      favDraw.dataset.text = picked.text;
-      favDraw.classList.remove("is-fav");
-      favDraw.textContent = UI.favDrawBtn;
-      // 抽到签后显示收藏按钮
-      favDraw.classList.remove("hidden-important");
-    }
-
-    drawAgain.addEventListener("click", draw);
-
-    favDraw.addEventListener("click", () => {
-      if (!currentDrawId) return;
-      if (favs.has(currentDrawId)) {
-        favs.delete(currentDrawId);
-      } else {
-        favs.set(currentDrawId, currentDrawText);
-      }
-      saveFavs();
-      renderFavs();
-      syncFavButtons();
-    });
-
-    // ===== 初始化 =====
-    renderFavs();
-    syncFavButtons();
-    showPage("wisdom");
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
