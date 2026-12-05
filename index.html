@@ -92,6 +92,12 @@ tailwind.config = {
   details > summary::-webkit-details-marker { display: none; }
   details[open] .chev { transform: rotate(180deg); }
   .chev { transition: transform .3s ease; }
+
+  /* 收藏弹层 */
+  #favModal { transition: opacity .3s ease; }
+  #favModal.hidden { opacity: 0; pointer-events: none; }
+  #favModal .modal-card { transition: transform .35s ease, opacity .35s ease; }
+  #favModal.hidden .modal-card { transform: scale(.94) translateY(10px); opacity: 0; }
 </style>
 </head>
 
@@ -117,14 +123,13 @@ tailwind.config = {
     </nav>
   </header>
 
-  <!-- Hero + 今日嘉言 -->
+  <!-- Hero + 今日嘉言（默认打开就在这一屏） -->
   <section id="wisdom" class="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-20 pb-32">
     <div class="blob w-72 h-72 bg-moss/20 -top-10 left-1/4"></div>
     <div class="blob w-64 h-64 bg-terracotta/20 top-40 right-10"></div>
 
     <div class="relative max-w-4xl mx-auto text-center">
       <p class="text-sm tracking-widest text-hay uppercase mb-4">Daily Wisdom</p>
-      <!-- 标题字号：text-4xl md:text-5xl，比原来的 text-5xl md:text-7xl 小一档 -->
       <h1 id="heroTitle" class="font-serif font-bold text-4xl md:text-5xl leading-tight mb-6"></h1>
       <p id="heroDesc" class="text-bark/80 max-w-xl mx-auto mb-10"></p>
 
@@ -271,6 +276,18 @@ tailwind.config = {
     </div>
   </footer>
 
+  <!-- 收藏弹层 -->
+  <div id="favModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-humus/40 backdrop-blur-sm p-4" aria-hidden="true">
+    <div class="modal-card relative w-full max-w-lg bg-cream border border-wood/60 rounded-[2rem] rounded-tl-[4rem] shadow-float p-8 md:p-10">
+      <button id="closeModal" class="absolute top-4 right-4 h-10 w-10 rounded-full bg-moss/10 text-moss flex items-center justify-center hover:bg-moss hover:text-mist transition-colors duration-300" aria-label="关闭">✕</button>
+      <p id="modalType" class="text-xs text-hay mb-3">收藏</p>
+      <blockquote id="modalText" class="font-serif text-2xl leading-relaxed text-humus"></blockquote>
+      <div class="mt-8 flex justify-end">
+        <button id="modalRemove" class="text-sm text-hay hover:text-ochre transition-colors duration-300">取消收藏</button>
+      </div>
+    </div>
+  </div>
+
   <script src="quotes.js"></script>
   <script>
     const Q = window.QUOTES;
@@ -290,7 +307,7 @@ tailwind.config = {
     document.getElementById("favEmptyTitle").textContent = UI.favEmptyTitle;
     document.getElementById("favEmptyDesc").textContent = UI.favEmptyDesc;
 
-    // ===== 今日嘉言：按日期取，同一天同一条 =====
+    // ===== 今日嘉言：按日期取 =====
     function getDailyQuote() {
       const list = Q.daily;
       if (!list.length) return "（請在 quotes.js 中添加句子）";
@@ -315,6 +332,14 @@ tailwind.config = {
     const favCount   = document.getElementById("favCount");
     const favToday   = document.getElementById("favToday");
 
+    const favModal    = document.getElementById("favModal");
+    const modalText   = document.getElementById("modalText");
+    const modalType   = document.getElementById("modalType");
+    const closeModal  = document.getElementById("closeModal");
+    const modalRemove = document.getElementById("modalRemove");
+
+    let modalId = null;
+
     favToday.dataset.text = todayQuoteText;
     favToday.dataset.label = UI.favBtn;
 
@@ -337,34 +362,59 @@ tailwind.config = {
       ];
 
       [...favs.entries()].forEach(([id, text], i) => {
+        const preview = text.length > 36 ? text.slice(0, 36) + "…" : text;
         const card = document.createElement("article");
-        card.className = `card-hover bg-cream border border-wood/50 ${radii[i % radii.length]} shadow-soft p-6 md:p-8 flex flex-col justify-between`;
+        card.className = `card-hover bg-cream border border-wood/50 ${radii[i % radii.length]} shadow-soft p-6 md:p-8 flex flex-col justify-between cursor-pointer`;
+        card.dataset.id = id;
         card.innerHTML = `
           <div>
             <p class="text-xs text-hay mb-3 flex items-center gap-2">
               <span>收藏</span><span class="w-1 h-1 rounded-full bg-hay/50"></span>
               <span>${id.startsWith("draw") ? "籤文" : "嘉言"}</span>
             </p>
-            <blockquote class="font-serif text-xl leading-relaxed text-humus">「${text}」</blockquote>
+            <p class="font-serif text-lg leading-relaxed text-humus">「${preview}」</p>
           </div>
-          <div class="mt-6 flex justify-end">
-            <button class="remove-fav text-sm text-hay hover:text-ochre transition-colors duration-300" data-id="${id}">
-              取消收藏
-            </button>
+          <div class="mt-4 flex justify-end text-xs text-hay">
+            點擊展開
           </div>
         `;
+        card.addEventListener("click", () => openModal(id, text));
         favGrid.appendChild(card);
       });
-
-      favGrid.querySelectorAll(".remove-fav").forEach(btn => {
-        btn.addEventListener("click", () => {
-          favs.delete(btn.dataset.id);
-          saveFavs();
-          renderFavs();
-          syncFavButtons();
-        });
-      });
     }
+
+    function openModal(id, text) {
+      modalId = id;
+      modalText.textContent = `「${text}」`;
+      modalType.textContent = id.startsWith("draw") ? "籤文 · 收藏" : "嘉言 · 收藏";
+      favModal.classList.remove("hidden");
+      favModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModalFn() {
+      favModal.classList.add("hidden");
+      favModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      modalId = null;
+    }
+
+    closeModal.addEventListener("click", closeModalFn);
+    favModal.addEventListener("click", (e) => {
+      if (e.target === favModal) closeModalFn();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !favModal.classList.contains("hidden")) closeModalFn();
+    });
+
+    modalRemove.addEventListener("click", () => {
+      if (!modalId) return;
+      favs.delete(modalId);
+      saveFavs();
+      renderFavs();
+      syncFavButtons();
+      closeModalFn();
+    });
 
     function syncFavButtons() {
       const isTodayFav = favs.has("w-today");
@@ -474,6 +524,14 @@ tailwind.config = {
     // ===== 初始化 =====
     renderFavs();
     syncFavButtons();
+
+    // 打开页面默认停在“每日嘉言”
+    window.addEventListener("load", () => {
+      if (location.hash) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      window.scrollTo(0, 0);
+    });
   </script>
 </body>
 </html>
