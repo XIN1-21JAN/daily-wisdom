@@ -97,33 +97,6 @@ tailwind.config = {
   #favModal.hidden .modal-card { transform: scale(.94) translateY(10px); opacity: 0; }
 
   .hidden-important { display: none !important; }
-
-  /* 抽一籤迷你按钮：直接使用 moss 色 */
-  .mini-draw-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 2.4rem;
-    padding: 0 1.2rem;
-    border-radius: 9999px;
-    border: 2px solid #5D7052;
-    background: transparent;
-    color: #5D7052;
-    font-size: 1rem;
-    font-weight: 700;
-    font-family: 'Nunito', system-ui, sans-serif;
-    line-height: 1;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background .25s, color .25s, transform .15s;
-  }
-  .mini-draw-btn:hover {
-    background: #5D7052;
-    color: #fff;
-  }
-  .mini-draw-btn:active {
-    transform: scale(0.95);
-  }
 </style>
 </head>
 
@@ -158,13 +131,11 @@ tailwind.config = {
       <div class="blob w-64 h-64 bg-terracotta/20 top-40 right-10"></div>
 
       <div class="relative max-w-4xl mx-auto text-center">
-        <!-- 顶部小语 -->
-        <p class="text-sm tracking-widest text-hay uppercase mb-4">Awaken the innate love within your heart.</p>
-
-        <!-- 标题 · 用 Tailwind 的 text-moss 确保颜色生效 -->
-        <div class="relative inline-block mb-10">
-          <h1 id="heroTitle" class="text-moss font-serif font-bold text-4xl md:text-5xl leading-tight"></h1>
-          <p id="heroSub" class="absolute right-0 -bottom-6 text-sm text-hay whitespace-nowrap"></p>
+        <!-- 标题区域：中文标题 + 英文副标题 + 月份 -->
+        <div class="relative inline-block mb-14">
+          <h1 id="heroTitle" class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight"></h1>
+          <p class="text-sm tracking-widest text-hay uppercase mt-3 mb-1">Awaken the innate love within your heart.</p>
+          <p id="heroSub" class="text-sm text-hay whitespace-nowrap"></p>
         </div>
 
         <!-- 今日嘉言卡片 -->
@@ -193,10 +164,10 @@ tailwind.config = {
       <div class="blob w-80 h-80 bg-sand/60 -bottom-20 left-0"></div>
       <div class="relative max-w-3xl mx-auto">
 
-        <!-- 会长说 + 抽一籤 并排，颜色用 text-moss -->
-        <div class="flex items-center justify-center gap-4 mb-10 flex-wrap">
-          <h2 id="drawSectionTitle" class="text-moss font-serif font-bold text-4xl md:text-5xl"></h2>
-          <button id="drawTopBtn" class="mini-draw-btn">抽一籤</button>
+        <!-- 会长说 + 英文副标题（无抽一签按钮） -->
+        <div class="text-center mb-10">
+          <h2 id="drawSectionTitle" class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight"></h2>
+          <p class="text-sm tracking-widest text-hay uppercase mt-3">the master’s words</p>
         </div>
 
         <div id="drawResult" class="relative mb-10">
@@ -212,8 +183,6 @@ tailwind.config = {
           </div>
         </div>
 
-        <!-- 抽签页不再有「我的收藏」大按钮 -->
-
       </div>
     </section>
   </main>
@@ -225,7 +194,6 @@ tailwind.config = {
         <div class="flex items-center justify-between gap-4 mb-10">
           <div>
             <p class="text-sm tracking-widest text-hay uppercase mb-3">Collection</p>
-            <!-- 我的收藏 · text-moss -->
             <h2 class="text-moss font-serif font-bold text-4xl md:text-5xl">我的收藏</h2>
           </div>
           <button id="backHome" class="text-sm text-hay hover:text-moss transition-colors duration-300">返回每日嘉言</button>
