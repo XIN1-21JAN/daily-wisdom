@@ -77,8 +77,8 @@ tailwind.config = {
     animation: drawIn .6s ease both;
   }
   @keyframes drawIn {
-    from { opacity: 0; transform: translateY(12px) rotate(-1.5deg) scale(.98); }
-    to   { opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); }
+    from { opacity: 0; transform: translateY(12px) scale(.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   .fav-btn { transition: all .3s ease; }
@@ -97,6 +97,18 @@ tailwind.config = {
   #favModal.hidden .modal-card { transform: scale(.94) translateY(10px); opacity: 0; }
 
   .hidden-important { display: none !important; }
+
+  /* 卡片文字：细黑体、字小一点、字间距大一点 */
+  .quote-text {
+    font-family: "PingFang SC", "PingFang TC", "HarmonyOS Sans SC", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei Light", "Microsoft YaHei", "Heiti SC", sans-serif;
+    font-weight: 300;
+    font-size: 1.125rem;
+    letter-spacing: 0.1em;
+    line-height: 2.1;
+  }
+  @media (min-width: 768px) {
+    .quote-text { font-size: 1.25rem; }
+  }
 </style>
 </head>
 
@@ -119,10 +131,6 @@ tailwind.config = {
         <a href="#draw" id="navDrawLink" class="hover:text-moss transition-colors duration-300 whitespace-nowrap">抽籤</a>
         <a href="#collection" id="navCollectionLink" class="hover:text-moss transition-colors duration-300 whitespace-nowrap">收藏</a>
       </div>
-
-      <button id="navDraw" class="hidden sm:inline-flex rounded-full bg-moss text-mist px-5 h-10 text-sm font-bold shadow-soft hover:scale-105 active:scale-95 transition-all duration-300">
-        靜心一抽
-      </button>
     </nav>
   </header>
 
@@ -149,7 +157,7 @@ tailwind.config = {
           <div class="text-xs text-hay flex items-center gap-2 mb-6">
             <span id="todayLabel">今日</span><span class="w-1 h-1 rounded-full bg-hay/50"></span><span id="todayDate"></span>
           </div>
-          <blockquote id="todayQuote" class="font-serif text-2xl md:text-3xl leading-relaxed text-humus break-words"></blockquote>
+          <blockquote id="todayQuote" class="quote-text text-humus break-words"></blockquote>
 
           <div class="mt-8 flex items-end justify-between gap-4">
             <button
@@ -175,9 +183,9 @@ tailwind.config = {
         </div>
 
         <div id="drawResult" class="relative mb-10 overflow-visible">
-          <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float p-8 md:p-10 sm:rotate-[-2deg]">
+          <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float p-8 md:p-10">
             <p class="text-xs text-hay mb-4">籤文</p>
-            <blockquote id="drawText" class="font-serif text-2xl md:text-3xl leading-relaxed text-humus break-words"></blockquote>
+            <blockquote id="drawText" class="quote-text text-humus break-words"></blockquote>
             <div class="mt-8 flex flex-wrap gap-3">
               <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95 hidden-important" disabled></button>
               <button id="drawAgain" class="h-11 px-6 rounded-full border-2 border-wood text-bark text-sm font-bold hover:bg-moss/10 hover:scale-105 active:scale-95 transition-all duration-300">
@@ -244,7 +252,7 @@ tailwind.config = {
       </div>
     </div>
     <div class="max-w-6xl mx-auto mt-12 pt-6 border-t border-white/10 text-xs text-mist/40">
-      © 2026 茶道生活 · Organic / Natural 風格
+      © 2026 茶道生活
     </div>
   </footer>
 
@@ -253,7 +261,7 @@ tailwind.config = {
     <div class="modal-card relative w-full max-w-lg bg-cream border border-wood/60 rounded-[2rem] rounded-tl-[4rem] shadow-float p-8 md:p-10">
       <button id="closeModal" class="absolute top-4 right-4 h-10 w-10 rounded-full bg-moss/10 text-moss flex items-center justify-center hover:bg-moss hover:text-mist transition-colors duration-300" aria-label="关闭">✕</button>
       <p id="modalType" class="text-xs text-hay mb-3">收藏</p>
-      <blockquote id="modalText" class="font-serif text-2xl leading-relaxed text-humus break-words"></blockquote>
+      <blockquote id="modalText" class="quote-text text-humus break-words"></blockquote>
       <div class="mt-8 flex justify-end">
         <button id="modalRemove" class="text-sm text-hay hover:text-ochre transition-colors duration-300">取消收藏</button>
       </div>
