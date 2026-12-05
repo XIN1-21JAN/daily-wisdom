@@ -165,12 +165,11 @@ window.QUOTES = {
     heroTitle: "喚起心中本有的愛",
     heroSub: "—— 12 月",
     todayLabel: "今日",
-    todaySource: "—— 今日嘉言",
-    drawSectionTitle: "靜心一抽",
-    drawSectionDesc: "按下按鈕，像從布袋裡摸出一張紙條。結果會輕輕落下。",
+    todaySource: "—— 每日嘉言",
+    drawSectionTitle: "會長說",
     drawBtnText: "抽<br/>一籤",
-    drawHint: "每次從簽池中隨機抽取，盡量不重複；全部抽完後才會重新開始。",
-    drawEmpty: "點擊「抽一籤」，讓一句話落在今天。",
+    drawEmpty: "聆聽能夠觸動我們生命深層的聲音",
+    drawAgainText: "按一下",
     favEmptyTitle: "還沒有收藏",
     favEmptyDesc: "遇到喜歡的一句話，輕輕收下它。",
     favBtn: "♡ 收藏",
@@ -180,6 +179,7 @@ window.QUOTES = {
     favCountPrefix: "已收藏",
     favCountSuffix: "則",
     navCollection: "我的收藏",
-    backHome: "返回每日嘉言"
+    backHome: "返回每日嘉言",
+    drawGreenBtnText: "我的收藏"
   }
 };
