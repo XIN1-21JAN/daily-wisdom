@@ -1,3 +1,4 @@
+// app.js
 (function () {
   const Q = window.QUOTES;
   const UI = Q.ui;
@@ -182,7 +183,6 @@
   // ===== 抽籤：尽量不重复 =====
   const DRAW_SEEN_KEY = "organic_draw_seen_v1";
   const drawAgain  = document.getElementById("drawAgain");
-  const drawTopBtn = document.getElementById("drawTopBtn");
   const drawText   = document.getElementById("drawText");
   const drawResult = document.getElementById("drawResult");
   const favDraw    = document.getElementById("favDraw");
@@ -242,7 +242,6 @@
   }
 
   drawAgain.addEventListener("click", draw);
-  drawTopBtn.addEventListener("click", draw);
 
   favDraw.addEventListener("click", () => {
     if (!currentDrawId) return;
