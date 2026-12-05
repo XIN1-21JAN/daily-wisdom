@@ -178,7 +178,6 @@ window.QUOTES = {
     favDrawBtn: "♡ 收藏此籤",
     favDrawBtnActive: "♥ 已收藏",
     favCountPrefix: "已收藏",
-    favCountSuffix: "則",
-    drawAllDone: "所有句子都抽過了，已重新洗牌。"
+    favCountSuffix: "則"
   }
 };
