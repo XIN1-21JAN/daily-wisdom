@@ -56,9 +56,6 @@
     showPage("collection");
     renderFavs();
   });
-  document.getElementById("navDraw").addEventListener("click", () => {
-    showPage("draw");
-  });
   document.getElementById("backHome").addEventListener("click", () => {
     showPage("wisdom");
   });
@@ -112,7 +109,7 @@
               <span>收藏</span><span class="w-1 h-1 rounded-full bg-hay/50"></span>
               <span>${id.startsWith("draw") ? "籤文" : "嘉言"}</span>
             </p>
-            <p class="font-serif text-lg leading-relaxed text-humus">「${text}」</p>
+            <p class="quote-text text-humus">「${text}」</p>
           </div>
           <svg class="shrink-0 mt-1 text-moss" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
         </div>
