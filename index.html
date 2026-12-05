@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>每日嘉言</title>
+<title>茶道生活</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,9 +107,12 @@ tailwind.config = {
     <nav class="flex items-center justify-between rounded-full bg-white/70 backdrop-blur-md border border-wood/50 shadow-soft px-4 py-2.5">
       <div class="flex items-center gap-2 sm:gap-3">
         <div class="h-9 w-9 rounded-full bg-moss flex items-center justify-center text-mist shrink-0">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C7 7 7 12 12 22C17 12 17 7 12 2Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3C7 8 6 14 12 21C18 14 17 8 12 3Z"/>
+            <path d="M12 6V18" stroke-width="1.2"/>
+          </svg>
         </div>
-        <span id="siteName" class="font-serif font-semibold text-base sm:text-lg whitespace-nowrap">每日嘉言</span>
+        <span id="siteName" class="font-serif font-semibold text-base sm:text-lg whitespace-nowrap">茶道生活</span>
       </div>
 
       <div class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm text-bark">
@@ -131,11 +134,15 @@ tailwind.config = {
       <div class="blob w-64 h-64 bg-terracotta/20 top-40 right-10"></div>
 
       <div class="relative max-w-4xl mx-auto text-center">
-        <!-- 标题区域：中文标题 + 英文副标题 + 月份 -->
+        <!-- 标题区域：中文标题 + 英文副标题（分两行）+ 月份在英文右下角 -->
         <div class="relative inline-block mb-14">
           <h1 id="heroTitle" class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight"></h1>
-          <p class="text-sm tracking-widest text-hay uppercase mt-3 mb-1">Awaken the innate love within your heart.</p>
-          <p id="heroSub" class="text-sm text-hay whitespace-nowrap"></p>
+          <div class="relative mt-3">
+            <p class="text-sm tracking-widest text-hay uppercase leading-relaxed">
+              Awaken the innate love<br />within your heart.
+            </p>
+            <p id="heroSub" class="absolute right-0 -bottom-6 text-sm text-hay whitespace-nowrap"></p>
+          </div>
         </div>
 
         <!-- 今日嘉言卡片 -->
@@ -151,7 +158,6 @@ tailwind.config = {
               class="fav-btn shrink-0 h-10 px-4 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95"
               data-id="w-today"
             ></button>
-            <p id="todaySource" class="text-sm text-hay text-right"></p>
           </div>
         </article>
       </div>
@@ -164,7 +170,7 @@ tailwind.config = {
       <div class="blob w-80 h-80 bg-sand/60 -bottom-20 left-0"></div>
       <div class="relative max-w-3xl mx-auto">
 
-        <!-- 会长说 + 英文副标题（无抽一签按钮） -->
+        <!-- 会长说 + 英文副标题 -->
         <div class="text-center mb-10">
           <h2 id="drawSectionTitle" class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight"></h2>
           <p class="text-sm tracking-widest text-hay uppercase mt-3">the master’s words</p>
@@ -194,7 +200,7 @@ tailwind.config = {
         <div class="flex items-center justify-between gap-4 mb-10">
           <div>
             <p class="text-sm tracking-widest text-hay uppercase mb-3">Collection</p>
-            <h2 class="text-moss font-serif font-bold text-4xl md:text-5xl">我的收藏</h2>
+            <h2 class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight">我的收藏</h2>
           </div>
           <button id="backHome" class="text-sm text-hay hover:text-moss transition-colors duration-300">返回每日嘉言</button>
         </div>
@@ -203,7 +209,10 @@ tailwind.config = {
 
         <div id="emptyState" class="text-center py-20">
           <div class="mx-auto w-32 h-32 rounded-drop bg-moss/10 flex items-center justify-center mb-6">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5D7052" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5D7052" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3C7 8 6 14 12 21C18 14 17 8 12 3Z"/>
+              <path d="M12 6V18" stroke-width="1.2"/>
+            </svg>
           </div>
           <p id="favEmptyTitle" class="font-serif text-2xl text-humus mb-2"></p>
           <p id="favEmptyDesc" class="text-hay text-sm"></p>
@@ -220,9 +229,12 @@ tailwind.config = {
       <div class="md:col-span-2">
         <div class="flex items-center gap-3 mb-4">
           <div class="h-9 w-9 rounded-full bg-moss flex items-center justify-center">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3F4F1" stroke-width="2"><path d="M12 2C7 7 7 12 12 22C17 12 17 7 12 2Z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3C7 8 6 14 12 21C18 14 17 8 12 3Z"/>
+              <path d="M12 6V18" stroke-width="1.2"/>
+            </svg>
           </div>
-          <span class="font-serif font-semibold text-lg">每日嘉言</span>
+          <span class="font-serif font-semibold text-lg">茶道生活</span>
         </div>
         <p class="text-sm text-mist/60 max-w-sm">世界充滿驚奇，超過你能了解。</p>
       </div>
@@ -236,7 +248,7 @@ tailwind.config = {
       </div>
     </div>
     <div class="max-w-6xl mx-auto mt-12 pt-6 border-t border-white/10 text-xs text-mist/40">
-      © 2026 每日嘉言 · Organic / Natural 風格
+      © 2026 茶道生活 · Organic / Natural 風格
     </div>
   </footer>
 
