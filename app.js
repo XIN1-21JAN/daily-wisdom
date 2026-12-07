@@ -16,9 +16,16 @@
 
   // ===== 今日嘉言 =====
   function getDailyQuote() {
+    const now = new Date();
+    
+    // 🌟 特殊日期替换：12月7日 强制显示这句话（月份从0开始算，11代表12月）
+    if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 7) {
+      return "未來世界，是由愛與瞭解建立宇宙意識，它會是一種世界政府的形態。";
+    }
+
+    // 其他日期，依然按原本的按天轮换逻辑
     const list = Q.daily;
     if (!list.length) return "（請在 quotes.js 中添加句子）";
-    const now = new Date();
     const start = new Date(now.getFullYear(), 0, 0);
     const dayIndex = Math.floor((now - start) / 86400000);
     return list[dayIndex % list.length];
