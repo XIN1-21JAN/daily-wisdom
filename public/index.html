@@ -5,41 +5,198 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>茶道生活</title>
 
-<script src="https://registry.npmmirror.com/tailwindcss-cdn/3.4.10/files/tailwindcss.js" onerror="document.write('<script src=&quot;https://cdn.jsdelivr.net/npm/tailwindcss-cdn@3.4.10/tailwindcss.js&quot;><\/script>')"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        paper:    '#FDFCF8',
-        humus:    '#2C2C24',
-        moss:     '#5D7052',
-        mist:     '#F3F4F1',
-        terracotta:'#C18C5D',
-        sand:     '#E6DCCD',
-        bark:     '#4A4A40',
-        stone:    '#F0EBE5',
-        hay:      '#78786C',
-        wood:     '#DED8CF',
-        ochre:    '#A85448',
-        cream:    '#FEFEFA',
-      },
-      fontFamily: {
-        serif: ['Georgia', 'Songti SC', 'Noto Serif SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'serif'],
-        sans:  ['system-ui', '-apple-system', 'PingFang SC', 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei', 'sans-serif'],
-      },
-      boxShadow: {
-        soft:  '0 4px 20px -2px rgba(93,112,82,0.15)',
-        float: '0 10px 40px -10px rgba(193,140,93,0.20)',
-        lift:  '0 20px 40px -10px rgba(93,112,82,0.15)',
-      },
-      borderRadius: {
-        drop: '60% 40% 30% 70% / 60% 30% 70% 40%',
-      },
-    },
-  },
+<style>
+/* 基础样式（已内置，不依赖任何外部网络） */
+*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4}
+body{margin:0;line-height:inherit}
+h1,h2,p,blockquote,ul{margin:0}
+h1,h2{font-size:inherit;font-weight:inherit}
+ul{list-style:none;padding:0}
+a{color:inherit;text-decoration:inherit}
+button{font-family:inherit;font-size:100%;font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0;background-color:transparent;background-image:none;cursor:pointer;-webkit-appearance:button}
+svg{display:block;vertical-align:middle}
+.inline-block{display:inline-block}
+.flex{display:flex}
+.grid{display:grid}
+.hidden{display:none}
+.absolute{position:absolute}
+.relative{position:relative}
+.fixed{position:fixed}
+.sticky{position:sticky}
+.-bottom-20{bottom:-5rem}
+.-top-10{top:-2.5rem}
+.top-0{top:0}
+.top-4{top:1rem}
+.top-40{top:10rem}
+.left-0{left:0}
+.left-1\/4{left:25%}
+.right-4{right:1rem}
+.right-10{right:2.5rem}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.z-40{z-index:40}
+.z-50{z-index:50}
+.overflow-hidden{overflow:hidden}
+.overflow-visible{overflow:visible}
+.cursor-pointer{cursor:pointer}
+.flex-wrap{flex-wrap:wrap}
+.items-start{align-items:flex-start}
+.items-center{align-items:center}
+.items-end{align-items:flex-end}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.justify-end{justify-content:flex-end}
+.shrink-0{flex-shrink:0}
+.min-w-0{min-width:0}
+.gap-2{gap:0.5rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1rem}
+.gap-10{gap:2.5rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-4{margin-bottom:1rem}
+.mb-6{margin-bottom:1.5rem}
+.mb-8{margin-bottom:2rem}
+.mb-10{margin-bottom:2.5rem}
+.mb-14{margin-bottom:3.5rem}
+.mt-1{margin-top:0.25rem}
+.mt-2{margin-top:0.5rem}
+.mt-3{margin-top:0.75rem}
+.mt-8{margin-top:2rem}
+.mt-12{margin-top:3rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.p-4{padding:1rem}
+.p-6{padding:1.5rem}
+.p-8{padding:2rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-16{padding-top:4rem;padding-bottom:4rem}
+.py-20{padding-top:5rem;padding-bottom:5rem}
+.pt-4{padding-top:1rem}
+.pt-6{padding-top:1.5rem}
+.pt-20{padding-top:5rem}
+.pb-24{padding-bottom:6rem}
+.pb-32{padding-bottom:8rem}
+.space-y-2 > :not([hidden]) ~ :not([hidden]){margin-top:.5rem}
+.space-y-4 > :not([hidden]) ~ :not([hidden]){margin-top:1rem}
+.w-1{width:0.25rem}
+.w-9{width:2.25rem}
+.w-10{width:2.5rem}
+.w-32{width:8rem}
+.w-64{width:16rem}
+.w-72{width:18rem}
+.w-80{width:20rem}
+.w-full{width:100%}
+.h-1{height:0.25rem}
+.h-9{height:2.25rem}
+.h-10{height:2.5rem}
+.h-11{height:2.75rem}
+.h-32{height:8rem}
+.h-64{height:16rem}
+.h-72{height:18rem}
+.h-80{height:20rem}
+.min-h-screen{min-height:100vh}
+.max-w-sm{max-width:24rem}
+.max-w-lg{max-width:32rem}
+.max-w-2xl{max-width:42rem}
+.max-w-3xl{max-width:48rem}
+.max-w-4xl{max-width:56rem}
+.max-w-5xl{max-width:64rem}
+.max-w-6xl{max-width:72rem}
+.font-sans{font-family:system-ui,-apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+.font-serif{font-family:Georgia,"Songti SC","Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC",STSong,SimSun,serif}
+.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.text-xs{font-size:.75rem;line-height:1rem}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.font-semibold{font-weight:600}
+.font-bold{font-weight:700}
+.leading-tight{line-height:1.25}
+.leading-relaxed{line-height:1.625}
+.tracking-widest{letter-spacing:.1em}
+.uppercase{text-transform:uppercase}
+.text-left{text-align:left}
+.text-center{text-align:center}
+.text-right{text-align:right}
+.whitespace-nowrap{white-space:nowrap}
+.break-words{overflow-wrap:break-word}
+.bg-cream{background-color:#FEFEFA}
+.bg-moss{background-color:#5D7052}
+.bg-paper{background-color:#FDFCF8}
+.bg-hay\/50{background-color:rgba(120,120,108,0.5)}
+.bg-humus\/40{background-color:rgba(44,44,36,0.4)}
+.bg-moss\/10{background-color:rgba(93,112,82,0.1)}
+.bg-moss\/20{background-color:rgba(93,112,82,0.2)}
+.bg-sand\/60{background-color:rgba(230,220,205,0.6)}
+.bg-stone\/30{background-color:rgba(240,235,229,0.3)}
+.bg-terracotta\/20{background-color:rgba(193,140,93,0.2)}
+.bg-white\/70{background-color:rgba(255,255,255,0.7)}
+.bg-\[\#2C2C24\]{background-color:#2C2C24}
+.text-bark{color:#4A4A40}
+.text-hay{color:#78786C}
+.text-humus{color:#2C2C24}
+.text-mist{color:#F3F4F1}
+.text-moss{color:#5D7052}
+.text-terracotta{color:#C18C5D}
+.text-mist\/40{color:rgba(243,244,241,0.4)}
+.text-mist\/60{color:rgba(243,244,241,0.6)}
+.border-terracotta{border-color:#C18C5D}
+.border-white{border-color:#FFFFFF}
+.border-wood{border-color:#DED8CF}
+.border-white\/10{border-color:rgba(255,255,255,0.1)}
+.border-wood\/50{border-color:rgba(222,216,207,0.5)}
+.border-wood\/60{border-color:rgba(222,216,207,0.6)}
+.hover\:bg-moss:hover{background-color:#5D7052}
+.hover\:bg-moss\/10:hover{background-color:rgba(93,112,82,0.1)}
+.hover\:text-mist:hover{color:#F3F4F1}
+.hover\:text-moss:hover{color:#5D7052}
+.hover\:text-ochre:hover{color:#A85448}
+.border{border-width:1px}
+.border-2{border-width:2px}
+.border-4{border-width:4px}
+.border-t{border-top-width:1px}
+.rounded-full{border-radius:9999px}
+.rounded-\[2rem\]{border-radius:2rem}
+.rounded-drop{border-radius:60% 40% 30% 70% / 60% 30% 70% 40%}
+.rounded-tl-\[3rem\]{border-top-left-radius:3rem}
+.rounded-tl-\[4rem\]{border-top-left-radius:4rem}
+.rounded-tr-\[3rem\]{border-top-right-radius:3rem}
+.rounded-bl-\[3rem\]{border-bottom-left-radius:3rem}
+.rounded-br-\[3rem\]{border-bottom-right-radius:3rem}
+.rounded-br-\[4rem\]{border-bottom-right-radius:4rem}
+.shadow-soft{box-shadow:0 4px 20px -2px rgba(93,112,82,0.15)}
+.shadow-float{box-shadow:0 10px 40px -10px rgba(193,140,93,0.20)}
+.shadow-lift{box-shadow:0 20px 40px -10px rgba(93,112,82,0.15)}
+.backdrop-blur-sm{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.backdrop-blur-md{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.transition-colors{transition-property:color,background-color,border-color;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}
+.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}
+.duration-300{transition-duration:.3s}
+.hover\:scale-105:hover{transform:scale(1.05)}
+.active\:scale-95:active{transform:scale(.95)}
+@media (min-width:640px){
+.sm\:gap-3{gap:.75rem}
+.sm\:gap-6{gap:1.5rem}
+.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}
+.sm\:text-sm{font-size:.875rem;line-height:1.25rem}
+.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}
 }
-</script>
+@media (min-width:768px){
+.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md\:col-span-2{grid-column:span 2 / span 2}
+.md\:p-8{padding:2rem}
+.md\:p-10{padding:2.5rem}
+.md\:p-12{padding:3rem}
+.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}
+}
+@media (min-width:1024px){
+.lg\:px-8{padding-left:2rem;padding-right:2rem}
+}
+</style>
 
 <style>
   body::before {
@@ -233,38 +390,4 @@ tailwind.config = {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 4C6 6 4 12 6 17C8 21 16 21 18 17C20 12 18 6 12 4Z"/>
             </svg>
-          </div>
-          <span class="font-serif font-semibold text-lg">茶道生活</span>
-        </div>
-        <p class="text-sm text-mist/60 max-w-sm">世界充滿驚奇，超過你能了解。</p >
-      </div>
-      <div>
-        <p class="font-bold mb-3 text-sm">探索</p >
-        <ul class="space-y-2 text-sm text-mist/60">
-          <li><a href="#wisdom" class="hover:text-mist transition-colors">每日嘉言</a ></li>
-          <li><a href="#draw" class="hover:text-mist transition-colors">抽籤</a ></li>
-          <li><a href="#collection" class="hover:text-mist transition-colors">收藏</a ></li>
-        </ul>
-      </div>
-    </div>
-    <div class="max-w-6xl mx-auto mt-12 pt-6 border-t border-white/10 text-xs text-mist/40">
-      © 2026 茶道生活
-    </div>
-  </footer>
-
-  <!-- 收藏弹层 -->
-  <div id="favModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-humus/40 backdrop-blur-sm p-4" aria-hidden="true">
-    <div class="modal-card relative w-full max-w-lg bg-cream border border-wood/60 rounded-[2rem] rounded-tl-[4rem] shadow-float p-8 md:p-10">
-      <button id="closeModal" class="absolute top-4 right-4 h-10 w-10 rounded-full bg-moss/10 text-moss flex items-center justify-center hover:bg-moss hover:text-mist transition-colors duration-300" aria-label="关闭">✕</button>
-      <p id="modalType" class="text-xs text-hay mb-3">收藏</p >
-      <blockquote id="modalText" class="quote-text text-humus break-words"></blockquote>
-      <div class="mt-8 flex justify-end">
-        <button id="modalRemove" class="text-sm text-hay hover:text-ochre transition-colors duration-300">取消收藏</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="quotes.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+          
