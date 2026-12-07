@@ -1,5 +1,3 @@
-# ...
-[[d1_databases]]
-binding = "DB"
-database_id = "b21364a5-d3ac-4c59-a357-32f5225ca931"
-# ...
+name = "daily-wisdom"
+compatibility_date = "2024-12-01"
+pages_build_output_dir = "."
