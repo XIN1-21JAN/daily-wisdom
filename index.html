@@ -58,7 +58,6 @@ tailwind.config = {
   }
   html { scroll-behavior: smooth; }
 
-  /* 站名：黑体 */
   .brand-name {
     font-family: "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", "Source Han Sans SC", sans-serif;
     font-weight: 600;
@@ -81,8 +80,6 @@ tailwind.config = {
     box-shadow: 0 20px 40px -10px rgba(93,112,82,0.15);
   }
 
-  /* 删除了抽签卡片的入场动画，避免点击后位置变动 */
-
   .fav-btn { transition: all .3s ease; }
   .fav-btn.is-fav {
     background-color: #5D7052;
@@ -100,10 +97,10 @@ tailwind.config = {
 
   .hidden-important { display: none !important; }
 
-  /* 卡片文字：细黑体、字小一点、字间距大一点 */
+  /* 签文正文：全平台通用的细黑体 */
   .quote-text {
-    font-family: "PingFang SC", "PingFang TC", "HarmonyOS Sans SC", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei Light", "Microsoft YaHei", "Heiti SC", sans-serif;
-    font-weight: 300;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+    font-weight: 400;
     font-size: 1.125rem;
     letter-spacing: 0.1em;
     line-height: 2.1;
@@ -112,18 +109,23 @@ tailwind.config = {
     .quote-text { font-size: 1.25rem; }
   }
 
-  /* 签文专用楷体 */
-  .font-kai {
-    font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif !important;
-    font-weight: normal;
-    letter-spacing: 0.1em;
+  /* 抽签前的引导提示：浅灰色、斜体、居中 */
+  .draw-placeholder {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+    font-weight: 400;
+    color: #b8a99c;
+    font-size: 1rem;
+    font-style: italic;
+    letter-spacing: 0.15em;
+    line-height: 1.8;
+    text-align: center;
   }
 </style>
 </head>
 
 <body class="bg-paper text-humus font-sans antialiased">
 
-  <!-- 茶友三件套 logo（只定义一次，页面里用 <use> 引用，颜色跟随 currentColor） -->
+  <!-- 茶友三件套 logo -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="tea-logo" viewBox="12 -4 290 136">
       <g fill="none" stroke="currentColor" style="stroke-width:var(--tea-sw,10)" stroke-linecap="round" stroke-linejoin="round">
@@ -203,9 +205,8 @@ tailwind.config = {
         <div id="drawResult" class="relative mb-10 overflow-visible">
           <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float p-8 md:p-10">
             <p class="text-xs text-hay mb-4">籤文</p>
-            <!-- 加上了 font-kai 类名 -->
-            <blockquote id="drawText" class="quote-text text-humus break-words font-kai"></blockquote>
-            <!-- 容器加上了 justify-center 让按钮居中 -->
+            <!-- 初始状态使用 draw-placeholder 样式 -->
+            <blockquote id="drawText" class="draw-placeholder break-words"></blockquote>
             <div class="mt-8 flex flex-wrap gap-3 justify-center">
               <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95 hidden-important" disabled></button>
               <button id="drawAgain" class="h-11 px-6 rounded-full border-2 border-wood text-bark text-sm font-bold hover:bg-moss/10 hover:scale-105 active:scale-95 transition-all duration-300">
