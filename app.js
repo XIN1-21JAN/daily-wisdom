@@ -230,9 +230,11 @@
     currentDrawText = picked.text;
     currentDrawId = "draw-" + Date.now() + "-" + picked.idx;
 
+    // 🌟 核心修改：抽到签后，切换回正常的签文样式
+    drawText.className = "quote-text text-humus break-words";
     drawText.textContent = `「${picked.text}」`;
     
-    // 删除了原来在这里的 draw-enter 动画，保证点击后位置固定不动
+    // 删除了原来的 draw-enter 动画，保证卡片位置固定不变
 
     favDraw.disabled = false;
     favDraw.dataset.id = currentDrawId;
