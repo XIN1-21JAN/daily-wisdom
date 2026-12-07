@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>茶道生活</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        paper:    '#FDFCF8',
+        humus:    '#2C2C24',
+        moss:     '#5D7052',
+        mist:     '#F3F4F1',
+        terracotta:'#C18C5D',
+        sand:     '#E6DCCD',
+        bark:     '#4A4A40',
+        stone:    '#F0EBE5',
+        hay:      '#78786C',
+        wood:     '#DED8CF',
+        ochre:    '#A85448',
+        cream:    '#FEFEFA',
+      },
+      fontFamily: {
+        serif: ['Fraunces', 'Noto Serif SC', 'serif'],
+        sans:  ['Nunito', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        soft:  '0 4px 20px -2px rgba(93,112,82,0.15)',
+        float: '0 10px 40px -10px rgba(193,140,93,0.20)',
+        lift:  '0 20px 40px -10px rgba(93,112,82,0.15)',
+      },
+      borderRadius: {
+        drop: '60% 40% 30% 70% / 60% 30% 70% 40%',
+      },
+    },
+  },
+}
+</script>
+
+<style>
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+  html { scroll-behavior: smooth; }
+
+  .blob {
+    position: absolute;
+    filter: blur(64px);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    pointer-events: none;
+  }
+
+  .card-hover {
+    transition: transform .45s ease, box-shadow .45s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px) rotate(1deg);
+    box-shadow: 0 20px 40px -10px rgba(93,112,82,0.15);
+  }
+
+  .draw-enter {
+    animation: drawIn .6s ease both;
+  }
+  @keyframes drawIn {
+    from { opacity: 0; transform: translateY(12px) scale(.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .fav-btn { transition: all .3s ease; }
+  .fav-btn.is-fav {
+    background-color: #5D7052;
+    color: #F3F4F1;
+    border-color: #5D7052;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  #favModal { transition: opacity .3s ease; }
+  #favModal.hidden { opacity: 0; pointer-events: none; }
+  #favModal .modal-card { transition: transform .35s ease, opacity .35s ease; }
+  #favModal.hidden .modal-card { transform: scale(.94) translateY(10px); opacity: 0; }
+
+  .hidden-important { display: none !important; }
+
+  /* 卡片文字：细黑体、字小一点、字间距大一点 */
+  .quote-text {
+    font-family: "PingFang SC", "PingFang TC", "HarmonyOS Sans SC", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei Light", "Microsoft YaHei", "Heiti SC", sans-serif;
+    font-weight: 300;
+    font-size: 1.125rem;
+    letter-spacing: 0.1em;
+    line-height: 2.1;
+  }
+  @media (min-width: 768px) {
+    .quote-text { font-size: 1.25rem; }
+  }
+</style>
+</head>
+
+<body class="bg-paper text-humus font-sans antialiased">
+
+  <!-- 导航 -->
+  <header class="sticky top-0 z-40 mx-auto max-w-5xl px-4 pt-4">
+    <nav class="flex items-center justify-between rounded-full bg-white/70 backdrop-blur-md border border-wood/50 shadow-soft px-4 py-2.5">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="h-9 w-9 rounded-full bg-moss flex items-center justify-center text-mist shrink-0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4C6 6 4 12 6 17C8 21 16 21 18 17C20 12 18 6 12 4Z"/>
+          </svg>
+        </div>
+        <span id="siteName" class="font-serif font-semibold text-base sm:text-lg whitespace-nowrap">茶道生活</span>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm text-bark">
+        <a href="#wisdom" id="navHome" class="hover:text-moss transition-colors duration-300 whitespace-nowrap">每日嘉言</a>
+        <a href="#draw" id="navDrawLink" class="hover:text-moss transition-colors duration-300 whitespace-nowrap">抽籤</a>
+        <a href="#collection" id="navCollectionLink" class="hover:text-moss transition-colors duration-300 whitespace-nowrap">收藏</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 每日嘉言页 -->
+  <main id="page-wisdom" class="page active min-h-screen">
+    <section id="wisdom" class="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-20 pb-32">
+      <div class="blob w-72 h-72 bg-moss/20 -top-10 left-1/4"></div>
+      <div class="blob w-64 h-64 bg-terracotta/20 top-40 right-10"></div>
+
+      <div class="relative max-w-4xl mx-auto text-center">
+        <!-- 标题区域 -->
+        <div class="relative inline-block mb-14">
+          <h1 id="heroTitle" class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight"></h1>
+          <div class="mt-3">
+            <p class="text-sm tracking-widest text-hay uppercase leading-relaxed">
+              Awaken the innate love<br />within your heart.
+            </p>
+            <p id="heroSub" class="mt-2 text-sm text-hay text-right whitespace-nowrap"></p>
+          </div>
+        </div>
+
+        <!-- 今日嘉言卡片 -->
+        <article class="relative mx-auto max-w-2xl text-left bg-cream border border-wood/50 rounded-[2rem] rounded-tl-[4rem] shadow-soft p-8 md:p-12">
+          <div class="text-xs text-hay flex items-center gap-2 mb-6">
+            <span id="todayLabel">今日</span><span class="w-1 h-1 rounded-full bg-hay/50"></span><span id="todayDate"></span>
+          </div>
+          <blockquote id="todayQuote" class="quote-text text-humus break-words"></blockquote>
+
+          <div class="mt-8 flex items-end justify-between gap-4">
+            <button
+              id="favToday"
+              class="fav-btn shrink-0 h-10 px-4 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95"
+              data-id="w-today"
+            ></button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 抽签页 -->
+  <main id="page-draw" class="page min-h-screen">
+    <section id="draw" class="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-20 pb-24 bg-stone/30">
+      <div class="blob w-80 h-80 bg-sand/60 -bottom-20 left-0"></div>
+      <div class="relative max-w-3xl mx-auto">
+
+        <div class="text-center mb-10">
+          <h2 id="drawSectionTitle" class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight"></h2>
+          <p class="text-sm tracking-widest text-hay uppercase mt-3">the master’s words</p>
+        </div>
+
+        <div id="drawResult" class="relative mb-10 overflow-visible">
+          <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float p-8 md:p-10">
+            <p class="text-xs text-hay mb-4">籤文</p>
+            <blockquote id="drawText" class="quote-text text-humus break-words"></blockquote>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95 hidden-important" disabled></button>
+              <button id="drawAgain" class="h-11 px-6 rounded-full border-2 border-wood text-bark text-sm font-bold hover:bg-moss/10 hover:scale-105 active:scale-95 transition-all duration-300">
+                按一下
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- 收藏页 -->
+  <main id="page-collection" class="page min-h-screen">
+    <section class="px-4 sm:px-6 lg:px-8 pt-20 pb-32">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center justify-between gap-4 mb-10">
+          <div>
+            <p class="text-sm tracking-widest text-hay uppercase mb-3">Collection</p>
+            <h2 class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight">我的收藏</h2>
+          </div>
+          <button id="backHome" class="text-sm text-hay hover:text-moss transition-colors duration-300">返回每日嘉言</button>
+        </div>
+
+        <p id="favCount" class="text-sm text-hay mb-8"></p>
+
+        <div id="emptyState" class="text-center py-20">
+          <div class="mx-auto w-32 h-32 rounded-drop bg-moss/10 flex items-center justify-center mb-6">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#5D7052" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4C6 6 4 12 6 17C8 21 16 21 18 17C20 12 18 6 12 4Z"/>
+            </svg>
+          </div>
+          <p id="favEmptyTitle" class="font-serif text-2xl text-humus mb-2"></p>
+          <p id="favEmptyDesc" class="text-hay text-sm"></p>
+        </div>
+
+        <div id="favList" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#2C2C24] text-mist px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-9 w-9 rounded-full bg-moss flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3F4F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4C6 6 4 12 6 17C8 21 16 21 18 17C20 12 18 6 12 4Z"/>
+            </svg>
+          </div>
+          <span class="font-serif font-semibold text-lg">茶道生活</span>
+        </div>
+        <p class="text-sm text-mist/60 max-w-sm">世界充滿驚奇，超過你能了解。</p>
+      </div>
+      <div>
+        <p class="font-bold mb-3 text-sm">探索</p>
+        <ul class="space-y-2 text-sm text-mist/60">
+          <li><a href="#wisdom" class="hover:text-mist transition-colors">每日嘉言</a></li>
+          <li><a href="#draw" class="hover:text-mist transition-colors">抽籤</a></li>
+          <li><a href="#collection" class="hover:text-mist transition-colors">收藏</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-12 pt-6 border-t border-white/10 text-xs text-mist/40">
+      © 2026 茶道生活
+    </div>
+  </footer>
+
+  <!-- 收藏弹层 -->
+  <div id="favModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-humus/40 backdrop-blur-sm p-4" aria-hidden="true">
+    <div class="modal-card relative w-full max-w-lg bg-cream border border-wood/60 rounded-[2rem] rounded-tl-[4rem] shadow-float p-8 md:p-10">
+      <button id="closeModal" class="absolute top-4 right-4 h-10 w-10 rounded-full bg-moss/10 text-moss flex items-center justify-center hover:bg-moss hover:text-mist transition-colors duration-300" aria-label="关闭">✕</button>
+      <p id="modalType" class="text-xs text-hay mb-3">收藏</p>
+      <blockquote id="modalText" class="quote-text text-humus break-words"></blockquote>
+      <div class="mt-8 flex justify-end">
+        <button id="modalRemove" class="text-sm text-hay hover:text-ochre transition-colors duration-300">取消收藏</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="quotes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
