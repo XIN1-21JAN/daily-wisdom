@@ -60,6 +60,15 @@ export default {
     if (url.pathname === "/api") {
       return handleApi(request, env);
     }
-    return env.ASSETS.fetch(request);
+    // 静态文件：补上 UTF-8 编码声明，避免中文显示乱码
+    const res = await env.ASSETS.fetch(request);
+    const ct = res.headers.get("Content-Type") || "";
+    const isText = /^text\//i.test(ct) || /javascript|json/i.test(ct);
+    if (isText && !/charset/i.test(ct)) {
+      const headers = new Headers(res.headers);
+      headers.set("Content-Type", ct + "; charset=utf-8");
+      return new Response(res.body, { status: res.status, headers });
+    }
+    return res;
   },
 };
