@@ -273,13 +273,10 @@
     </div>
   </div>
 
-  <!-- ========== 数据与逻辑（内联） ========== -->
+  <!-- ========== 数据 ========== -->
   <script>
-    // ============================================================
-    // 1. 嘉言库：2026.12.10 起 → 2026.12 月文本 → 2027 日历
-    // ============================================================
     (function() {
-      // ---- 2026 年 12 月 10 日起的句子（来自 2026.12 月.txt，共22条）----
+      // ---- 2026.12.10 起（2026.12 月.txt 全部 22 条）----
       const dec2026From10 = [
         "源自未來，改變過去，開創現在。",
         "只要我們有自信!一瞬間就可以改變所有的磁場、空間。",
@@ -303,9 +300,9 @@
         "當你下定決心，要去完成很有意義的事，所有因緣就會創造未來。",
         "「尋找」生命的答案，改成「創造」生命的奇蹟。",
         "千年之約 跨越時空"
-      ]; // 共 22 条
+      ];
 
-      // ---- 2027 日历（365条，保持原顺序）----
+      // ---- 2027 日历（365条）----
       const y2027 = [
         "未来给你希望，过去给你养分，永恒则介于两者之间。",
         "我们内在有一条河流，包括生命、爱，无限的丰盛，所有最珍贵的、最完美的礼物， 里面都会供应。当你能够成为你内在生命之流的设计师的时候，所有的礼物都会呈现出来。",
@@ -672,52 +669,47 @@
         "你想进化，你要想走得更快，那你更新的速度要快。",
         "伟大的心灵在于自我的完成，是完全自己自主。",
         "敞开自己，迎向更高的意识与神性。"
-      ]; // 共 365 条
+      ];
 
-      // ---- 合并：2026.12.10 起 → 2026 年 12 月剩余日期 → 2027 全年 ----
-      // 计算从 2026-12-10 到 2026-12-31 的天数：22 天
-      // 这正好对应 dec2026From10 的 22 条
-      // 之后从 2027-01-01 开始使用 y2027 的 365 条
-      // 构建一个完整的日期映射：从 2026-12-10 开始，按天分配
+      // ---- 构建日期映射 ----
+      const map = {};
 
-      // 我们生成一个从 2026-12-10 开始的连续日期列表，长度 = 22 + 365 = 387 天
-      // 最后一天是 2027-12-31
-      const startDate = new Date(2026, 11, 10); // 月份 0-index，11 = 12月
-      const allQuotes = [];
+      // 2026-12-09 固定
+      map['2026-12-09'] = '回家是指通过完全的知晓、完全的体验、完全的觉知你真正是谁。';
 
-      // 先加入 2026.12.10 起的 22 条
+      // 2026-12-10 起：22 条
+      const start2026 = new Date(2026, 11, 10);
       dec2026From10.forEach((text, i) => {
-        const d = new Date(startDate);
+        const d = new Date(start2026);
         d.setDate(d.getDate() + i);
-        allQuotes.push({ date: d, text });
+        const key = d.toISOString().slice(0, 10);
+        map[key] = text;
       });
 
-      // 再加入 2027 年的 365 条（从 2027-01-01 开始）
+      // 2027-01-01 起：365 条
       const start2027 = new Date(2027, 0, 1);
       y2027.forEach((text, i) => {
         const d = new Date(start2027);
         d.setDate(d.getDate() + i);
-        allQuotes.push({ date: d, text });
+        const key = d.toISOString().slice(0, 10);
+        map[key] = text;
       });
 
-      // 按日期排序（实际上已经是顺序的）
-      allQuotes.sort((a, b) => a.date - b.date);
+      // 抽签池：所有句子
+      const allTexts = Object.values(map);
+      // 去重（保留顺序）
+      const seen = new Set();
+      const uniqueTexts = [];
+      allTexts.forEach(t => {
+        if (!seen.has(t)) {
+          seen.add(t);
+          uniqueTexts.push(t);
+        }
+      });
 
-      // 暴露到全局，供 app 使用
       window.QUOTES = {
-        // 抽签池：所有句子（去重？不去重，按原样）
-        daily: allQuotes.map(item => item.text),
-        // 按日期索引的映射：key 为 YYYY-MM-DD
-        byDate: (function() {
-          const map = {};
-          allQuotes.forEach(item => {
-            const key = item.date.toISOString().slice(0, 10);
-            map[key] = item.text;
-          });
-          return map;
-        })(),
-        // 日期列表（用于抽签不重复等）
-        dates: allQuotes.map(item => item.date.toISOString().slice(0, 10)),
+        daily: uniqueTexts,
+        byDate: map,
         ui: {
           siteName: "茶道生活",
           heroTitle: "喚起心中本有的愛",
@@ -744,13 +736,12 @@
     })();
   </script>
 
-  <!-- ========== 应用逻辑（替代 app.js） ========== -->
+  <!-- ========== 应用逻辑 ========== -->
   <script>
     (function () {
       const Q = window.QUOTES;
       const UI = Q.ui;
 
-      // ===== 填充 UI 文案 =====
       document.getElementById("siteName").textContent = UI.siteName;
       document.getElementById("heroTitle").innerHTML = UI.heroTitle;
       document.getElementById("heroSub").textContent = UI.heroSub;
@@ -761,26 +752,19 @@
       document.getElementById("favEmptyTitle").textContent = UI.favEmptyTitle;
       document.getElementById("favEmptyDesc").textContent = UI.favEmptyDesc;
 
-      // ===== 今日嘉言：从日期映射中取 =====
+      // ===== 今日嘉言 =====
       function getTodayQuote() {
         const now = new Date();
-        // 特殊日期替换：12月7日 强制显示这句话（原逻辑保留）
-        if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 7) {
-          return "未來世界，是由愛與瞭解建立宇宙意識，它會是一種世界政府的形態。";
-        }
-
         const y = now.getFullYear();
         const m = String(now.getMonth() + 1).padStart(2, '0');
         const d = String(now.getDate()).padStart(2, '0');
         const key = `${y}-${m}-${d}`;
 
-        // 如果今天在 byDate 里，直接取
         if (Q.byDate[key]) {
           return Q.byDate[key];
         }
 
-        // 如果今天早于 2026-12-10，可以取 2026.12.10 的第一条或循环？
-        // 为了安全，回退到按天索引取模（与旧逻辑一致）
+        // 回退：按天索引取模
         const list = Q.daily;
         if (!list.length) return "（請在 quotes.js 中添加句子）";
         const start = new Date(now.getFullYear(), 0, 0);
@@ -940,11 +924,10 @@
         syncFavButtons();
       });
 
-      // ===== 抽籤：尽量不重复 =====
+      // ===== 抽籤 =====
       const DRAW_SEEN_KEY = "organic_draw_seen_v1";
       const drawAgain  = document.getElementById("drawAgain");
       const drawText   = document.getElementById("drawText");
-      const drawResult = document.getElementById("drawResult");
       const favDraw    = document.getElementById("favDraw");
 
       let currentDrawId = null;
@@ -988,7 +971,6 @@
         currentDrawText = picked.text;
         currentDrawId = "draw-" + Date.now() + "-" + picked.idx;
 
-        // 切换回正常的签文样式
         drawText.className = "quote-text text-humus break-words";
         drawText.textContent = `「${picked.text}」`;
 
