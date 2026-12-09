@@ -273,6 +273,21 @@
     </div>
   </div>
 
+  <!-- 背景音乐 -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music/bgm.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicToggle" aria-label="播放背景音乐"
+    class="fixed bottom-6 right-6 z-50 h-12 w-12 rounded-full bg-moss/90 text-white shadow-float flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300 backdrop-blur-sm">
+    <svg id="musicIconPlay" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M8 5v14l11-7z"/>
+    </svg>
+    <svg id="musicIconPause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="hidden">
+      <path d="M6 5h4v14H6zM14 5h4v14h-4z"/>
+    </svg>
+  </button>
+
   <!-- ========== 数据 ========== -->
   <script>
     (function() {
@@ -671,7 +686,14 @@
         "敞开自己，迎向更高的意识与神性。"
       ];
 
-      // ---- 构建日期映射 ----
+      // ---- 本地日期键（避免 toISOString 时区偏移）----
+      function dateKey(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
       const map = {};
 
       // 2026-12-09 固定
@@ -682,8 +704,7 @@
       dec2026From10.forEach((text, i) => {
         const d = new Date(start2026);
         d.setDate(d.getDate() + i);
-        const key = d.toISOString().slice(0, 10);
-        map[key] = text;
+        map[dateKey(d)] = text;
       });
 
       // 2027-01-01 起：365 条
@@ -691,16 +712,13 @@
       y2027.forEach((text, i) => {
         const d = new Date(start2027);
         d.setDate(d.getDate() + i);
-        const key = d.toISOString().slice(0, 10);
-        map[key] = text;
+        map[dateKey(d)] = text;
       });
 
-      // 抽签池：所有句子
-      const allTexts = Object.values(map);
-      // 去重（保留顺序）
+      // 抽签池：去重保序
       const seen = new Set();
       const uniqueTexts = [];
-      allTexts.forEach(t => {
+      Object.values(map).forEach(t => {
         if (!seen.has(t)) {
           seen.add(t);
           uniqueTexts.push(t);
@@ -994,6 +1012,32 @@
         saveFavs();
         renderFavs();
         syncFavButtons();
+      });
+
+      // ===== 背景音乐 =====
+      const bgMusic = document.getElementById("bgMusic");
+      const musicToggle = document.getElementById("musicToggle");
+      const iconPlay = document.getElementById("musicIconPlay");
+      const iconPause = document.getElementById("musicIconPause");
+
+      bgMusic.volume = 0.35;
+      bgMusic.play().then(() => {
+        iconPlay.classList.add("hidden");
+        iconPause.classList.remove("hidden");
+      }).catch(() => {
+        // 自动播放被拦截，保持播放图标
+      });
+
+      musicToggle.addEventListener("click", () => {
+        if (bgMusic.paused) {
+          bgMusic.play();
+          iconPlay.classList.add("hidden");
+          iconPause.classList.remove("hidden");
+        } else {
+          bgMusic.pause();
+          iconPlay.classList.remove("hidden");
+          iconPause.classList.add("hidden");
+        }
       });
 
       // ===== 初始化 =====
