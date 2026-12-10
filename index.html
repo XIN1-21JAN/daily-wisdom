@@ -172,12 +172,13 @@
           </div>
           <blockquote id="todayQuote" class="quote-text text-humus break-words"></blockquote>
 
-          <div class="mt-8 flex items-end justify-between gap-4">
+          <div class="mt-8 flex flex-wrap items-end justify-between gap-4">
             <button
               id="favToday"
               class="fav-btn shrink-0 h-10 px-4 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95"
               data-id="w-today"
             ></button>
+            <div id="likeTodaySlot" class="shrink-0"></div>
           </div>
         </article>
       </div>
@@ -198,8 +199,9 @@
           <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float p-8 md:p-10">
             <p class="text-xs text-hay mb-4">籤文</p>
             <blockquote id="drawText" class="draw-placeholder break-words"></blockquote>
-            <div class="mt-8 flex flex-wrap gap-3 justify-center">
+            <div class="mt-8 flex flex-wrap gap-3 justify-center items-center">
               <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95 hidden-important" disabled></button>
+              <div id="likeDrawSlot" class="flex items-center"></div>
               <button id="drawAgain" class="h-11 px-6 rounded-full border-2 border-wood text-bark text-sm font-bold hover:bg-moss/10 hover:scale-105 active:scale-95 transition-all duration-300">
                 按一下
               </button>
@@ -267,6 +269,7 @@
       <button id="closeModal" class="absolute top-4 right-4 h-10 w-10 rounded-full bg-moss/10 text-moss flex items-center justify-center hover:bg-moss hover:text-mist transition-colors duration-300" aria-label="关闭">✕</button>
       <p id="modalType" class="text-xs text-hay mb-3">收藏</p>
       <blockquote id="modalText" class="quote-text text-humus break-words"></blockquote>
+      <div id="likeModalSlot" class="mt-4"></div>
       <div class="mt-8 flex justify-end">
         <button id="modalRemove" class="text-sm text-hay hover:text-ochre transition-colors duration-300">取消收藏</button>
       </div>
@@ -764,6 +767,16 @@
     })();
   </script>
 
+  <!-- ========== Supabase 点赞（未填密钥时自动隐藏，不影响收藏） ========== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    if (!window.supabase) {
+      document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>');
+    }
+  </script>
+  <script src="supabase-config.js"></script>
+  <script src="likes.js"></script>
+
   <!-- ========== 应用逻辑 ========== -->
   <script>
     (function () {
@@ -802,6 +815,7 @@
 
       const todayQuoteText = getTodayQuote();
       document.getElementById("todayQuote").textContent = `「${todayQuoteText}」`;
+      if (window.Likes) window.Likes.mount(document.getElementById("likeTodaySlot"), todayQuoteText);
       document.getElementById("todayDate").textContent = new Date().toLocaleDateString("zh-CN", {
         month: "long", day: "numeric", weekday: "long"
       });
@@ -886,11 +900,14 @@
                   <span>${id.startsWith("draw") ? "籤文" : "嘉言"}</span>
                 </p>
                 <p class="quote-text text-humus">「${text}」</p>
+                <div class="like-slot mt-4" data-like-slot></div>
               </div>
               <svg class="shrink-0 mt-1 text-moss" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
             </div>
           `;
           row.addEventListener("click", () => openModal(id, text));
+          const likeSlot = row.querySelector("[data-like-slot]");
+          if (likeSlot && window.Likes) window.Likes.mount(likeSlot, text);
           favList.appendChild(row);
         });
       }
@@ -898,6 +915,7 @@
       function openModal(id, text) {
         modalId = id;
         modalText.textContent = `「${text}」`;
+        if (window.Likes) window.Likes.mount(document.getElementById("likeModalSlot"), text);
         modalType.textContent = id.startsWith("draw") ? "籤文 · 收藏" : "嘉言 · 收藏";
         favModal.classList.remove("hidden");
         favModal.setAttribute("aria-hidden", "false");
@@ -1008,6 +1026,7 @@
         favDraw.classList.remove("is-fav");
         favDraw.textContent = UI.favDrawBtn;
         favDraw.classList.remove("hidden-important");
+        if (window.Likes) window.Likes.mount(document.getElementById("likeDrawSlot"), picked.text);
       }
 
       drawAgain.addEventListener("click", draw);
