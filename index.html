@@ -1,53 +1,3 @@
-你代码里复制出来的引号变成了**中文全角引号（`“ ”`）**，在代码里必须用**英文半角引号（`" "`）**，否则会报错导致整个网页全白。
-
-为了方便你，我已经把 31 首歌的歌单整理好了（修正了所有标点和全半角括号），你直接把下面这段代码替换掉你原来的 `const playlist = ...` 那一段即可。
-
-### 第一步：修正歌单代码
-找到你刚才截图的位置，把 `const playlist = ...` 到 `];` 这整段，替换成下面这份完全正确的：
-
-```javascript
-      // 🔴 在这里配置你的歌曲列表（名字和文件路径）
-      const playlist = [
-        { name: "爱的路上(纯音乐)", src: "music/1.mp3" },
-        { name: "爱的能量(纯音乐)", src: "music/2.mp3" },
-        { name: "爱的时光(纯音乐)", src: "music/3.mp3" },  
-        { name: "爱自己(纯音乐)", src: "music/4.mp3" },  
-        { name: "变得更完美就是我的未来(纯音乐)", src: "music/5.mp3" },
-        { name: "茶道生活(纯音乐)", src: "music/6.mp3" },
-        { name: "大自然(纯音乐)", src: "music/7.mp3" },
-        { name: "繁花盛开(纯音乐)", src: "music/8.mp3" },
-        { name: "光的小孩(纯音乐)", src: "music/9.mp3" },
-        { name: "黄金年代(纯音乐)", src: "music/10.mp3" },
-        { name: "会长说(纯音乐)", src: "music/11.mp3" },
-        { name: "黎明(纯音乐)", src: "music/12.mp3" },
-        { name: "辽阔的天空(纯音乐)", src: "music/13.mp3" },
-        { name: "漫步人生(纯音乐)", src: "music/14.mp3" },
-        { name: "没问题之歌(纯音乐)", src: "music/15.mp3" },
-        { name: "美丽的日子(纯音乐)", src: "music/16.mp3" },
-        { name: "平凡之美(纯音乐)", src: "music/17.mp3" },
-        { name: "神话(纯音乐)", src: "music/18.mp3" },
-        { name: "神性的太阳(纯音乐)", src: "music/19.mp3" },
-        { name: "神性之美(纯音乐)", src: "music/20.mp3" },
-        { name: "神韵(纯音乐)", src: "music/21.mp3" },
-        { name: "生命的创造(纯音乐)", src: "music/22.mp3" },
-        { name: "生命的绽放(纯音乐)", src: "music/23.mp3" },
-        { name: "未来之歌(纯音乐)", src: "music/24.mp3" },
-        { name: "问茶(纯音乐)", src: "music/25.mp3" },
-        { name: "我的心(纯音乐)", src: "music/26.mp3" },
-        { name: "无门之歌(纯音乐)", src: "music/27.mp3" },
-        { name: "心灵的故乡(纯音乐)", src: "music/28.mp3" },
-        { name: "新时代(纯音乐)", src: "music/29.mp3" },
-        { name: "永恒生命之歌(纯音乐)", src: "music/30.mp3" },
-        { name: "优美的人生(纯音乐)", src: "music/31.mp3" }
-      ];
-```
-
----
-
-### 第二步：补全完整的 HTML 文件（最安全）
-因为我看到你上一条消息里的代码在最下面断开了，为了防止代码不完整导致网页打不开，请**直接全选并删除 `index.html` 里的所有内容**，然后粘贴下面这份最终的完整代码，最后点 `Commit changes`。
-
-```html
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -1201,4 +1151,3 @@
   </script>
 </body>
 </html>
-```
