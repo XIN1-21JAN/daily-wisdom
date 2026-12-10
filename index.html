@@ -122,6 +122,11 @@
     /* 抽签卡片：签文在中部弹性区居中，按钮固定在卡片底部 */
     #drawText { text-align: center; flex: 1 1 auto; display: flex; align-items: center; justify-content: center; }
     #drawLabel { text-align: center; }
+    #drawText { text-wrap: balance; }
+    #drawText.quote-text { letter-spacing: .08em; line-height: 2; }
+    @media (min-width: 768px) { #drawText.quote-text { font-size: 1.3rem; } }
+    .draw-placeholder { font-style: normal; color: #9a8c80; }
+    #drawLabel { font-size: .8rem; letter-spacing: .3em; margin-bottom: 1rem; }
   </style>
 </head>
 
@@ -191,7 +196,7 @@
   <main id="page-draw" class="page min-h-screen">
     <section id="draw" class="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-20 pb-24 bg-stone/30">
       <div class="blob w-80 h-80 bg-sand/60 -bottom-20 left-0"></div>
-      <div class="relative max-w-3xl mx-auto">
+      <div class="relative max-w-xl mx-auto">
 
         <div class="text-center mb-10">
           <h2 id="drawSectionTitle" class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight"></h2>
@@ -199,7 +204,7 @@
         </div>
 
         <div id="drawResult" class="relative mb-10 overflow-visible">
-          <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float p-8 md:p-10 min-h-[300px] md:min-h-[360px] flex flex-col">
+          <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float px-7 py-10 md:px-12 md:py-14 min-h-[340px] md:min-h-[400px] flex flex-col">
             <p id="drawLabel" class="text-xs text-hay mb-4 hidden">籤文</p>
             <blockquote id="drawText" class="draw-placeholder break-words">点击下方「按一下」，抽取今日嘉言</blockquote>
             <div class="mt-auto pt-8 flex flex-wrap gap-3 justify-center items-center">
@@ -1340,6 +1345,7 @@
 
         drawText.className = "quote-text text-humus break-words";
         drawText.textContent = `「${picked.text}」`;
+        drawText.style.textAlign = picked.text.length > 40 ? "left" : "center";
         document.getElementById("drawLabel").classList.remove("hidden");
 
         favDraw.disabled = false;
