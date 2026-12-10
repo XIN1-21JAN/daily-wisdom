@@ -62,6 +62,21 @@
       .catch(function (err) { console.warn("批量读取收藏数失败：", err); });
   }
 
+  // 读取所有被收藏过（count>0）的句子，用于收藏页合并展示（含其他用户收藏）
+  function fetchAllCounts() {
+    if (!client) return Promise.resolve([]);
+    return client
+      .from("quotes_stats")
+      .select("text,count")
+      .gt("count", 0)
+      .then(function (res) {
+        var rows = res.data || [];
+        rows.forEach(function (r) { cache.set(r.text, r.count || 0); });
+        return rows;
+      })
+      .catch(function (err) { console.warn("读取全部收藏失败：", err); return []; });
+  }
+
   // 收藏 +1（数据库原子自增）
   function increment(text) {
     if (!client || !text) return Promise.resolve(null);
@@ -96,8 +111,8 @@
     enabled: !!client,
     getCount: fetchCount,
     fetchCounts: fetchCounts,
+    fetchAllCounts: fetchAllCounts,
     increment: increment,
     decrement: decrement
   };
 })();
-//（注：内容由AI生成）
