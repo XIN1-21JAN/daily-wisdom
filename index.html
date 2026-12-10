@@ -118,6 +118,10 @@
       line-height: 1.8;
       text-align: center;
     }
+
+    /* 抽签卡片签文统一居中（占位句与抽取结果都居中） */
+    #drawText { text-align: center; }
+    #drawLabel { text-align: center; }
   </style>
 </head>
 
@@ -196,8 +200,8 @@
 
         <div id="drawResult" class="relative mb-10 overflow-visible">
           <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float p-8 md:p-10">
-            <p class="text-xs text-hay mb-4">籤文</p>
-            <blockquote id="drawText" class="draw-placeholder break-words"></blockquote>
+            <p id="drawLabel" class="text-xs text-hay mb-4 hidden">籤文</p>
+            <blockquote id="drawText" class="draw-placeholder break-words">点击下方「按一下」，抽取今日嘉言</blockquote>
             <div class="mt-8 flex flex-wrap gap-3 justify-center items-center">
               <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95 hidden-important" disabled></button>
               <button id="drawAgain" class="h-11 px-6 rounded-full border-2 border-wood text-bark text-sm font-bold hover:bg-moss/10 hover:scale-105 active:scale-95 transition-all duration-300">
@@ -267,8 +271,14 @@
       <button id="closeModal" class="absolute top-4 right-4 h-10 w-10 rounded-full bg-moss/10 text-moss flex items-center justify-center hover:bg-moss hover:text-mist transition-colors duration-300" aria-label="关闭">✕</button>
       <p id="modalType" class="text-xs text-hay mb-3">收藏</p>
       <blockquote id="modalText" class="quote-text text-humus break-words"></blockquote>
-      <div class="mt-8 flex justify-end">
-        <button id="modalRemove" class="text-sm text-hay hover:text-ochre transition-colors duration-300">取消收藏</button>
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <button id="modalFav" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-moss/10 text-moss text-sm font-bold hover:bg-moss/20 transition-colors">
+          <span aria-hidden="true">♡</span><span id="modalFavLabel">收藏</span><span id="modalFavCount">…</span>
+        </button>
+        <button id="modalDownload" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-terracotta text-white text-sm font-bold hover:opacity-90 transition-opacity">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          下载嘉言卡片
+        </button>
       </div>
     </div>
   </div>
@@ -859,9 +869,13 @@
       const modalText   = document.getElementById("modalText");
       const modalType   = document.getElementById("modalType");
       const closeModal  = document.getElementById("closeModal");
-      const modalRemove = document.getElementById("modalRemove");
+      const modalDownload = document.getElementById("modalDownload");
+      const modalFav = document.getElementById("modalFav");
+      const modalFavLabel = document.getElementById("modalFavLabel");
+      const modalFavCount = document.getElementById("modalFavCount");
 
       let modalId = null;
+      let modalTextValue = "";
 
       favToday.dataset.text = todayQuoteText;
       favToday.dataset.label = UI.favBtn;
@@ -870,10 +884,22 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...favs.entries()]));
       }
 
-      function renderFavs() {
+      async function renderFavs() {
         favList.innerHTML = "";
         favCount.textContent = `${UI.favCountPrefix} ${favs.size} ${UI.favCountSuffix}`;
         emptyState.style.display = favs.size ? "none" : "block";
+
+        const entries = [...favs.entries()];
+        if (!entries.length) return;
+        if (window.Likes && window.Likes.fetchCounts) {
+          await window.Likes.fetchCounts(entries.map(([, t]) => t));
+        }
+        const items = await Promise.all(entries.map(async ([id, text]) => {
+          let count = 0;
+          if (window.Likes) { try { count = await window.Likes.getCount(text); } catch (e) { count = 0; } }
+          return { id, text, count: count || 0 };
+        }));
+        items.sort((a, b) => b.count - a.count);
 
         const radii = [
           "rounded-[2rem] rounded-tl-[3rem]",
@@ -884,40 +910,76 @@
           "rounded-[2rem] rounded-br-[4rem]",
         ];
 
-        [...favs.entries()].forEach(([id, text], i) => {
+        items.forEach((item, i) => {
+          const { id, text, count } = item;
+          const liked = isLiked(text);
           const row = document.createElement("article");
           row.className = `card-hover bg-cream border border-wood/50 ${radii[i % radii.length]} shadow-soft p-6 md:p-8 cursor-pointer`;
           row.dataset.id = id;
           row.innerHTML = `
             <div class="flex items-start justify-between gap-4">
-              <div class="min-w-0">
+              <div class="min-w-0 flex-1">
                 <p class="text-xs text-hay mb-3 flex items-center gap-2">
                   <span>收藏</span><span class="w-1 h-1 rounded-full bg-hay/50"></span>
                   <span>${id.startsWith("draw") ? "籤文" : "嘉言"}</span>
                 </p>
                 <p class="quote-text text-humus">「${text}」</p>
-                <div class="mt-4">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-moss/10 text-moss text-xs font-bold">
-                    <span aria-hidden="true">♡</span><span>收藏</span><span data-fav-count>…</span>
-                  </span>
-                </div>
               </div>
               <svg class="shrink-0 mt-1 text-moss" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
             </div>
+            <div class="mt-5 flex flex-wrap items-center justify-end gap-3">
+              <button type="button" data-fav-like class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${liked ? "bg-moss/15 text-moss cursor-default" : "bg-moss/10 text-moss hover:bg-moss/20"}" ${liked ? "disabled" : ""}>
+                <span aria-hidden="true">${liked ? "♥" : "♡"}</span><span>${liked ? "已收藏" : "收藏"}</span><span data-fav-count>${count}</span>
+              </button>
+              <button type="button" data-fav-download class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-terracotta/10 text-terracotta hover:bg-terracotta/20 transition-colors">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                下载卡片
+              </button>
+            </div>
           `;
           row.addEventListener("click", () => openModal(id, text));
+
+          const likeBtn = row.querySelector("[data-fav-like]");
+          const dlBtn = row.querySelector("[data-fav-download]");
+          likeBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (isLiked(text)) return;
+            const apply = (n) => {
+              markLiked(text);
+              likeBtn.disabled = true;
+              likeBtn.classList.add("bg-moss/15", "cursor-default");
+              likeBtn.classList.remove("bg-moss/10", "hover:bg-moss/20");
+              likeBtn.querySelector("span").textContent = "♥";
+              likeBtn.querySelectorAll("span")[1].textContent = "已收藏";
+              likeBtn.querySelector("[data-fav-count]").textContent = (n == null ? count + 1 : n);
+            };
+            if (window.Likes) window.Likes.increment(text).then(apply);
+            else apply(count + 1);
+          });
+          dlBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            downloadCard(text, id.startsWith("draw") ? "draw" : "quote");
+          });
+
           favList.appendChild(row);
-          const countEl = row.querySelector("[data-fav-count]");
-          if (countEl && window.Likes) {
-            window.Likes.getCount(text).then((n) => { countEl.textContent = n; });
-          }
         });
       }
 
       function openModal(id, text) {
         modalId = id;
+        modalTextValue = text;
         modalText.textContent = `「${text}」`;
         modalType.textContent = id.startsWith("draw") ? "籤文 · 收藏" : "嘉言 · 收藏";
+        const liked = isLiked(text);
+        modalFav.disabled = liked;
+        modalFav.classList.toggle("opacity-60", liked);
+        modalFav.querySelector("span").textContent = liked ? "♥" : "♡";
+        modalFavLabel.textContent = liked ? "已收藏" : "收藏";
+        if (window.Likes) {
+          window.Likes.getCount(text).then((n) => { modalFavCount.textContent = n; });
+        } else {
+          modalFavCount.textContent = "0";
+        }
         favModal.classList.remove("hidden");
         favModal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
@@ -938,15 +1000,232 @@
         if (e.key === "Escape" && !favModal.classList.contains("hidden")) closeModalFn();
       });
 
-      modalRemove.addEventListener("click", () => {
-        if (!modalId) return;
-        const removedText = favs.get(modalId);
-        favs.delete(modalId);
-        saveFavs();
-        if (removedText && window.Likes) window.Likes.decrement(removedText);
-        renderFavs();
-        syncFavButtons();
-        closeModalFn();
+      // ===== 本机已点收藏记录（网页无法读取 IP，用本机浏览器防重复）=====
+      const LIKED_KEY = "organic_liked_quotes_v1";
+      let likedSet = new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]"));
+      function saveLiked() {
+        localStorage.setItem(LIKED_KEY, JSON.stringify([...likedSet]));
+      }
+      function isLiked(text) {
+        return !!text && likedSet.has(text);
+      }
+      function markLiked(text) {
+        if (text) { likedSet.add(text); saveLiked(); }
+      }
+
+      // ===== 生成嘉言卡片图片并下载到本地 =====
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+      function wrapChinese(ctx, text, maxWidth) {
+        const lines = [];
+        let line = "";
+        // 不应出现在行首的标点（避头尾）
+        const noLineStart = "，。；：、！？）】》”’";
+        for (const ch of String(text)) {
+          if (ch === "\n") { lines.push(line); line = ""; continue; }
+          const test = line + ch;
+          if (ctx.measureText(test).width > maxWidth && line && noLineStart.indexOf(ch) === -1) {
+            lines.push(line);
+            line = ch;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+      // 绘制网页同款茶杯 logo（moss 描边）
+      function drawTeaLogo(ctx, x, y, w, color, sw) {
+        const s = w / 290;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(s, s);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = sw || 11;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        const paths = [
+          "M49 8 V68 A36 36 0 0 0 121 68 V8 Z",
+          "M145 44 A60 60 0 0 0 265 44 Z",
+          "M24 124 H288"
+        ];
+        paths.forEach((d) => { try { ctx.stroke(new Path2D(d)); } catch (e) {} });
+        ctx.restore();
+      }
+      // 网页同款：绿色圆形底 + 白色茶杯 logo
+      function drawLogoBadge(ctx, cx, cy, D, sw) {
+        ctx.save();
+        ctx.fillStyle = "#5D7052";
+        ctx.beginPath();
+        ctx.arc(cx, cy, D / 2, 0, Math.PI * 2);
+        ctx.fill();
+        const lw = D * 0.78;
+        const lh = lw * (136 / 290);
+        drawTeaLogo(ctx, cx - lw / 2, cy - lh / 2, lw, "#FFFFFF", sw || 18);
+        ctx.restore();
+      }
+      // 四角不同半径的圆角卡片（呼应网页 rounded-tl-[4rem]）
+      function cardPath(ctx, x, y, w, h, rTL, rTR, rBR, rBL) {
+        ctx.beginPath();
+        ctx.moveTo(x + rTL, y);
+        ctx.lineTo(x + w - rTR, y);
+        ctx.arcTo(x + w, y, x + w, y + rTR, rTR);
+        ctx.lineTo(x + w, y + h - rBR);
+        ctx.arcTo(x + w, y + h, x + w - rBR, y + h, rBR);
+        ctx.lineTo(x + rBL, y + h);
+        ctx.arcTo(x, y + h, x, y + h - rBL, rBL);
+        ctx.lineTo(x, y + rTL);
+        ctx.arcTo(x, y, x + rTL, y, rTL);
+        ctx.closePath();
+      }
+      // 柔光斑（模拟网页 blob 模糊装饰）
+      function softBlob(ctx, cx, cy, r, color) {
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, color);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      function downloadCard(text, kind) {
+        try {
+          const W = 1080, H = 1350;
+          const canvas = document.createElement("canvas");
+          canvas.width = W; canvas.height = H;
+          const ctx = canvas.getContext("2d");
+          const SANS = '-apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
+
+          // 页面底色 paper
+          ctx.fillStyle = "#FDFCF8";
+          ctx.fillRect(0, 0, W, H);
+
+          // 背景柔光斑（对应网页 moss / terracotta blob）
+          softBlob(ctx, 170, 170, 380, "rgba(93,112,82,0.13)");
+          softBlob(ctx, 930, 1180, 420, "rgba(193,140,93,0.14)");
+
+          // 主卡片：cream 底 + wood 细边 + 柔和绿阴影，左上大圆角
+          const cx = 72, cy = 104, cw = W - 144, ch = 1132;
+          ctx.save();
+          ctx.shadowColor = "rgba(93,112,82,0.18)";
+          ctx.shadowBlur = 46;
+          ctx.shadowOffsetY = 14;
+          cardPath(ctx, cx, cy, cw, ch, 64, 32, 32, 32);
+          ctx.fillStyle = "#FEFEFA";
+          ctx.fill();
+          ctx.restore();
+          cardPath(ctx, cx, cy, cw, ch, 64, 32, 32, 32);
+          ctx.strokeStyle = "rgba(222,216,207,0.9)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          const pad = 72;
+          const xL = cx + pad;
+          const xR = cx + cw - pad;
+          const now = new Date();
+          const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+          const label = kind === "draw" ? "收藏 · 籤文" : "收藏 · 嘉言";
+
+          // 顶部标签行（对应网页「今日 · 日期」）
+          ctx.textAlign = "left";
+          ctx.beginPath();
+          ctx.arc(xL + 6, cy + 88, 5, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(120,120,108,0.5)";
+          ctx.fill();
+          ctx.fillStyle = "#78786C";
+          ctx.font = `400 26px ${SANS}`;
+          ctx.fillText(label, xL + 22, cy + 97);
+
+          // 句子（quote-text 风格：无衬线、宽松字距、行高 2.1）
+          const maxW = cw - pad * 2;
+          const top = cy + 190;
+          const bottom = cy + ch - 190;
+          const quote = `「${text}」`;
+          let fontSize = 50, lines = [];
+          for (; fontSize >= 30; fontSize -= 2) {
+            ctx.font = `400 ${fontSize}px ${SANS}`;
+            lines = wrapChinese(ctx, quote, maxW);
+            if (lines.length * fontSize * 2.1 <= bottom - top) break;
+          }
+          ctx.fillStyle = "#2C2C24";
+          ctx.font = `400 ${fontSize}px ${SANS}`;
+          const lh = fontSize * 2.1;
+          const totalH = lines.length * lh;
+          let y = top + (bottom - top - totalH) / 2 + fontSize * 0.82;
+          lines.forEach((ln) => { ctx.fillText(ln, xL, y); y += lh; });
+
+          // 底部分隔线
+          const lineY = cy + ch - 132;
+          ctx.strokeStyle = "rgba(222,216,207,0.9)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(xL, lineY);
+          ctx.lineTo(xR, lineY);
+          ctx.stroke();
+
+          // 底部品牌行
+          const footY = lineY + 52;
+          drawLogoBadge(ctx, xL + 24, footY - 11, 48, 18);
+          ctx.fillStyle = "#5D7052";
+          ctx.font = `600 26px ${SANS}`;
+          ctx.fillText("茶道生活 · 每日嘉言", xL + 68, footY);
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#78786C";
+          ctx.font = `400 24px ${SANS}`;
+          ctx.fillText(dateStr, xR, footY);
+
+          // 卡片下方落款（细字体）
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#9A9488";
+          ctx.font = `300 22px ${SANS}`;
+          ctx.fillText("世界充滿驚奇，超過你能了解。", W / 2, cy + ch + 58);
+
+          const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+          const fileName = `茶道生活嘉言-${stamp}.png`;
+          const finish = (url) => {
+            const a = document.createElement("a");
+            a.href = url; a.download = fileName;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+          };
+          if (canvas.toBlob) {
+            canvas.toBlob((blob) => {
+              if (blob) finish(URL.createObjectURL(blob));
+              else finish(canvas.toDataURL("image/png"));
+            }, "image/png");
+          } else {
+            finish(canvas.toDataURL("image/png"));
+          }
+        } catch (err) {
+          console.warn("生成卡片失败：", err);
+          alert("生成卡片失败，请换用电脑浏览器重试。");
+        }
+      }
+
+      modalDownload.addEventListener("click", () => {
+        if (modalTextValue) downloadCard(modalTextValue, (modalId || "").indexOf("draw") === 0 ? "draw" : "quote");
+      });
+
+      modalFav.addEventListener("click", () => {
+        if (!modalTextValue || isLiked(modalTextValue)) return;
+        const apply = (n) => {
+          markLiked(modalTextValue);
+          modalFav.disabled = true;
+          modalFav.classList.add("opacity-60");
+          modalFav.querySelector("span").textContent = "♥";
+          modalFavLabel.textContent = "已收藏";
+          modalFavCount.textContent = (n == null ? Number(modalFavCount.textContent || 0) + 1 : n);
+          renderFavs();
+        };
+        if (window.Likes) window.Likes.increment(modalTextValue).then(apply);
+        else apply(Number(modalFavCount.textContent || 0) + 1);
       });
 
       function syncFavButtons() {
@@ -968,6 +1247,7 @@
           if (window.Likes) window.Likes.decrement(todayQuoteText);
         } else {
           favs.set("w-today", todayQuoteText);
+          markLiked(todayQuoteText);
           if (window.Likes) window.Likes.increment(todayQuoteText);
         }
         saveFavs();
@@ -1024,6 +1304,7 @@
 
         drawText.className = "quote-text text-humus break-words";
         drawText.textContent = `「${picked.text}」`;
+        document.getElementById("drawLabel").classList.remove("hidden");
 
         favDraw.disabled = false;
         favDraw.dataset.id = currentDrawId;
@@ -1042,6 +1323,7 @@
           if (currentDrawText && window.Likes) window.Likes.decrement(currentDrawText);
         } else {
           favs.set(currentDrawId, currentDrawText);
+          markLiked(currentDrawText);
           if (currentDrawText && window.Likes) window.Likes.increment(currentDrawText);
         }
         saveFavs();
