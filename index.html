@@ -1,3 +1,53 @@
+你代码里复制出来的引号变成了**中文全角引号（`“ ”`）**，在代码里必须用**英文半角引号（`" "`）**，否则会报错导致整个网页全白。
+
+为了方便你，我已经把 31 首歌的歌单整理好了（修正了所有标点和全半角括号），你直接把下面这段代码替换掉你原来的 `const playlist = ...` 那一段即可。
+
+### 第一步：修正歌单代码
+找到你刚才截图的位置，把 `const playlist = ...` 到 `];` 这整段，替换成下面这份完全正确的：
+
+```javascript
+      // 🔴 在这里配置你的歌曲列表（名字和文件路径）
+      const playlist = [
+        { name: "爱的路上(纯音乐)", src: "music/1.mp3" },
+        { name: "爱的能量(纯音乐)", src: "music/2.mp3" },
+        { name: "爱的时光(纯音乐)", src: "music/3.mp3" },  
+        { name: "爱自己(纯音乐)", src: "music/4.mp3" },  
+        { name: "变得更完美就是我的未来(纯音乐)", src: "music/5.mp3" },
+        { name: "茶道生活(纯音乐)", src: "music/6.mp3" },
+        { name: "大自然(纯音乐)", src: "music/7.mp3" },
+        { name: "繁花盛开(纯音乐)", src: "music/8.mp3" },
+        { name: "光的小孩(纯音乐)", src: "music/9.mp3" },
+        { name: "黄金年代(纯音乐)", src: "music/10.mp3" },
+        { name: "会长说(纯音乐)", src: "music/11.mp3" },
+        { name: "黎明(纯音乐)", src: "music/12.mp3" },
+        { name: "辽阔的天空(纯音乐)", src: "music/13.mp3" },
+        { name: "漫步人生(纯音乐)", src: "music/14.mp3" },
+        { name: "没问题之歌(纯音乐)", src: "music/15.mp3" },
+        { name: "美丽的日子(纯音乐)", src: "music/16.mp3" },
+        { name: "平凡之美(纯音乐)", src: "music/17.mp3" },
+        { name: "神话(纯音乐)", src: "music/18.mp3" },
+        { name: "神性的太阳(纯音乐)", src: "music/19.mp3" },
+        { name: "神性之美(纯音乐)", src: "music/20.mp3" },
+        { name: "神韵(纯音乐)", src: "music/21.mp3" },
+        { name: "生命的创造(纯音乐)", src: "music/22.mp3" },
+        { name: "生命的绽放(纯音乐)", src: "music/23.mp3" },
+        { name: "未来之歌(纯音乐)", src: "music/24.mp3" },
+        { name: "问茶(纯音乐)", src: "music/25.mp3" },
+        { name: "我的心(纯音乐)", src: "music/26.mp3" },
+        { name: "无门之歌(纯音乐)", src: "music/27.mp3" },
+        { name: "心灵的故乡(纯音乐)", src: "music/28.mp3" },
+        { name: "新时代(纯音乐)", src: "music/29.mp3" },
+        { name: "永恒生命之歌(纯音乐)", src: "music/30.mp3" },
+        { name: "优美的人生(纯音乐)", src: "music/31.mp3" }
+      ];
+```
+
+---
+
+### 第二步：补全完整的 HTML 文件（最安全）
+因为我看到你上一条消息里的代码在最下面断开了，为了防止代码不完整导致网页打不开，请**直接全选并删除 `index.html` 里的所有内容**，然后粘贴下面这份最终的完整代码，最后点 `Commit changes`。
+
+```html
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -273,20 +323,30 @@
     </div>
   </div>
 
-  <!-- 背景音乐（路径已适配） -->
-  <audio id="bgMusic" loop preload="auto">
-    <source src="music/bgm.mp3" type="audio/mpeg">
-  </audio>
+  <!-- 背景音乐播放器（带歌单） -->
+  <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <!-- 播放列表面板 -->
+    <div id="playlistPanel" class="hidden w-64 bg-cream border border-wood/50 rounded-2xl shadow-float p-4 mb-2 backdrop-blur-md">
+      <p class="text-xs text-hay mb-3 font-bold border-b border-wood/30 pb-2">背景音乐列表</p>
+      <ul id="playlistUl" class="space-y-2 text-sm text-bark max-h-48 overflow-y-auto pr-1">
+        <!-- 动态生成 -->
+      </ul>
+    </div>
 
-  <button id="musicToggle" aria-label="播放背景音乐"
-    class="fixed bottom-6 right-6 z-50 h-12 w-12 rounded-full bg-moss/90 text-white shadow-float flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300 backdrop-blur-sm">
-    <svg id="musicIconPlay" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M8 5v14l11-7z"/>
-    </svg>
-    <svg id="musicIconPause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="hidden">
-      <path d="M6 5h4v14H6zM14 5h4v14h-4z"/>
-    </svg>
-  </button>
+    <!-- 播放按钮组 -->
+    <div class="flex items-center gap-2 bg-moss/90 p-2 rounded-full shadow-float backdrop-blur-sm">
+      <button id="musicToggle" aria-label="播放/暂停" class="h-10 w-10 rounded-full text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300">
+        <svg id="musicIconPlay" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="musicIconPause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="hidden"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <button id="musicListToggle" aria-label="打开歌单" class="h-10 w-10 rounded-full text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 音频标签 -->
+  <audio id="bgMusic" preload="auto"></audio>
 
   <!-- ========== 数据 ========== -->
   <script>
@@ -1014,29 +1074,124 @@
         syncFavButtons();
       });
 
-      // ===== 背景音乐 =====
+      // ===== 背景音乐与播放列表 =====
       const bgMusic = document.getElementById("bgMusic");
       const musicToggle = document.getElementById("musicToggle");
+      const musicListToggle = document.getElementById("musicListToggle");
+      const playlistPanel = document.getElementById("playlistPanel");
+      const playlistUl = document.getElementById("playlistUl");
       const iconPlay = document.getElementById("musicIconPlay");
       const iconPause = document.getElementById("musicIconPause");
 
-      bgMusic.volume = 0.35;
-      bgMusic.play().then(() => {
-        iconPlay.classList.add("hidden");
-        iconPause.classList.remove("hidden");
-      }).catch(() => {});
+      // 🔴 在这里配置你的歌曲列表（名字和文件路径）
+      const playlist = [
+        { name: "爱的路上(纯音乐)", src: "music/1.mp3" },
+        { name: "爱的能量(纯音乐)", src: "music/2.mp3" },
+        { name: "爱的时光(纯音乐)", src: "music/3.mp3" },  
+        { name: "爱自己(纯音乐)", src: "music/4.mp3" },  
+        { name: "变得更完美就是我的未来(纯音乐)", src: "music/5.mp3" },
+        { name: "茶道生活(纯音乐)", src: "music/6.mp3" },
+        { name: "大自然(纯音乐)", src: "music/7.mp3" },
+        { name: "繁花盛开(纯音乐)", src: "music/8.mp3" },
+        { name: "光的小孩(纯音乐)", src: "music/9.mp3" },
+        { name: "黄金年代(纯音乐)", src: "music/10.mp3" },
+        { name: "会长说(纯音乐)", src: "music/11.mp3" },
+        { name: "黎明(纯音乐)", src: "music/12.mp3" },
+        { name: "辽阔的天空(纯音乐)", src: "music/13.mp3" },
+        { name: "漫步人生(纯音乐)", src: "music/14.mp3" },
+        { name: "没问题之歌(纯音乐)", src: "music/15.mp3" },
+        { name: "美丽的日子(纯音乐)", src: "music/16.mp3" },
+        { name: "平凡之美(纯音乐)", src: "music/17.mp3" },
+        { name: "神话(纯音乐)", src: "music/18.mp3" },
+        { name: "神性的太阳(纯音乐)", src: "music/19.mp3" },
+        { name: "神性之美(纯音乐)", src: "music/20.mp3" },
+        { name: "神韵(纯音乐)", src: "music/21.mp3" },
+        { name: "生命的创造(纯音乐)", src: "music/22.mp3" },
+        { name: "生命的绽放(纯音乐)", src: "music/23.mp3" },
+        { name: "未来之歌(纯音乐)", src: "music/24.mp3" },
+        { name: "问茶(纯音乐)", src: "music/25.mp3" },
+        { name: "我的心(纯音乐)", src: "music/26.mp3" },
+        { name: "无门之歌(纯音乐)", src: "music/27.mp3" },
+        { name: "心灵的故乡(纯音乐)", src: "music/28.mp3" },
+        { name: "新时代(纯音乐)", src: "music/29.mp3" },
+        { name: "永恒生命之歌(纯音乐)", src: "music/30.mp3" },
+        { name: "优美的人生(纯音乐)", src: "music/31.mp3" }
+      ];
 
-      musicToggle.addEventListener("click", () => {
-        if (bgMusic.paused) {
-          bgMusic.play();
+      let currentSongIndex = 0;
+      let isPlaying = false;
+
+      // 初始化歌单 UI
+      function renderPlaylist() {
+        playlistUl.innerHTML = "";
+        playlist.forEach((song, i) => {
+          const li = document.createElement("li");
+          li.className = `cursor-pointer p-2 rounded-lg transition-colors flex items-center gap-2 ${i === currentSongIndex ? 'bg-moss/10 text-moss font-bold' : 'hover:bg-black/5 text-bark'}`;
+          li.innerHTML = `
+            ${i === currentSongIndex && isPlaying ? '▶' : '•'} ${song.name}
+          `;
+          li.addEventListener("click", () => {
+            currentSongIndex = i;
+            playSong();
+          });
+          playlistUl.appendChild(li);
+        });
+      }
+
+      // 播放指定歌曲
+      function playSong() {
+        if (playlist.length === 0) return;
+        bgMusic.src = playlist[currentSongIndex].src;
+        bgMusic.volume = 0.35;
+        bgMusic.play().then(() => {
+          isPlaying = true;
           iconPlay.classList.add("hidden");
           iconPause.classList.remove("hidden");
-        } else {
-          bgMusic.pause();
+          renderPlaylist(); // 更新列表中的播放状态
+        }).catch(() => {
+          isPlaying = false;
           iconPlay.classList.remove("hidden");
           iconPause.classList.add("hidden");
+          renderPlaylist();
+        });
+      }
+
+      // 当一首歌播完，自动播下一首
+      bgMusic.addEventListener("ended", () => {
+        currentSongIndex = (currentSongIndex + 1) % playlist.length;
+        playSong();
+      });
+
+      // 播放/暂停按钮点击
+      musicToggle.addEventListener("click", () => {
+        if (playlist.length === 0) return;
+        if (bgMusic.paused) {
+          if (!bgMusic.src) {
+             // 如果还没加载过，加载第一首
+             playSong();
+          } else {
+             bgMusic.play();
+             isPlaying = true;
+             iconPlay.classList.add("hidden");
+             iconPause.classList.remove("hidden");
+             renderPlaylist();
+          }
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          iconPlay.classList.remove("hidden");
+          iconPause.classList.add("hidden");
+          renderPlaylist();
         }
       });
+
+      // 显示/隐藏歌单
+      musicListToggle.addEventListener("click", () => {
+        playlistPanel.classList.toggle("hidden");
+      });
+
+      // 初始化时渲染一次歌单
+      renderPlaylist();
 
       // ===== 初始化 =====
       renderFavs();
@@ -1046,3 +1201,4 @@
   </script>
 </body>
 </html>
+```
