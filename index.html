@@ -274,23 +274,23 @@
   </div>
 
   <!-- 背景音乐播放器（带歌单） -->
-  <div class="fixed bottom-3 right-3 z-50 flex flex-col items-end gap-1.5">
-    <!-- 播放列表面板 -->
-    <div id="playlistPanel" class="hidden w-52 bg-cream border border-wood/50 rounded-xl shadow-float p-2.5 mb-0.5 backdrop-blur-md">
-      <p class="text-[11px] text-hay mb-2 font-bold border-b border-wood/30 pb-1.5">背景音乐列表</p>
-      <ul id="playlistUl" class="space-y-1.5 text-xs text-bark max-h-44 overflow-y-auto pr-1">
+  <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+    <!-- 播放列表面板（点三角播放键时展开） -->
+    <div id="playlistPanel" class="hidden w-60 bg-cream border border-wood/50 rounded-2xl shadow-float p-3 mb-1 backdrop-blur-md">
+      <div class="flex items-center justify-between mb-2 border-b border-wood/30 pb-2">
+        <p class="text-xs text-hay font-bold">背景音乐列表</p>
+        <button id="playlistClose" aria-label="收起歌单" class="h-6 w-6 -mr-1 rounded-full text-bark/70 hover:bg-black/5 flex items-center justify-center text-base leading-none">×</button>
+      </div>
+      <ul id="playlistUl" class="space-y-1.5 text-sm text-bark max-h-52 overflow-y-auto pr-1">
         <!-- 动态生成 -->
       </ul>
     </div>
 
-    <!-- 播放按钮组（整体小椭圆底座） -->
-    <div class="flex items-center gap-0 bg-moss/90 p-1 rounded-full shadow-float backdrop-blur-sm">
-      <button id="musicToggle" aria-label="播放/暂停" class="h-6 w-5 rounded-full text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300">
-        <svg id="musicIconPlay" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        <svg id="musicIconPause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="hidden"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-      </button>
-      <button id="musicListToggle" aria-label="打开歌单" class="h-6 w-5 rounded-full text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+    <!-- 单个三角播放按钮（恢复原大小，方便点按） -->
+    <div class="flex items-center bg-moss/90 p-2 rounded-full shadow-float backdrop-blur-sm">
+      <button id="musicToggle" aria-label="播放/暂停" class="h-10 w-10 rounded-full text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300">
+        <svg id="musicIconPlay" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="musicIconPause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="hidden"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
       </button>
     </div>
   </div>
@@ -1052,8 +1052,8 @@
       // ===== 背景音乐与播放列表 =====
       const bgMusic = document.getElementById("bgMusic");
       const musicToggle = document.getElementById("musicToggle");
-      const musicListToggle = document.getElementById("musicListToggle");
       const playlistPanel = document.getElementById("playlistPanel");
+      const playlistClose = document.getElementById("playlistClose");
       const playlistUl = document.getElementById("playlistUl");
       const iconPlay = document.getElementById("musicIconPlay");
       const iconPause = document.getElementById("musicIconPause");
@@ -1101,7 +1101,7 @@
         playlistUl.innerHTML = "";
         playlist.forEach((song, i) => {
           const li = document.createElement("li");
-          li.className = `cursor-pointer px-2 py-1.5 rounded-lg transition-colors flex items-center gap-2 ${i === currentSongIndex ? 'bg-moss/10 text-moss font-bold' : 'hover:bg-black/5 text-bark'}`;
+          li.className = `cursor-pointer p-2 rounded-lg transition-colors flex items-center gap-2 ${i === currentSongIndex ? 'bg-moss/10 text-moss font-bold' : 'hover:bg-black/5 text-bark'}`;
           li.innerHTML = `
             ${i === currentSongIndex && isPlaying ? '▶' : '•'} ${song.name}
           `;
@@ -1137,8 +1137,17 @@
         playSong();
       });
 
-      // 播放/暂停按钮点击
+      // 展开曲目栏
+      function openPlaylist() {
+        playlistPanel.classList.remove("hidden");
+      }
+      function closePlaylist() {
+        playlistPanel.classList.add("hidden");
+      }
+
+      // 播放/暂停按钮点击：同时展开曲目栏
       musicToggle.addEventListener("click", () => {
+        openPlaylist();
         if (playlist.length === 0) return;
         if (bgMusic.paused) {
           if (!bgMusic.src) {
@@ -1160,9 +1169,15 @@
         }
       });
 
-      // 显示/隐藏歌单
-      musicListToggle.addEventListener("click", () => {
-        playlistPanel.classList.toggle("hidden");
+      // 收起曲目栏
+      playlistClose.addEventListener("click", closePlaylist);
+
+      // 点击曲目栏外部时收起
+      document.addEventListener("click", (e) => {
+        if (playlistPanel.classList.contains("hidden")) return;
+        if (!playlistPanel.contains(e.target) && !musicToggle.contains(e.target)) {
+          closePlaylist();
+        }
       });
 
       // 初始化时渲染一次歌单
