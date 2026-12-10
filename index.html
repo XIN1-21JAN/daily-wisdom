@@ -76,7 +76,7 @@
       transition: transform .45s ease, box-shadow .45s ease;
     }
     .card-hover:hover {
-      transform: translateY(-4px) rotate(1deg);
+      transform: translateY(-3px);
       box-shadow: 0 20px 40px -10px rgba(93,112,82,0.15);
     }
 
@@ -119,8 +119,8 @@
       text-align: center;
     }
 
-    /* 抽签卡片签文统一居中（占位句与抽取结果都居中） */
-    #drawText { text-align: center; }
+    /* 抽签卡片：签文在中部弹性区居中，按钮固定在卡片底部 */
+    #drawText { text-align: center; flex: 1 1 auto; display: flex; align-items: center; justify-content: center; }
     #drawLabel { text-align: center; }
   </style>
 </head>
@@ -199,10 +199,10 @@
         </div>
 
         <div id="drawResult" class="relative mb-10 overflow-visible">
-          <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float p-8 md:p-10">
+          <div class="bg-cream border-4 border-white rounded-[2rem] shadow-float p-8 md:p-10 min-h-[300px] md:min-h-[360px] flex flex-col">
             <p id="drawLabel" class="text-xs text-hay mb-4 hidden">籤文</p>
             <blockquote id="drawText" class="draw-placeholder break-words">点击下方「按一下」，抽取今日嘉言</blockquote>
-            <div class="mt-8 flex flex-wrap gap-3 justify-center items-center">
+            <div class="mt-auto pt-8 flex flex-wrap gap-3 justify-center items-center">
               <button id="favDraw" class="fav-btn h-11 px-6 rounded-full border-2 border-terracotta text-terracotta text-sm font-bold hover:scale-105 active:scale-95 hidden-important" disabled></button>
               <button id="drawAgain" class="h-11 px-6 rounded-full border-2 border-wood text-bark text-sm font-bold hover:bg-moss/10 hover:scale-105 active:scale-95 transition-all duration-300">
                 按一下
@@ -884,22 +884,51 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...favs.entries()]));
       }
 
+      // 远程（其他用户收藏）句子没有本机 id，用文本哈希生成稳定 id
+      function stableTextId(text) {
+        let h = 0;
+        for (let i = 0; i < text.length; i++) { h = (h * 31 + text.charCodeAt(i)) >>> 0; }
+        return h.toString(36);
+      }
+
       async function renderFavs() {
         favList.innerHTML = "";
-        favCount.textContent = `${UI.favCountPrefix} ${favs.size} ${UI.favCountSuffix}`;
-        emptyState.style.display = favs.size ? "none" : "block";
 
-        const entries = [...favs.entries()];
-        if (!entries.length) return;
-        if (window.Likes && window.Likes.fetchCounts) {
-          await window.Likes.fetchCounts(entries.map(([, t]) => t));
+        // 本机收藏（id -> text）
+        const localEntries = [...favs.entries()];
+
+        // 数据库中 count>0 的句子（含其他用户收藏）；取消本机收藏后，只要仍被他人收藏就继续显示
+        let remoteRows = [];
+        if (window.Likes && window.Likes.fetchAllCounts) {
+          try { remoteRows = await window.Likes.fetchAllCounts(); } catch (e) { remoteRows = []; }
         }
-        const items = await Promise.all(entries.map(async ([id, text]) => {
-          let count = 0;
-          if (window.Likes) { try { count = await window.Likes.getCount(text); } catch (e) { count = 0; } }
-          return { id, text, count: count || 0 };
-        }));
+        const remoteMap = new Map();
+        (remoteRows || []).forEach((r) => { if (r && r.text) remoteMap.set(r.text, Number(r.count) || 0); });
+
+        // 以 text 合并：本机 id 优先；远程独有的句子生成稳定 id
+        const merged = new Map();
+        localEntries.forEach(([id, text]) => {
+          if (!text) return;
+          merged.set(text, { id, text, count: remoteMap.has(text) ? remoteMap.get(text) : 0, local: true });
+        });
+        remoteMap.forEach((count, text) => {
+          if (!merged.has(text)) {
+            merged.set(text, { id: "shared-" + stableTextId(text), text, count, local: false });
+          }
+        });
+
+        const items = [...merged.values()];
+        if (window.Likes) {
+          await Promise.all(items.map(async (it) => {
+            if (remoteMap.has(it.text)) { it.count = remoteMap.get(it.text); return; }
+            try { it.count = await window.Likes.getCount(it.text); } catch (e) { it.count = 0; }
+          }));
+        }
         items.sort((a, b) => b.count - a.count);
+
+        favCount.textContent = `${UI.favCountPrefix} ${items.length} ${UI.favCountSuffix}`;
+        emptyState.style.display = items.length ? "none" : "block";
+        if (!items.length) return;
 
         const radii = [
           "rounded-[2rem] rounded-tl-[3rem]",
@@ -946,6 +975,8 @@
             if (isLiked(text)) return;
             const apply = (n) => {
               markLiked(text);
+              favs.set(id, text);
+              saveFavs();
               likeBtn.disabled = true;
               likeBtn.classList.add("bg-moss/15", "cursor-default");
               likeBtn.classList.remove("bg-moss/10", "hover:bg-moss/20");
@@ -1012,6 +1043,9 @@
       function markLiked(text) {
         if (text) { likedSet.add(text); saveLiked(); }
       }
+      function unmarkLiked(text) {
+        if (text && likedSet.delete(text)) saveLiked();
+      }
 
       // ===== 生成嘉言卡片图片并下载到本地 =====
       function roundRectPath(ctx, x, y, w, h, r) {
@@ -1059,16 +1093,17 @@
         paths.forEach((d) => { try { ctx.stroke(new Path2D(d)); } catch (e) {} });
         ctx.restore();
       }
-      // 网页同款：绿色圆形底 + 白色茶杯 logo
-      function drawLogoBadge(ctx, cx, cy, D, sw) {
+      // 网页同款：绿色圆形底 + 白色茶杯 logo（比例严格对齐网页 footer：圆44 / logo宽34 / 线宽12）
+      function drawLogoBadge(ctx, cx, cy, D) {
         ctx.save();
         ctx.fillStyle = "#5D7052";
         ctx.beginPath();
         ctx.arc(cx, cy, D / 2, 0, Math.PI * 2);
         ctx.fill();
-        const lw = D * 0.78;
-        const lh = lw * (136 / 290);
-        drawTeaLogo(ctx, cx - lw / 2, cy - lh / 2, lw, "#FFFFFF", sw || 18);
+        const lw = D * (34 / 44);
+        const s = lw / 290;
+        // 按茶杯图形实际包围盒中心(156,66)居中，避免白色线条偏移靠右
+        drawTeaLogo(ctx, cx - 156 * s, cy - 66 * s, lw, "#FFFFFF", 12);
         ctx.restore();
       }
       // 四角不同半径的圆角卡片（呼应网页 rounded-tl-[4rem]）
@@ -1172,10 +1207,10 @@
 
           // 底部品牌行
           const footY = lineY + 52;
-          drawLogoBadge(ctx, xL + 24, footY - 11, 48, 18);
+          drawLogoBadge(ctx, xL + 26, footY - 11, 52);
           ctx.fillStyle = "#5D7052";
           ctx.font = `600 26px ${SANS}`;
-          ctx.fillText("茶道生活 · 每日嘉言", xL + 68, footY);
+          ctx.fillText("茶道生活 · 每日嘉言", xL + 74, footY);
           ctx.textAlign = "right";
           ctx.fillStyle = "#78786C";
           ctx.font = `400 24px ${SANS}`;
@@ -1244,7 +1279,8 @@
       favToday.addEventListener("click", () => {
         if (favs.has("w-today")) {
           favs.delete("w-today");
-          if (window.Likes) window.Likes.decrement(todayQuoteText);
+          unmarkLiked(todayQuoteText);
+          if (window.Likes) window.Likes.decrement(todayQuoteText).then(() => renderFavs());
         } else {
           favs.set("w-today", todayQuoteText);
           markLiked(todayQuoteText);
@@ -1320,7 +1356,8 @@
         if (!currentDrawId) return;
         if (favs.has(currentDrawId)) {
           favs.delete(currentDrawId);
-          if (currentDrawText && window.Likes) window.Likes.decrement(currentDrawText);
+          if (currentDrawText) unmarkLiked(currentDrawText);
+          if (currentDrawText && window.Likes) window.Likes.decrement(currentDrawText).then(() => renderFavs());
         } else {
           favs.set(currentDrawId, currentDrawText);
           markLiked(currentDrawText);
