@@ -823,7 +823,7 @@
         return list[dayIndex % list.length];
       }
 
-      const todayQuoteText = getTodayQuote();
+      let todayQuoteText = getTodayQuote();
       document.getElementById("todayQuote").textContent = `「${todayQuoteText}」`;
       document.getElementById("todayDate").textContent = new Date().toLocaleDateString("zh-CN", {
         month: "long", day: "numeric", weekday: "long"
@@ -1509,6 +1509,66 @@
       renderFavs();
       syncFavButtons();
       showPage("wisdom");
+
+      // ===== 语录数据库化：启动后从 Supabase 拉取最新语录；未配置/失败/超时则静默沿用内置语录 =====
+      async function loadQuotesFromSupabase() {
+        try {
+          const cfg = window.SUPABASE_CONFIG || {};
+          if (!window.supabase || !cfg.url || cfg.url.indexOf("xxxx") !== -1 ||
+              !cfg.anonKey || cfg.anonKey.indexOf("xxxx") !== -1) {
+            return; // 还没配置 Supabase，直接用网页内置语录
+          }
+          const client = window.supabase.createClient(cfg.url, cfg.anonKey);
+          const query = client
+            .from("quotes")
+            .select("text,quote_date,sort_order,is_active")
+            .eq("is_active", true)
+            .order("sort_order", { ascending: true })
+            .order("id", { ascending: true });
+          // 8 秒超时：海外网络慢时不一直挂着（首屏已用内置语录显示，不受影响）
+          const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 8000));
+          const res = await Promise.race([query, timeout]);
+          if (res.error) {
+            console.warn("语录读取失败，沿用内置语录：", res.error.message || res.error);
+            return;
+          }
+          const rows = res.data || [];
+          if (!rows.length) return; // 数据库表为空时不覆盖内置语录
+
+          const daily = [];
+          const byDate = {};
+          rows.forEach((r) => {
+            const t = (r.text || "").trim();
+            if (!t) return;
+            if (!daily.includes(t)) daily.push(t);
+            if (r.quote_date) {
+              const d = String(r.quote_date).slice(0, 10); // date 类型返回 YYYY-MM-DD
+              if (!byDate[d]) byDate[d] = t;
+            }
+          });
+          if (!daily.length) return;
+
+          // 用数据库语录替换内存数据源（Q 是 window.QUOTES 对象引用，每日/抽签每次动态读取）
+          Q.daily = daily;
+          Q.byDate = byDate;
+
+          // 若用户还没收藏今日嘉言，用数据库排期刷新今日卡片；已收藏则保留，避免收藏 id 与句子错位
+          if (!favs.has("w-today")) {
+            const t = getTodayQuote();
+            todayQuoteText = t;
+            document.getElementById("todayQuote").textContent = `「${t}」`;
+            favToday.dataset.text = t;
+          }
+
+          // 抽签池顺序可能变化，清掉旧的下标记录，避免下标错位
+          try { localStorage.removeItem(DRAW_SEEN_KEY); } catch (e) {}
+
+          console.log("已从 Supabase 加载语录 " + daily.length + " 条");
+        } catch (err) {
+          console.warn("语录加载超时或失败，沿用内置语录：", err && err.message ? err.message : err);
+        }
+      }
+      loadQuotesFromSupabase();
     })();
   </script>
 </body>
