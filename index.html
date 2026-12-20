@@ -186,28 +186,9 @@
       box-shadow: 0 1px 3px rgba(44,44,36,.30);
     }
 
-    /* ===== 首页主标题：还原茶绿（主标题 text-moss #5D7052；英文/12月 text-hay #78786C），保留英文大字距与入场淡入 ===== */
-    #heroTitle {
-      animation: heroTitleIn .9s cubic-bezier(.22,.61,.36,1) both;
-    }
+    /* ===== 首页主标题：还原茶绿（主标题 text-moss #5D7052；英文/12月 text-hay #78786C）；关闭入场动画避免打开时闪屏，保留英文大字距 ===== */
     #heroEn {
       letter-spacing: .28em;
-      animation: heroFadeUp .8s ease .25s both;
-    }
-    #heroSub {
-      animation: heroFadeUp .8s ease .45s both;
-    }
-    @keyframes heroTitleIn {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    /* 系统开启“减弱动态效果”时自动关闭入场动画，保证直接可读 */
-    @media (prefers-reduced-motion: reduce) {
-      #heroTitle, #heroEn, #heroSub { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
     /* 首页左上茶绿弥散斑：淡化并移开，避免与暖金标题互补叠加发浊；右侧陶土暖斑与金色同系，保留 */
     #wisdom > .blob:first-of-type {
