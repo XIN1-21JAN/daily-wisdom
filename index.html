@@ -403,6 +403,14 @@
           <span id="musicDurTime">0:00</span>
         </div>
       </div>
+      <!-- 微信内「浮窗持续播放」引导：仅微信浏览器显示，可关闭并记忆；网页无法自动添加浮窗，只能引导手动操作 -->
+      <div id="wxFloatTip" class="hidden relative mt-1 mb-2 rounded-xl bg-moss/10 border border-moss/25 px-2.5 py-2 pr-7">
+        <div class="flex gap-2">
+          <svg class="w-4 h-4 mt-px shrink-0 text-moss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="12" width="8" height="6" rx="1" fill="currentColor" stroke="none"/></svg>
+          <p class="text-[10.5px] leading-relaxed text-bark">点右上角 <span class="font-bold text-moss">···</span> → <span class="font-bold text-moss">「浮窗」</span>，即可边聊天边听歌（旧版微信可能叫「星标」）；若没有该选项，可点「在浏览器打开」播放。</p>
+        </div>
+        <button id="wxFloatTipClose" type="button" aria-label="关闭提示" class="absolute top-1 right-1 h-5 w-5 rounded-full text-hay hover:bg-black/5 flex items-center justify-center text-sm leading-none">×</button>
+      </div>
       <p id="musicStatus" class="hidden text-[11px] leading-snug text-terracotta mb-1.5 px-0.5"></p>
       <!-- 分类视图：茶歌 / 国际茶会 -->
       <div id="musicGroupsView" class="space-y-2">
@@ -2001,6 +2009,25 @@
           closePlaylist();
         }
       });
+
+      // ===== 微信内「浮窗持续播放」引导：检测到微信浏览器才显示，关闭后本地记忆不再打扰 =====
+      (function initWxFloatTip() {
+        const tip = document.getElementById("wxFloatTip");
+        if (!tip) return;
+        const isWx = /MicroMessenger/i.test(navigator.userAgent);
+        const KEY = "organic_wx_float_tip_v1";
+        let seen = false;
+        try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
+        if (isWx && !seen) tip.classList.remove("hidden");
+        const closeBtn = document.getElementById("wxFloatTipClose");
+        if (closeBtn) {
+          closeBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            tip.classList.add("hidden");
+            try { localStorage.setItem(KEY, "1"); } catch (err) {}
+          });
+        }
+      })();
 
       // 初始化：先渲染「茶歌 / 国际茶会」两栏
       renderMusicGroups();
