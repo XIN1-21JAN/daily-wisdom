@@ -1659,10 +1659,18 @@
         },
         {
           id: "intl", name: "国际茶会",
-          // 国际茶会音频上传到 OSS 后：把 base 改成该文件夹的完整前缀（结尾保留 /），并在 songs 里按顺序填 { name:"歌名", src:"1.mp3" }。
-          // 示例：base: "https://daily-wisdom.oss-cn-hongkong.aliyuncs.com/international/",
-          base: "",
-          songs: []
+          // 国际茶会音频（OSS 实际前缀为 teaparty/teaparty/；文件名含中文与空格，前端会自动 URL 编码）。
+          base: "https://daily-wisdom.oss-cn-hongkong.aliyuncs.com/teaparty/teaparty/",
+          songs: [
+            { name: "2026香港茶会", src: "2026香港茶会.mp3" },
+            { name: "2025 馬來西亞布城國際茶會", src: "2025 馬來西亞布城國際茶會.mp3" },
+            { name: "2025 阿布扎比國際茶會", src: "2025 阿布扎比國際茶會.mp3" },
+            { name: "2024 越南芽莊國際茶會", src: "2024 越南芽莊國際茶會.mp3" },
+            { name: "2024 馬來西亞沙巴國際茶會", src: "2024 馬來西亞沙巴國際茶會.mp3" },
+            { name: "2024 韓國國際茶會", src: "2024 韓國國際茶會.mp3" },
+            { name: "2023 泰國國際茶會", src: "2023 泰國國際茶會.mp3" },
+            { name: "2023 蘇州茶會", src: "2023 蘇州茶會.mp3" }
+          ]
         }
       ];
 
