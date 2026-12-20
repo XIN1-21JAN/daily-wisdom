@@ -380,7 +380,7 @@
   </div>
 
   <!-- 音频标签 -->
-  <audio id="bgMusic" preload="auto"></audio>
+  <audio id="bgMusic" preload="metadata"></audio>
 
   <!-- ========== 数据 ========== -->
   <script>
@@ -1595,6 +1595,16 @@
         }
       }
 
+      // 音乐托管在阿里云 OSS（中国香港）。若以后换回网站本地 music/ 目录，把 MUSIC_BASE 改成 "" 即可。
+      const MUSIC_BASE = "https://daily-wisdom.oss-cn-hongkong.aliyuncs.com/instrumental%3A/";
+      // 把歌单里的相对路径 music/1.mp3 解析成 OSS 完整地址；MUSIC_BASE 为空时回退本地相对路径。
+      function resolveMusicSrc(src) {
+        if (/^https?:\/\//i.test(src)) return src;
+        if (!MUSIC_BASE) return src;
+        const file = String(src).split("/").pop();
+        return MUSIC_BASE + encodeURIComponent(file);
+      }
+
       // 🔴 在这里配置你的歌曲列表（名字和文件路径）
       const playlist = [
         { name: "爱的路上(纯音乐)", src: "music/1.mp3" },
@@ -1657,7 +1667,7 @@
         setMusicStatus("正在加载「" + song.name + "」，请稍候…", false);
         setLoading(true);
         renderPlaylist(); // 立即高亮当前曲目，不用等加载完成
-        bgMusic.src = song.src;
+        bgMusic.src = resolveMusicSrc(song.src);
         bgMusic.volume = 0.35;
         const playPromise = bgMusic.play();
         if (playPromise && typeof playPromise.then === "function") {
