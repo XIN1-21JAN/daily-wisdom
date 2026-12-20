@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>茶道生活 · 每日嘉言</title>
+  <meta name="description" content="茶道生活 · 每日嘉言：每日一句嘉言，茶歌纯音乐与国际茶会音频，陪你静心。" />
+
+  <!-- 微信 / 社交分享卡片：og-tea-03.jpg 需与 index.html 一起上传到 GitHub 仓库根目录；微信抓取有缓存，换图后用新文件名或在链接后加 ?v=2 强制刷新 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="茶道生活" />
+  <meta property="og:title" content="茶道生活 · 每日嘉言" />
+  <meta property="og:description" content="每日一句嘉言，一盏茶的安静时光；茶歌纯音乐与国际茶会音频，陪你静心。" />
+  <meta property="og:url" content="https://xin1-21jan.github.io/daily-wisdom/" />
+  <meta property="og:image" content="https://xin1-21jan.github.io/daily-wisdom/og-tea-03.jpg" />
+  <meta property="og:image:width" content="500" />
+  <meta property="og:image:height" content="500" />
+  <link rel="image_src" href="https://xin1-21jan.github.io/daily-wisdom/og-tea-03.jpg" />
+  <meta name="twitter:card" content="summary" />
 
   <!-- 公告版本：以后更新公告文案时，把 v1 改成 v2、v3…，已关闭过旧版的访客会再看到一次 -->
   <script>
@@ -172,6 +185,35 @@
       background: #5D7052; border: 2px solid #FEFEFA;
       box-shadow: 0 1px 3px rgba(44,44,36,.30);
     }
+
+    /* ===== 首页主标题：还原茶绿（主标题 text-moss #5D7052；英文/12月 text-hay #78786C），保留英文大字距与入场淡入 ===== */
+    #heroTitle {
+      animation: heroTitleIn .9s cubic-bezier(.22,.61,.36,1) both;
+    }
+    #heroEn {
+      letter-spacing: .28em;
+      animation: heroFadeUp .8s ease .25s both;
+    }
+    #heroSub {
+      animation: heroFadeUp .8s ease .45s both;
+    }
+    @keyframes heroTitleIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    /* 系统开启“减弱动态效果”时自动关闭入场动画，保证直接可读 */
+    @media (prefers-reduced-motion: reduce) {
+      #heroTitle, #heroEn, #heroSub { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+    /* 首页左上茶绿弥散斑：淡化并移开，避免与暖金标题互补叠加发浊；右侧陶土暖斑与金色同系，保留 */
+    #wisdom > .blob:first-of-type {
+      background: rgba(93, 112, 82, .07);
+      transform: translate(-70px, -34px) scale(1.12);
+    }
   </style>
 </head>
 
@@ -213,7 +255,7 @@
         <div class="relative inline-block mb-14">
           <h1 id="heroTitle" class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight"></h1>
           <div class="mt-3">
-            <p class="text-sm tracking-widest text-hay uppercase leading-relaxed">
+            <p id="heroEn" class="text-sm tracking-widest text-hay uppercase leading-relaxed">
               Awaken the innate love<br />within your heart.
             </p>
             <p id="heroSub" class="mt-2 text-sm text-hay text-right whitespace-nowrap"></p>
