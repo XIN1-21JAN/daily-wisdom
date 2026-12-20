@@ -358,15 +358,23 @@
   <!-- 背景音乐播放器（带歌单） -->
   <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
     <!-- 播放列表面板（点三角播放键时展开） -->
-    <div id="playlistPanel" class="hidden w-60 bg-cream border border-wood/50 rounded-2xl shadow-float p-3 mb-1 backdrop-blur-md">
+    <div id="playlistPanel" class="hidden w-64 bg-cream border border-wood/50 rounded-2xl shadow-float p-3 mb-1 backdrop-blur-md">
       <div class="flex items-center justify-between mb-2 border-b border-wood/30 pb-2">
-        <p class="text-xs text-hay font-bold">背景音乐列表</p>
+        <div class="flex items-center gap-1 min-w-0">
+          <button id="musicBack" type="button" aria-label="返回分类" class="hidden h-6 w-6 -ml-1 rounded-full text-bark/70 hover:bg-black/5 items-center justify-center text-lg leading-none">‹</button>
+          <p id="musicPanelTitle" class="text-xs text-hay font-bold truncate">选择播放列表</p>
+        </div>
         <button id="playlistClose" aria-label="收起歌单" class="h-6 w-6 -mr-1 rounded-full text-bark/70 hover:bg-black/5 flex items-center justify-center text-base leading-none">×</button>
       </div>
       <p id="musicStatus" class="hidden text-[11px] leading-snug text-terracotta mb-1.5 px-0.5"></p>
-      <ul id="playlistUl" class="space-y-1.5 text-sm text-bark max-h-52 overflow-y-auto pr-1">
-        <!-- 动态生成 -->
-      </ul>
+      <!-- 分类视图：茶歌 / 国际茶会 -->
+      <div id="musicGroupsView" class="space-y-2">
+        <div id="musicGroups" class="space-y-2"></div>
+      </div>
+      <!-- 歌曲列表视图 -->
+      <div id="musicListView" class="hidden">
+        <ul id="playlistUl" class="space-y-1.5 text-sm text-bark max-h-56 overflow-y-auto pr-1"></ul>
+      </div>
     </div>
 
     <!-- 单个三角播放按钮（恢复原大小，方便点按） -->
@@ -1560,6 +1568,11 @@
       const iconPause = document.getElementById("musicIconPause");
       const iconLoading = document.getElementById("musicIconLoading");
       const musicStatus = document.getElementById("musicStatus");
+      const musicGroupsView = document.getElementById("musicGroupsView");
+      const musicListView = document.getElementById("musicListView");
+      const musicGroups = document.getElementById("musicGroups");
+      const musicPanelTitle = document.getElementById("musicPanelTitle");
+      const musicBack = document.getElementById("musicBack");
       let isLoading = false;
 
       // 歌单面板里的一行状态提示（加载中 / 缓冲中 / 失败）
@@ -1598,15 +1611,19 @@
       // 音乐托管在阿里云 OSS（中国香港）。若以后换回网站本地 music/ 目录，把 MUSIC_BASE 改成 "" 即可。
       const MUSIC_BASE = "https://daily-wisdom.oss-cn-hongkong.aliyuncs.com/instrumental%3A/";
       // 把歌单里的相对路径 music/1.mp3 解析成 OSS 完整地址；MUSIC_BASE 为空时回退本地相对路径。
-      function resolveMusicSrc(src) {
+      function resolveMusicSrc(src, base) {
         if (/^https?:\/\//i.test(src)) return src;
-        if (!MUSIC_BASE) return src;
+        const b = (base === undefined ? MUSIC_BASE : base);
+        if (!b) return src;
         const file = String(src).split("/").pop();
-        return MUSIC_BASE + encodeURIComponent(file);
+        return b + encodeURIComponent(file);
       }
 
-      // 🔴 在这里配置你的歌曲列表（名字和文件路径）
-      const playlist = [
+      // 音乐分两组：茶歌（原有 31 首纯音乐，走 OSS instrumental: 目录）、国际茶会（音频上传后在下方 intl 组填写）。
+      const MUSIC_GROUPS = [
+        {
+          id: "chage", name: "茶歌（纯音乐）", base: MUSIC_BASE,
+          songs: [
         { name: "爱的路上(纯音乐)", src: "music/1.mp3" },
         { name: "爱的能量(纯音乐)", src: "music/2.mp3" },
         { name: "爱的时光(纯音乐)", src: "music/3.mp3" },  
@@ -1638,21 +1655,94 @@
         { name: "新时代(纯音乐)", src: "music/29.mp3" },
         { name: "永恒生命之歌(纯音乐)", src: "music/30.mp3" },
         { name: "优美的人生(纯音乐)", src: "music/31.mp3" }
+          ]
+        },
+        {
+          id: "intl", name: "国际茶会",
+          // 国际茶会音频上传到 OSS 后：把 base 改成该文件夹的完整前缀（结尾保留 /），并在 songs 里按顺序填 { name:"歌名", src:"1.mp3" }。
+          // 示例：base: "https://daily-wisdom.oss-cn-hongkong.aliyuncs.com/international/",
+          base: "",
+          songs: []
+        }
       ];
 
+      function getGroup(id) { return MUSIC_GROUPS.find((g) => g.id === id) || MUSIC_GROUPS[0]; }
+      let viewGroupId = null;    // 当前列表视图展示的分组
+      let playGroupId = "chage"; // 正在播放的分组
       let currentSongIndex = 0;
       let isPlaying = false;
 
-      // 初始化歌单 UI
+      // 渲染「茶歌 / 国际茶会」分类卡片
+      function renderMusicGroups() {
+        if (!musicGroups) return;
+        musicGroups.innerHTML = "";
+        MUSIC_GROUPS.forEach((g) => {
+          const playingHere = playGroupId === g.id && !!bgMusic.src;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "w-full text-left flex items-center gap-3 p-3 rounded-xl border transition-colors " +
+            (playingHere ? "border-moss bg-moss/10" : "border-wood/40 bg-white/50 hover:border-moss/60 hover:bg-moss/5");
+          const countText = g.songs.length > 0 ? (g.songs.length + " 首") : "音频上传中 · 即将上线";
+          const stateText = playingHere ? (isPlaying ? "正在播放 · " : "已暂停 · ") + countText : countText;
+          btn.innerHTML =
+            '<span class="h-9 w-9 shrink-0 rounded-full bg-moss/10 text-moss flex items-center justify-center">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
+            "</span>" +
+            '<span class="min-w-0 flex-1">' +
+              '<span class="block text-sm font-bold text-bark truncate">' + g.name + "</span>" +
+              '<span class="block text-[11px] text-hay mt-0.5">' + stateText + "</span>" +
+            "</span>" +
+            '<span class="text-moss/70 text-xl leading-none">›</span>';
+          btn.addEventListener("click", () => openGroup(g.id));
+          musicGroups.appendChild(btn);
+        });
+      }
+
+      // 进入某个分组的歌曲列表
+      function openGroup(gid) {
+        viewGroupId = gid;
+        const g = getGroup(gid);
+        musicPanelTitle.textContent = g.name;
+        musicGroupsView.classList.add("hidden");
+        musicListView.classList.remove("hidden");
+        musicBack.classList.remove("hidden");
+        musicBack.classList.add("flex");
+        setMusicStatus("", false);
+        renderPlaylist();
+      }
+
+      // 返回分类视图（不停止正在播放的音乐）
+      function backToGroups() {
+        viewGroupId = null;
+        musicListView.classList.add("hidden");
+        musicGroupsView.classList.remove("hidden");
+        musicBack.classList.add("hidden");
+        musicBack.classList.remove("flex");
+        musicPanelTitle.textContent = "选择播放列表";
+        setMusicStatus("", false);
+        renderMusicGroups();
+      }
+
+      // 渲染当前分组的歌曲列表
       function renderPlaylist() {
+        if (!playlistUl) return;
+        const g = getGroup(viewGroupId || playGroupId);
         playlistUl.innerHTML = "";
-        playlist.forEach((song, i) => {
+        if (!g || g.songs.length === 0) {
           const li = document.createElement("li");
-          li.className = `cursor-pointer p-2 rounded-lg transition-colors flex items-center gap-2 ${i === currentSongIndex ? 'bg-moss/10 text-moss font-bold' : 'hover:bg-black/5 text-bark'}`;
-          li.innerHTML = `
-            ${i === currentSongIndex && isPlaying ? '▶' : '•'} ${song.name}
-          `;
+          li.className = "px-2 py-8 text-center text-xs text-hay leading-relaxed";
+          li.textContent = "「" + (g ? g.name : "") + "」音频正在上传，稍后再来听听看～";
+          playlistUl.appendChild(li);
+          return;
+        }
+        g.songs.forEach((song, i) => {
+          const active = viewGroupId === playGroupId && i === currentSongIndex;
+          const li = document.createElement("li");
+          li.className = "cursor-pointer p-2 rounded-lg transition-colors flex items-center gap-2 " +
+            (active ? "bg-moss/10 text-moss font-bold" : "hover:bg-black/5 text-bark");
+          li.innerHTML = (active && isPlaying ? "▶" : "•") + " " + song.name;
           li.addEventListener("click", () => {
+            playGroupId = viewGroupId;
             currentSongIndex = i;
             playSong();
           });
@@ -1660,14 +1750,16 @@
         });
       }
 
-      // 播放指定歌曲
+      // 播放当前分组的指定歌曲
       function playSong() {
-        if (playlist.length === 0) return;
-        const song = playlist[currentSongIndex];
+        const g = getGroup(playGroupId);
+        if (!g || g.songs.length === 0) return;
+        const song = g.songs[currentSongIndex];
         setMusicStatus("正在加载「" + song.name + "」，请稍候…", false);
         setLoading(true);
         renderPlaylist(); // 立即高亮当前曲目，不用等加载完成
-        bgMusic.src = resolveMusicSrc(song.src);
+        renderMusicGroups();
+        bgMusic.src = resolveMusicSrc(song.src, g.base);
         bgMusic.volume = 0.35;
         const playPromise = bgMusic.play();
         if (playPromise && typeof playPromise.then === "function") {
@@ -1676,11 +1768,13 @@
             setLoading(false);
             setMusicStatus("", false);
             renderPlaylist(); // 更新列表中的播放状态
+            renderMusicGroups();
           }).catch(() => {
             isPlaying = false;
             setLoading(false);
             setMusicStatus("这首暂时无法播放，请点歌单里另一首试试", true);
             renderPlaylist();
+            renderMusicGroups();
           });
         }
       }
@@ -1698,6 +1792,7 @@
         setLoading(false);
         setMusicStatus("", false);
         renderPlaylist();
+        renderMusicGroups();
       });
       bgMusic.addEventListener("canplay", () => {
         if (isLoading && bgMusic.readyState >= 3) {
@@ -1713,11 +1808,14 @@
         iconPause.classList.add("hidden");
         iconPlay.classList.remove("hidden");
         renderPlaylist();
+        renderMusicGroups();
       });
 
       // 当一首歌播完，自动播下一首
       bgMusic.addEventListener("ended", () => {
-        currentSongIndex = (currentSongIndex + 1) % playlist.length;
+        const g = getGroup(playGroupId);
+        if (!g || g.songs.length === 0) return;
+        currentSongIndex = (currentSongIndex + 1) % g.songs.length; // 组内按顺序连播，末首后回到第一首
         playSong();
       });
 
@@ -1729,37 +1827,48 @@
         playlistPanel.classList.add("hidden");
       }
 
-      // 播放/暂停按钮点击：同时展开曲目栏
+      // 右下播放键：面板收起时先展开「茶歌 / 国际茶会」分类；面板已展开时切换播放/暂停
       musicToggle.addEventListener("click", () => {
-        openPlaylist();
-        if (playlist.length === 0) return;
+        const panelHidden = playlistPanel.classList.contains("hidden");
+        if (panelHidden) {
+          openPlaylist();
+          backToGroups(); // 每次点开都先看到两栏分类
+          return;
+        }
         if (isLoading) return; // 正在加载时不打断，避免重复请求
         if (bgMusic.paused) {
           if (!bgMusic.src) {
-             // 如果还没加载过，加载第一首
-             playSong();
-          } else {
-             setMusicStatus("", false);
-             bgMusic.play().then(() => {
-               isPlaying = true;
-               iconPlay.classList.add("hidden");
-               iconPause.classList.remove("hidden");
-               renderPlaylist();
-             }).catch(() => {
-               setMusicStatus("播放失败，请点歌单里的歌曲重试", true);
-             });
+            // 还没选过歌：提示先选分类，不自动播放
+            setMusicStatus("请先点选「茶歌」或「国际茶会」，再点歌曲播放", false);
+            return;
           }
+          setMusicStatus("", false);
+          bgMusic.play().then(() => {
+            isPlaying = true;
+            iconPlay.classList.add("hidden");
+            iconPause.classList.remove("hidden");
+            renderPlaylist();
+            renderMusicGroups();
+          }).catch(() => {
+            setMusicStatus("播放失败，请点歌单里的歌曲重试", true);
+          });
         } else {
           bgMusic.pause();
           isPlaying = false;
           iconPlay.classList.remove("hidden");
           iconPause.classList.add("hidden");
           renderPlaylist();
+          renderMusicGroups();
         }
       });
 
       // 收起曲目栏
       playlistClose.addEventListener("click", closePlaylist);
+      // 列表视图点「‹」返回分类
+      musicBack.addEventListener("click", backToGroups);
+      // 面板内点击（选分类 / 选歌 / 返回 / 关闭）不冒泡到 document，
+      // 避免点歌后列表重渲染、原点击节点脱离 DOM 时被“点外部关闭”误判而收起面板。
+      playlistPanel.addEventListener("click", (e) => e.stopPropagation());
 
       // 点击曲目栏外部时收起
       document.addEventListener("click", (e) => {
@@ -1769,8 +1878,8 @@
         }
       });
 
-      // 初始化时渲染一次歌单
-      renderPlaylist();
+      // 初始化：先渲染「茶歌 / 国际茶会」两栏
+      renderMusicGroups();
 
       // ===== 初始化 =====
       renderFavs();
