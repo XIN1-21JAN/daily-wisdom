@@ -7,7 +7,7 @@
 
   <!-- 公告版本：以后更新公告文案时，把 v1 改成 v2、v3…，已关闭过旧版的访客会再看到一次 -->
   <script>
-    window.WELCOME_VERSION = "v2-20261219";
+    window.WELCOME_VERSION = "v3-20261220";
     (function () {
       try {
         if (localStorage.getItem("organic_welcome_seen") !== window.WELCOME_VERSION) {
@@ -351,6 +351,7 @@
       <div class="text-left text-sm md:text-base text-humus leading-relaxed space-y-2.5">
         <p><span class="font-bold text-moss">1.</span> 收录<span class="whitespace-nowrap">《直觉之美》</span><wbr><span class="whitespace-nowrap">《平凡之美》</span><wbr><span class="whitespace-nowrap">《神性之美》</span><wbr><span class="whitespace-nowrap">《何风戏语》</span><wbr><span class="whitespace-nowrap">《茶道新文明》</span>五本书</p>
         <p><span class="font-bold text-moss">2.</span> 增加检索功能</p>
+        <p><span class="font-bold text-moss">3.</span> 新增国际茶会音频，可在右下角播放器收听</p>
       </div>
     </div>
   </div>
@@ -1542,7 +1543,7 @@
       const welcomeClose = document.getElementById("welcomeClose");
       function closeWelcome() {
         if (!welcomeModal) return;
-        try { localStorage.setItem("organic_welcome_seen", window.WELCOME_VERSION || "v2-20261219"); } catch (e) {}
+        try { localStorage.setItem("organic_welcome_seen", window.WELCOME_VERSION || "v3-20261220"); } catch (e) {}
         document.documentElement.classList.remove("welcome-show");
         welcomeModal.classList.add("hidden");
         document.body.style.overflow = "";
