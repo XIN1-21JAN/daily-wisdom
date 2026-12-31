@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>茶道生活 · 每日嘉言</title>
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&display=swap" rel="stylesheet">
   <meta name="description" content="茶道生活 · 爱是万物的智慧。" />
 
   <!-- 微信 / 社交分享卡片：og-tea-green.jpg 需与 index.html 一起上传到 GitHub 仓库根目录；微信抓取有缓存，换图后用新文件名或在链接后加 ?v=2 强制刷新 -->
@@ -196,6 +197,111 @@
       transform: translate(-70px, -34px) scale(1.12);
     }
   </style>
+<style>
+/* ===== 2027 版面：仅在 html.y2027 时生效 ===== */
+html.y2027{--g1:#ffb36b;--g2:#ff6f91;--g3:#a77bff;--ac:#d9486e;--bg:#fbfaf8;--t1:#ffe9d6;--t2:#ffe1ea;--t3:#ece4ff}
+html.y2027[data-c="aurora"]{--g1:#2fd3b5;--g2:#3a9bff;--g3:#8b6cff;--ac:#1673d1;--bg:#f8fbfd;--t1:#dcf8f1;--t2:#dcecff;--t3:#ebe5ff}
+html.y2027[data-c="sun"]{--g1:#ffd45c;--g2:#ffa84a;--g3:#ff7a6b;--ac:#d65a32;--bg:#fffcf4;--t1:#fff2c2;--t2:#ffe6c9;--t3:#ffe3dd}
+html.y2027[data-c="sky"]{--g1:#7fd0ff;--g2:#7c8cff;--g3:#d77cf0;--ac:#5563d9;--bg:#fafaff;--t1:#def2ff;--t2:#e4e7ff;--t3:#f8e4fb}
+html.y2027 body{background:radial-gradient(60% 40% at 10% 8%,var(--t1),transparent 70%),radial-gradient(55% 40% at 95% 18%,var(--t2),transparent 70%),radial-gradient(70% 45% at 50% 100%,var(--t3),transparent 70%),var(--bg) !important;background-attachment:fixed !important;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif}
+html.y2027 body::before,html.y2027 .blob{display:none !important}
+html.y2027 header nav{background:rgba(255,255,255,.72) !important;border-color:rgba(0,0,0,.05) !important;box-shadow:none !important;backdrop-filter:saturate(180%) blur(20px)}
+html.y2027 .text-moss{color:var(--ac) !important}
+html.y2027 .text-humus,html.y2027 .text-bark{color:#1d1d1f !important}
+html.y2027 .text-hay{color:#6e6e73 !important}
+html.y2027 #heroTitle{font-family:-apple-system,"SF Pro Display","PingFang SC",sans-serif;font-size:clamp(2.2rem,10vw,3.5rem);letter-spacing:-.01em;background:linear-gradient(100deg,var(--g1),var(--g2) 50%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent !important}
+html.y2027 #wisdom article,html.y2027 #drawResult>div{background:rgba(255,255,255,.82) !important;border:0 !important;border-radius:28px !important;box-shadow:0 30px 60px -30px rgba(40,30,80,.22) !important}
+html.y2027 .quote-text{text-align:justify !important;text-justify:inter-character;letter-spacing:.04em;line-break:strict}
+html.y2027 #drawText.quote-text{display:block;margin:auto 0;flex:0 0 auto;text-wrap:wrap}
+html.y2027 #favToday,html.y2027 #favDraw,html.y2027 .fav-btn.is-fav{border:0 !important;color:#fff !important;background:linear-gradient(100deg,var(--g2),var(--g3)) !important}
+html.y2027 #drawAgain{border:0 !important;background:#f0f0f3 !important}
+html.y2027 .music-seek::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--ac) var(--p,0%),#e5e5ea var(--p,0%))}
+html.y2027 .music-seek::-webkit-slider-thumb{background:var(--ac)}
+html.y2027 footer{background:#f5f5f7 !important;color:#6e6e73 !important}
+html.y2027 footer *{color:#6e6e73 !important}
+#swatches{display:none}
+html.y2027 #swatches{display:flex;justify-content:center;gap:14px;padding:18px 0}
+#swatches button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+#swatches button[aria-pressed="true"]{outline:2px solid #1d1d1f;outline-offset:2px}
+html.y2027 svg[viewBox="12 -4 290 136"]{color:var(--ac) !important}
+html.y2027 #musicToggle{background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3)) !important;box-shadow:0 10px 24px -8px var(--g2) !important}
+html.y2027 h1,html.y2027 h2,html.y2027 h3,html.y2027 .brand-name{font-family:"Chiron GoRound TC","Yuanti SC","PingFang SC",sans-serif !important}
+html.y2027 .bg-moss.rounded-full,html.y2027 .rounded-drop{background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3)) !important}
+html.y2027 body svg[viewBox="12 -4 290 136"]{color:#fff !important}
+html.y2027 [class*="bg-moss/9"]{background:rgba(255,255,255,.85) !important;box-shadow:0 10px 30px -10px rgba(217,72,110,.35) !important}
+html.y2027 [class*="bg-moss/1"]{background-color:rgba(255,111,145,.11) !important}
+html.y2027 [data-fav-download],html.y2027 #favList>*,html.y2027 #favModal .modal-card{border-color:rgba(255,111,145,.22) !important}
+html.y2027 [data-fav-download]{background:rgba(255,111,145,.12) !important;color:var(--ac) !important}
+html.y2027 #favModal .modal-card{background:linear-gradient(160deg,#fff 55%,var(--t2)) !important;border-radius:28px !important}
+html.y2027 footer svg,html.y2027 footer svg *{color:#fff !important}
+html.y2027 #favToday,html.y2027 #favDraw{font-size:0 !important}
+html.y2027 #favToday::after,html.y2027 #favDraw::after{content:"下载卡片";font-size:14px}
+html.y2027 #siteName,html.y2027 .grad-title{background:linear-gradient(90deg,#f5a400,#ff8a4c 55%,#ff6f91);-webkit-background-clip:text;background-clip:text;color:transparent !important;width:fit-content}
+html.y2027 .rounded-drop svg,html.y2027 .rounded-drop svg *{color:#fff !important}
+html.y2027 #page-search h2{color:#f59ab0 !important}
+html.y2027 #page-search h3,html.y2027 #page-search p,html.y2027 #goCollectionFromSearch{color:#8e8e93 !important}
+html.y2027 #backToSearch{color:#6e6e73 !important}
+html.y2027 #wisdom article{display:flex;flex-direction:column;min-height:300px}
+@media (min-width:768px){html.y2027 #wisdom article{min-height:340px;padding:2.5rem}}
+html.y2027 #todayQuote{margin:auto 0}
+html.y2027 #favToday{height:2.75rem;padding:0 1.5rem}
+html.y2027 #favToday::before{content:""}
+html.y2027 #wisdom article>div:last-child{justify-content:center !important;margin-top:auto;padding-top:2rem}
+html.y2027 #favToday:not(.hidden-important),html.y2027 #favDraw:not(.hidden-important){display:inline-flex !important;align-items:center;gap:6px;height:auto !important;padding:6px 12px !important}
+html.y2027 #favToday::before,html.y2027 #favDraw::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3'/%3E%3C/svg%3E") center/contain no-repeat}
+html.y2027 #favToday::after,html.y2027 #favDraw::after{font-size:12px !important;line-height:16px;font-weight:700}
+html.y2027 #wisdom article>div:last-child,html.y2027 #drawResult>div>div:last-child{justify-content:flex-end !important}
+html.y2027 #drawAgain{height:auto;padding:6px 12px;font-size:12px;line-height:16px}
+html.y2027 #welcomeTitle{background:linear-gradient(90deg,#f5a400,#ff8a4c 55%,#ff6f91);-webkit-background-clip:text;background-clip:text;color:transparent !important;width:fit-content;margin-left:auto;margin-right:auto}
+#ny2027{display:none}
+html.y2027 #ny2027{display:block;text-align:center;font-size:1rem;font-weight:600;line-height:2.1;color:#1d1d1f}
+html.y2027 #oldNotes{display:none}
+html.y2027 #wisdom article{min-height:0 !important;padding:1.75rem 1.5rem 1.25rem !important}
+html.y2027 #wisdom article>div:first-child{margin-bottom:1rem}
+html.y2027 #todayQuote{margin:0}
+html.y2027 #wisdom article>div:last-child{margin-top:1.25rem !important;padding-top:0 !important}
+html.y2027 #musicToggle{background:#ffb3c4 !important;box-shadow:0 8px 20px -8px rgba(255,111,145,.6) !important}
+html.y2027 #drawResult>div{min-height:0 !important;padding:1.75rem 1.5rem 1.25rem !important}
+html.y2027 #drawLabel{margin-bottom:1rem !important}
+html.y2027 #drawText{margin:0 !important;flex:0 0 auto !important}
+html.y2027 #drawText.draw-placeholder{padding:1.5rem 0}
+html.y2027 #drawResult>div>div:last-child{margin-top:1.25rem !important;padding-top:0 !important}
+html.y2027 #ny2027{background:linear-gradient(90deg,#ff8a3d,#ff6f91);-webkit-background-clip:text;background-clip:text;color:transparent !important}
+html.y2027 #ny2027{background:linear-gradient(90deg,#ff8a3d,#ff6f91) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+html.y2027 #drawSectionTitle{color:#f59ab0 !important}
+#swatches{display:none !important}
+</style>
+<script>
+(function(){
+  var h=document.documentElement, start=new Date(2027,0,1,0,0,0), preview=/[?&]preview=2027/.test(location.search);
+  h.dataset.c="dawn";
+  function check(){
+    if(!preview && new Date()<start) return false;
+    h.classList.add("y2027");
+    window.WELCOME_VERSION="v4-2027";
+    try{if(localStorage.getItem("organic_welcome_seen")!==window.WELCOME_VERSION)h.classList.add("welcome-show")}catch(e){h.classList.add("welcome-show")}
+    var w=document.createTreeWalker(document.body||h,4),n;
+    while((n=w.nextNode())) if(n.nodeValue.indexOf("© 2026")>-1) n.nodeValue=n.nodeValue.replace("© 2026","© 2027"); else if(n.nodeValue.indexOf("下载嘉言卡片")>-1) n.nodeValue=n.nodeValue.replace("下载嘉言卡片","下载卡片");
+    return true;
+  }
+  if(preview||new Date()>=start) h.classList.add("y2027");
+  document.addEventListener("DOMContentLoaded",function(){
+    var box=document.createElement("div"); box.id="swatches";
+    [["dawn","晨曦","#ff6f91"],["sun","暖阳","#ffc14d"],["aurora","极光","#2fc3c5"],["sky","星空","#7c8cff"]].forEach(function(c){
+      var b=document.createElement("button"); b.type="button"; b.style.background=c[2]; b.setAttribute("aria-label",c[1]); b.title=c[1];
+      b.setAttribute("aria-pressed",h.dataset.c===c[0]);
+      b.onclick=function(){h.dataset.c=c[0];try{localStorage.setItem("tea_color_2027",c[0])}catch(e){}
+        [].forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x===b)})};
+      box.appendChild(b);
+    });
+    var f=document.querySelector("footer"); f?f.parentNode.insertBefore(box,f):document.body.appendChild(box);
+    if(!check()){
+      var t=setInterval(function(){if(check())clearInterval(t)},1000);
+      document.addEventListener("visibilitychange",check);
+    }
+  });
+})();
+</script>
 </head>
 
 <body class="bg-paper text-humus font-sans antialiased">
@@ -294,7 +400,7 @@
         <div class="flex items-center justify-between gap-4 mb-10">
           <div>
             <p class="text-sm tracking-widest text-hay uppercase mb-3">Collection</p>
-            <h2 class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight">我的收藏</h2>
+            <h2 class="text-moss font-serif font-bold text-3xl md:text-4xl leading-tight grad-title">我的收藏</h2>
           </div>
           <div class="flex items-center gap-4">
             <button id="backToSearch" type="button" class="text-sm text-moss hover:text-moss/80 transition-colors duration-300 whitespace-nowrap">搜索嘉言</button>
@@ -399,7 +505,8 @@
         <svg class="w-[38px] h-auto" style="--tea-sw:12;transform:translateX(1.5px)" viewBox="12 -4 290 136" aria-hidden="true"><use href="#tea-logo"/></svg>
       </div>
       <h3 id="welcomeTitle" class="font-serif text-2xl font-bold text-moss mb-4">页面更新</h3>
-      <div class="text-left text-sm md:text-base text-humus leading-relaxed space-y-2.5">
+      <div id="ny2027">2027 年 新年快乐<br>万象更新 要咩有咩<br>祝大家心想事成</div>
+      <div id="oldNotes" class="text-left text-sm md:text-base text-humus leading-relaxed space-y-2.5">
         <p><span class="font-bold text-moss">1.</span> 收录<span class="whitespace-nowrap">《直觉之美》</span><wbr><span class="whitespace-nowrap">《平凡之美》</span><wbr><span class="whitespace-nowrap">《神性之美》</span><wbr><span class="whitespace-nowrap">《何风戏语》</span><wbr><span class="whitespace-nowrap">《茶道新文明》</span>五本书</p>
         <p><span class="font-bold text-moss">2.</span> 增加检索功能</p>
         <p><span class="font-bold text-moss">3.</span> 新增国际茶会音频，可在右下角播放器收听</p>
@@ -1265,6 +1372,11 @@
       function drawLogoBadge(ctx, cx, cy, D) {
         ctx.save();
         ctx.fillStyle = "#5D7052";
+        if (document.documentElement.classList.contains("y2027")) {
+          const g = ctx.createLinearGradient(cx - D / 2, cy - D / 2, cx + D / 2, cy + D / 2);
+          g.addColorStop(0, "#ffb36b"); g.addColorStop(0.55, "#ff6f91"); g.addColorStop(1, "#a77bff");
+          ctx.fillStyle = g;
+        }
         ctx.beginPath();
         ctx.arc(cx, cy, D / 2, 0, Math.PI * 2);
         ctx.fill();
@@ -1298,34 +1410,79 @@
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.fill();
       }
+      // 2027 下载卡片：样式与「我的收藏」卡片一致
+      function favStyleCard(text, kind) {
+        const W = 1080, M = 60, PAD = 80, SIZE = 46, LH = SIZE * 2.1;
+        const F = '-apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
+        const canvas = document.createElement("canvas");
+        let ctx = canvas.getContext("2d");
+        ctx.font = `400 ${SIZE}px ${F}`;
+        const maxW = W - (M + PAD) * 2;
+        const lines = wrapChinese(ctx, text, maxW);
+        const ch = 190 + lines.length * LH + 190;
+        canvas.width = W; canvas.height = Math.round(ch + M * 2);
+        ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#FFF3F3"; ctx.fillRect(0, 0, W, canvas.height);
+        ctx.save();
+        ctx.shadowColor = "rgba(217,72,110,0.18)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+        cardPath(ctx, M, M, W - M * 2, ch, 120, 80, 80, 80);
+        ctx.fillStyle = "#FFFFFF"; ctx.fill(); ctx.restore();
+        cardPath(ctx, M, M, W - M * 2, ch, 120, 80, 80, 80);
+        ctx.strokeStyle = "rgba(255,111,145,0.22)"; ctx.lineWidth = 3; ctx.stroke();
+        const x = M + PAD;
+        ctx.textAlign = "left"; ctx.fillStyle = "#6E6E73"; ctx.font = `400 30px ${F}`;
+        ctx.fillText("收藏 · " + (kind === "draw" ? "籤文" : "嘉言"), x, M + 110);
+        ctx.fillStyle = "#1D1D1F"; ctx.font = `400 ${SIZE}px ${F}`;
+        let y = M + 190 + SIZE;
+        lines.forEach((ln, i) => {
+          const cs = Array.from(ln), w = ctx.measureText(ln).width;
+          if (i < lines.length - 1 && cs.length > 1 && w > maxW * 0.85) {
+            const gap = (maxW - w) / (cs.length - 1);
+            let cx = x;
+            cs.forEach((c) => { ctx.fillText(c, cx, y); cx += ctx.measureText(c).width + gap; });
+          } else { ctx.fillText(ln, x, y); }
+          y += LH;
+        });
+        const fy = M + ch - 90;
+        drawLogoBadge(ctx, x + 28, fy, 56);
+        ctx.fillStyle = "#D9486E"; ctx.font = `600 28px ${F}`;
+        ctx.fillText("茶道生活 · 每日嘉言", x + 76, fy + 10);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "茶道生活嘉言.png";
+        document.body.appendChild(a); a.click(); a.remove();
+      }
       function downloadCard(text, kind) {
+        if (document.documentElement.classList.contains("y2027")) return favStyleCard(text, kind);
         try {
           const W = 1080, H = 1350;
           const canvas = document.createElement("canvas");
           canvas.width = W; canvas.height = H;
           const ctx = canvas.getContext("2d");
+          const N = document.documentElement.classList.contains("y2027");
+          const P = (o, n) => (N ? n : o);
           const SANS = '-apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
 
           // 页面底色 paper
-          ctx.fillStyle = "#FDFCF8";
+          ctx.fillStyle = P("#FDFCF8","#FFF6F5");
           ctx.fillRect(0, 0, W, H);
 
           // 背景柔光斑（对应网页 moss / terracotta blob）
-          softBlob(ctx, 170, 170, 380, "rgba(93,112,82,0.13)");
-          softBlob(ctx, 930, 1180, 420, "rgba(193,140,93,0.14)");
+          softBlob(ctx, 170, 170, 380, P("rgba(93,112,82,0.13)","rgba(255,179,107,0.28)"));
+          softBlob(ctx, 930, 1180, 420, P("rgba(193,140,93,0.14)","rgba(167,123,255,0.22)"));
 
           // 主卡片：cream 底 + wood 细边 + 柔和绿阴影，左上大圆角
           const cx = 72, cy = 104, cw = W - 144, ch = 1132;
           ctx.save();
-          ctx.shadowColor = "rgba(93,112,82,0.18)";
+          ctx.shadowColor = P("rgba(93,112,82,0.18)","rgba(217,72,110,0.20)");
           ctx.shadowBlur = 46;
           ctx.shadowOffsetY = 14;
           cardPath(ctx, cx, cy, cw, ch, 64, 32, 32, 32);
-          ctx.fillStyle = "#FEFEFA";
+          ctx.fillStyle = P("#FEFEFA","#FFFFFF");
           ctx.fill();
           ctx.restore();
           cardPath(ctx, cx, cy, cw, ch, 64, 32, 32, 32);
-          ctx.strokeStyle = "rgba(222,216,207,0.9)";
+          ctx.strokeStyle = P("rgba(222,216,207,0.9)","rgba(255,111,145,0.25)");
           ctx.lineWidth = 2;
           ctx.stroke();
 
@@ -1340,9 +1497,9 @@
           ctx.textAlign = "left";
           ctx.beginPath();
           ctx.arc(xL + 6, cy + 88, 5, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(120,120,108,0.5)";
+          ctx.fillStyle = P("rgba(120,120,108,0.5)","#FF6F91");
           ctx.fill();
-          ctx.fillStyle = "#78786C";
+          ctx.fillStyle = P("#78786C","#6E6E73");
           ctx.font = `400 26px ${SANS}`;
           ctx.fillText(label, xL + 22, cy + 97);
 
@@ -1357,7 +1514,7 @@
             lines = wrapChinese(ctx, quote, maxW);
             if (lines.length * fontSize * 2.1 <= bottom - top) break;
           }
-          ctx.fillStyle = "#2C2C24";
+          ctx.fillStyle = P("#2C2C24","#1D1D1F");
           ctx.font = `400 ${fontSize}px ${SANS}`;
           const lh = fontSize * 2.1;
           const totalH = lines.length * lh;
@@ -1366,7 +1523,7 @@
 
           // 底部分隔线
           const lineY = cy + ch - 132;
-          ctx.strokeStyle = "rgba(222,216,207,0.9)";
+          ctx.strokeStyle = P("rgba(222,216,207,0.9)","rgba(255,111,145,0.25)");
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.moveTo(xL, lineY);
@@ -1376,17 +1533,17 @@
           // 底部品牌行
           const footY = lineY + 52;
           drawLogoBadge(ctx, xL + 26, footY - 11, 52);
-          ctx.fillStyle = "#5D7052";
+          ctx.fillStyle = P("#5D7052","#D9486E");
           ctx.font = `600 26px ${SANS}`;
           ctx.fillText("茶道生活 · 每日嘉言", xL + 74, footY);
           ctx.textAlign = "right";
-          ctx.fillStyle = "#78786C";
+          ctx.fillStyle = P("#78786C","#6E6E73");
           ctx.font = `400 24px ${SANS}`;
           ctx.fillText(dateStr, xR, footY);
 
           // 卡片下方落款（细字体）
           ctx.textAlign = "center";
-          ctx.fillStyle = "#9A9488";
+          ctx.fillStyle = P("#9A9488","#A58A93");
           ctx.font = `300 22px ${SANS}`;
           ctx.fillText("世界充滿驚奇，超過你能了解。", W / 2, cy + ch + 58);
 
@@ -1519,6 +1676,15 @@
       }
 
       drawAgain.addEventListener("click", draw);
+
+      // 2027 版：点按钮下载卡片，同时保留在收藏页（再次点击不会取消收藏）
+      document.addEventListener("click", (e) => {
+        if (!document.documentElement.classList.contains("y2027")) return;
+        const btn = e.target.closest && e.target.closest("#favToday, #favDraw");
+        if (!btn || !btn.dataset.text) return;
+        if (btn.classList.contains("is-fav")) e.stopPropagation();
+        downloadCard(btn.dataset.text, btn.id === "favDraw" ? "draw" : "quote");
+      }, true);
 
       favDraw.addEventListener("click", () => {
         if (!currentDrawId) return;
