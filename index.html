@@ -22,7 +22,25 @@
   <!-- 公告版本：以后更新公告文案时，把 v1 改成 v2、v3…，已关闭过旧版的访客会再看到一次 -->
   <script>
     window.WELCOME_VERSION = "v3-20261220";
+    // 公告的显示时间段：只在下面这段时间内弹窗，过期后自动隐藏，不用再来改代码。
+    // 默认：2027-01-01 全天显示，2027-01-02 00:00 起自动消失。
+    // 若想让 1 月 2 日也显示一天，把 WELCOME_SHOW_UNTIL 改成 "2027-01-03T00:00:00" 即可。
+    window.WELCOME_SHOW_FROM  = "2027-01-01T00:00:00";
+    window.WELCOME_SHOW_UNTIL = "2027-01-02T00:00:00";
+    // 判断「现在是否在公告显示时间内」，页面里所有弹公告的地方都走这一个判断
+    window.welcomeAllowed = function () {
+      var now = Date.now();
+      var from = new Date(window.WELCOME_SHOW_FROM).getTime();
+      var until = new Date(window.WELCOME_SHOW_UNTIL).getTime();
+      if (!isNaN(from) && now < from) return false;   // 还没到开始时间
+      if (!isNaN(until) && now >= until) return false; // 已经过期
+      return true;
+    };
     (function () {
+      if (!window.welcomeAllowed()) {
+        try { localStorage.removeItem("organic_welcome_seen"); } catch (e) {}
+        return;
+      }
       try {
         if (localStorage.getItem("organic_welcome_seen") !== window.WELCOME_VERSION) {
           document.documentElement.classList.add("welcome-show");
@@ -279,7 +297,9 @@ html.y2027 #drawSectionTitle{color:#f59ab0 !important}
     if(!preview && new Date()<start) return false;
     h.classList.add("y2027");
     window.WELCOME_VERSION="v4-2027";
-    try{if(localStorage.getItem("organic_welcome_seen")!==window.WELCOME_VERSION)h.classList.add("welcome-show")}catch(e){h.classList.add("welcome-show")}
+    if(!window.welcomeAllowed||window.welcomeAllowed()){
+      try{if(localStorage.getItem("organic_welcome_seen")!==window.WELCOME_VERSION)h.classList.add("welcome-show")}catch(e){h.classList.add("welcome-show")}
+    }
     var w=document.createTreeWalker(document.body||h,4),n;
     while((n=w.nextNode())) if(n.nodeValue.indexOf("© 2026")>-1) n.nodeValue=n.nodeValue.replace("© 2026","© 2027"); else if(n.nodeValue.indexOf("下载嘉言卡片")>-1) n.nodeValue=n.nodeValue.replace("下载嘉言卡片","下载卡片");
     return true;
@@ -1410,6 +1430,71 @@ html.y2027 #drawSectionTitle{color:#f59ab0 !important}
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.fill();
       }
+      // ===== 卡片保存（一步到位）=====
+      // 电脑：点一下直接存成图片文件；手机：优先弹系统分享，点「存储图像」直接进相册，也可直接发微信。
+      function stampName(kind) {
+        const d = new Date();
+        const s = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+        return `茶道生活${kind === "draw" ? "籤文" : "嘉言"}-${s}.png`;
+      }
+      // 微信内置浏览器不允许直接下载文件，只能长按图片保存：弹出大图 + 提示，长按即可存到相册
+      function showSaveHint(url) {
+        const old = document.getElementById("saveHintMask");
+        if (old) old.remove();
+        const mask = document.createElement("div");
+        mask.id = "saveHintMask";
+        mask.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px";
+        const tip = document.createElement("div");
+        tip.style.cssText = "color:#fff;font-size:15px;line-height:1.6;text-align:center;margin-bottom:12px";
+        tip.innerHTML = "长按下面这张图 → 选「保存图片」，即可存到相册";
+        const img = document.createElement("img");
+        img.src = url;
+        img.style.cssText = "max-width:100%;max-height:70vh;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "关闭";
+        btn.style.cssText = "margin-top:16px;padding:10px 28px;border:0;border-radius:999px;background:#fff;color:#1d1d1f;font-size:15px;font-weight:600";
+        btn.onclick = () => { mask.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); };
+        mask.appendChild(tip); mask.appendChild(img); mask.appendChild(btn);
+        document.body.appendChild(mask);
+      }
+      function saveCardBlob(blob, fileName, canvasFallback) {
+        const directDownload = (url, isBlob) => {
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          a.rel = "noopener";
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          if (isBlob) setTimeout(() => URL.revokeObjectURL(url), 8000);
+        };
+        if (blob) {
+          const ua = navigator.userAgent || "";
+          // 微信内置浏览器：直接弹大图，长按保存（微信禁止网页直接下载）
+          if (/MicroMessenger/i.test(ua)) {
+            showSaveHint(URL.createObjectURL(blob));
+            return;
+          }
+          const isTouch = (navigator.maxTouchPoints || 0) > 0 || /iPhone|iPad|iPod|Android/i.test(ua);
+          try {
+            const file = new File([blob], fileName, { type: blob.type || "image/png" });
+            if (isTouch && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+              navigator.share({ files: [file], title: "茶道生活 · 每日嘉言" }).catch((err) => {
+                if (err && err.name === "AbortError") return; // 用户自己取消，不再重复触发
+                directDownload(URL.createObjectURL(blob), true);
+              });
+              return;
+            }
+          } catch (e) { /* 分享不可用就走下载 */ }
+          directDownload(URL.createObjectURL(blob), true);
+          return;
+        }
+        try { directDownload(canvasFallback.toDataURL("image/png"), false); } catch (e) {
+          alert("这个浏览器不支持直接保存，请长按图片另存。");
+        }
+      }
       // 2027 下载卡片：样式与「我的收藏」卡片一致
       function favStyleCard(text, kind) {
         const W = 1080, M = 60, PAD = 80, SIZE = 46, LH = SIZE * 2.1;
@@ -1447,10 +1532,9 @@ html.y2027 #drawSectionTitle{color:#f59ab0 !important}
         drawLogoBadge(ctx, x + 28, fy, 56);
         ctx.fillStyle = "#D9486E"; ctx.font = `600 28px ${F}`;
         ctx.fillText("茶道生活 · 每日嘉言", x + 76, fy + 10);
-        const a = document.createElement("a");
-        a.href = canvas.toDataURL("image/png");
-        a.download = "茶道生活嘉言.png";
-        document.body.appendChild(a); a.click(); a.remove();
+        const fileName = stampName(kind);
+        if (canvas.toBlob) canvas.toBlob((b) => saveCardBlob(b, fileName, canvas), "image/png");
+        else saveCardBlob(null, fileName, canvas);
       }
       function downloadCard(text, kind) {
         if (document.documentElement.classList.contains("y2027")) return favStyleCard(text, kind);
@@ -1547,21 +1631,11 @@ html.y2027 #drawSectionTitle{color:#f59ab0 !important}
           ctx.font = `300 22px ${SANS}`;
           ctx.fillText("世界充滿驚奇，超過你能了解。", W / 2, cy + ch + 58);
 
-          const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
-          const fileName = `茶道生活嘉言-${stamp}.png`;
-          const finish = (url) => {
-            const a = document.createElement("a");
-            a.href = url; a.download = fileName;
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
-          };
+          const fileName = stampName(kind);
           if (canvas.toBlob) {
-            canvas.toBlob((blob) => {
-              if (blob) finish(URL.createObjectURL(blob));
-              else finish(canvas.toDataURL("image/png"));
-            }, "image/png");
+            canvas.toBlob((blob) => saveCardBlob(blob, fileName, canvas), "image/png");
           } else {
-            finish(canvas.toDataURL("image/png"));
+            saveCardBlob(null, fileName, canvas);
           }
         } catch (err) {
           console.warn("生成卡片失败：", err);
